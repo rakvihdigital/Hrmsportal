@@ -3,6 +3,15 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "../../../lib/supabase";
 import { useTheme } from "@/app/providers/ThemeProvider";
+import { BreakSlotIcon } from "@/app/components/BreakSlotIcon";
+import {
+  BREAK_SLOT_META,
+  detectDefaultBreakSlot,
+  formatBreakDuration,
+  normalizeBreaks,
+  type BreakEntry,
+  type BreakSlot,
+} from "@/lib/attendanceBreaks";
 
 interface AttendanceRecord {
   id: string;
@@ -13,6 +22,7 @@ interface AttendanceRecord {
   end_time?: string;
   total_work_seconds: number;
   break_seconds?: number;
+  breaks?: BreakEntry[];
 }
 
 interface HolidayRecord {
@@ -57,6 +67,15 @@ export default function AttendancePage() {
   // NEW: tracks cumulative paused/break duration in seconds, always subtracted
   // from (now - start_time) to get the true live work timer.
   const breakSecondsRef = useRef(0);
+  const [breaks, setBreaks] = useState<BreakEntry[]>([]);
+  const breaksRef = useRef<BreakEntry[]>([]);
+  const [activeBreak, setActiveBreak] = useState<BreakEntry | null>(null);
+  const [breakTimer, setBreakTimer] = useState(0);
+  const [showBreakModal, setShowBreakModal] = useState(false);
+  const [breakSlot, setBreakSlot] = useState<BreakSlot>(() => detectDefaultBreakSlot());
+  const [breakComment, setBreakComment] = useState("");
+  const [breakError, setBreakError] = useState("");
+  const [isStartingBreak, setIsStartingBreak] = useState(false);
 
   // history holds only PAST completed/finalized records — never the active one
   const [history, setHistory] = useState<AttendanceRecord[]>([]);
@@ -99,14 +118,19 @@ export default function AttendancePage() {
 
     // 3. Hydrate live-session state
     if (isLiveSession) {
+      const loadedBreaks = normalizeBreaks(latestRecord.breaks);
       setAttendanceId(latestRecord.id);
       setStatus(latestRecord.status);
       setWorkingOn(latestRecord.working_on);
       setStartTime(latestRecord.start_time);
       breakSecondsRef.current = latestRecord.break_seconds || 0;
+      setBreaks(loadedBreaks);
+      breaksRef.current = loadedBreaks;
       setLastSavedTask(latestRecord.working_on);
 
       if (latestRecord.status === "active") {
+        setActiveBreak(null);
+        setBreakTimer(0);
         // Live calculation: total elapsed since start, minus all break time.
         // This is always correct on reload/reconnect — no drift-recovery hacks needed.
         const startMs = new Date(latestRecord.start_time).getTime();
@@ -124,6 +148,19 @@ export default function AttendancePage() {
         const frozen = latestRecord.total_work_seconds || 0;
         setTimer(frozen);
         timerRef.current = frozen;
+
+        // Hydrate ongoing break timer from the open break entry (or last_updated fallback).
+        const openBreak = loadedBreaks.find((b) => !b.end_time) || {
+          id: "brk-live",
+          slot: detectDefaultBreakSlot(latestRecord.last_updated ? new Date(latestRecord.last_updated) : new Date()),
+          comment: "On break",
+          start_time: latestRecord.last_updated || new Date().toISOString(),
+          end_time: null,
+          duration_seconds: 0,
+        };
+        setActiveBreak(openBreak);
+        const breakStartMs = new Date(openBreak.start_time).getTime();
+        setBreakTimer(Math.max(0, Math.floor((Date.now() - breakStartMs) / 1000)));
 
         if (frozen >= TARGET_SECONDS) {
           setShowShiftBanner(true);
@@ -196,6 +233,19 @@ export default function AttendancePage() {
     return () => clearInterval(interval);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, startTime, attendanceId]);
+
+  // ─── Live Break Timer (counts up separately while paused) ──────────────────
+  useEffect(() => {
+    if (status !== "paused" || !activeBreak?.start_time) return;
+
+    const tick = () => {
+      const startMs = new Date(activeBreak.start_time).getTime();
+      setBreakTimer(Math.max(0, Math.floor((Date.now() - startMs) / 1000)));
+    };
+    tick();
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, [status, activeBreak]);
 
 // ─── Email helper ─────────────────────────────────────────────────────────
   const sendEmailNotification = async (
@@ -279,16 +329,42 @@ export default function AttendancePage() {
   };
   // ─── Shared stop logic ────────────────────────────────────────────────────
   const executeStop = async (id: string) => {
-    const { error } = await supabase
+    const now = new Date().toISOString();
+    let finalBreakSeconds = Math.round(breakSecondsRef.current);
+    const currentBreaks = [...breaksRef.current];
+    const openIdx = currentBreaks.findIndex((b) => !b.end_time);
+    if (openIdx !== -1) {
+      const openBreak = currentBreaks[openIdx];
+      const elapsed = Math.max(0, Math.floor((Date.now() - new Date(openBreak.start_time).getTime()) / 1000));
+      currentBreaks[openIdx] = { ...openBreak, end_time: now, duration_seconds: elapsed };
+      finalBreakSeconds += elapsed;
+    }
+
+    let { error } = await supabase
       .from("attendance")
       .update({
         status: "completed",
-        end_time: new Date().toISOString(),
+        end_time: now,
         total_work_seconds: Math.round(timerRef.current),
-        break_seconds: Math.round(breakSecondsRef.current),
-        last_updated: new Date().toISOString(),
+        break_seconds: finalBreakSeconds,
+        breaks: currentBreaks,
+        last_updated: now,
       })
       .eq("id", id);
+
+    if (error && error.message.toLowerCase().includes("breaks")) {
+      const retry = await supabase
+        .from("attendance")
+        .update({
+          status: "completed",
+          end_time: now,
+          total_work_seconds: Math.round(timerRef.current),
+          break_seconds: finalBreakSeconds,
+          last_updated: now,
+        })
+        .eq("id", id);
+      error = retry.error;
+    }
 
     if (!error) {
       lsRemove(`attendance_timer_${id}`);
@@ -297,6 +373,10 @@ export default function AttendancePage() {
       setTimer(0);
       timerRef.current = 0;
       breakSecondsRef.current = 0;
+      setBreaks([]);
+      breaksRef.current = [];
+      setActiveBreak(null);
+      setBreakTimer(0);
       setStartTime(null);
       setWorkingOn("");
       setLastSavedTask("");
@@ -321,7 +401,7 @@ export default function AttendancePage() {
 
     const now = new Date().toISOString();
 
-    const { data } = await supabase
+    let { data, error } = await supabase
       .from("attendance")
       .insert([{
         employee_id: lsGet("user_id"),
@@ -331,10 +411,29 @@ export default function AttendancePage() {
         date: now.split("T")[0],
         total_work_seconds: 0,
         break_seconds: 0,
+        breaks: [],
         last_updated: now,
       }])
       .select()
       .single();
+
+    if (error && error.message.toLowerCase().includes("breaks")) {
+      const retry = await supabase
+        .from("attendance")
+        .insert([{
+          employee_id: lsGet("user_id"),
+          working_on: workingOn,
+          start_time: now,
+          status: "active",
+          date: now.split("T")[0],
+          total_work_seconds: 0,
+          break_seconds: 0,
+          last_updated: now,
+        }])
+        .select()
+        .single();
+      data = retry.data;
+    }
 
     if (data) {
       setAttendanceId(data.id);
@@ -343,10 +442,81 @@ export default function AttendancePage() {
       setTimer(0);
       timerRef.current = 0;
       breakSecondsRef.current = 0;
+      setBreaks([]);
+      breaksRef.current = [];
+      setActiveBreak(null);
+      setBreakTimer(0);
       setLastSavedTask(workingOn);
       shiftCompleteNotifiedRef.current = false;
       setShowShiftBanner(false);
       lsSet(`attendance_timer_${data.id}`, JSON.stringify({ time: 0, lastTick: Date.now() }));
+    }
+  };
+
+  // ─── Confirm Break Modal -> Start Break ────────────────────────────────────
+  const handleConfirmStartBreak = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!attendanceId) return;
+    const trimmed = breakComment.trim();
+    if (!trimmed) {
+      setBreakError("Please enter what break you are taking (required).");
+      return;
+    }
+
+    setIsStartingBreak(true);
+    setBreakError("");
+    try {
+      const currentWork = Math.round(timerRef.current);
+      const now = new Date().toISOString();
+      const newBreak: BreakEntry = {
+        id: `brk-${Date.now()}`,
+        slot: breakSlot,
+        comment: trimmed,
+        start_time: now,
+        end_time: null,
+        duration_seconds: 0,
+      };
+      const nextBreaks = [...breaksRef.current, newBreak];
+
+      let { error } = await supabase
+        .from("attendance")
+        .update({
+          status: "paused",
+          total_work_seconds: currentWork,
+          breaks: nextBreaks,
+          last_updated: now,
+        })
+        .eq("id", attendanceId);
+
+      if (error && error.message.toLowerCase().includes("breaks")) {
+        const retry = await supabase
+          .from("attendance")
+          .update({
+            status: "paused",
+            total_work_seconds: currentWork,
+            last_updated: now,
+          })
+          .eq("id", attendanceId);
+        error = retry.error;
+      }
+
+      if (error) {
+        setBreakError(`Could not start break: ${error.message}`);
+        return;
+      }
+
+      setBreaks(nextBreaks);
+      breaksRef.current = nextBreaks;
+      setActiveBreak(newBreak);
+      setBreakTimer(0);
+      setStatus("paused");
+      setTimer(currentWork);
+      timerRef.current = currentWork;
+      setShowBreakModal(false);
+      setBreakComment("");
+      lsSet(`attendance_timer_${attendanceId}`, JSON.stringify({ time: currentWork, lastTick: Date.now() }));
+    } finally {
+      setIsStartingBreak(false);
     }
   };
 
@@ -355,42 +525,73 @@ export default function AttendancePage() {
     if (!attendanceId) return;
 
     if (status === "active") {
-      // ── Going ACTIVE -> PAUSED ──
-      // Freeze the current live work total and stamp when the break started.
-      const currentWork = Math.round(timerRef.current);
-      const now = new Date().toISOString();
+      // Open mandatory break reason pop-up before pausing.
+      setBreakSlot(detectDefaultBreakSlot());
+      setBreakComment("");
+      setBreakError("");
+      setShowBreakModal(true);
+      return;
+    }
 
-      await supabase
-        .from("attendance")
-        .update({
-          status: "paused",
-          total_work_seconds: currentWork,
-          last_updated: now,
-        })
-        .eq("id", attendanceId);
+    // ── Going PAUSED -> ACTIVE ──
+    // Fetch the record fresh so the break duration is based on the real
+    // DB timestamp (accurate even if the browser was closed during the break).
+    let freshRecord: { last_updated?: string; break_seconds?: number; breaks?: unknown } | null = null;
+    const firstTry = await supabase
+      .from("attendance")
+      .select("last_updated, break_seconds, breaks")
+      .eq("id", attendanceId)
+      .single();
 
-      setStatus("paused");
-      setTimer(currentWork);
-      timerRef.current = currentWork;
-      lsSet(`attendance_timer_${attendanceId}`, JSON.stringify({ time: currentWork, lastTick: Date.now() }));
-    } else {
-      // ── Going PAUSED -> ACTIVE ──
-      // Fetch the record fresh so the break duration is based on the real
-      // DB timestamp (accurate even if the browser was closed during the break).
-      const { data: freshRecord } = await supabase
+    if (firstTry.error && firstTry.error.message.toLowerCase().includes("breaks")) {
+      const fallbackTry = await supabase
         .from("attendance")
         .select("last_updated, break_seconds")
         .eq("id", attendanceId)
         .single();
+      freshRecord = fallbackTry.data;
+    } else {
+      freshRecord = firstTry.data;
+    }
 
-      const pausedAtMs = freshRecord?.last_updated
-        ? new Date(freshRecord.last_updated).getTime()
-        : Date.now();
-      const breakDuration = Math.max(0, Math.floor((Date.now() - pausedAtMs) / 1000));
-      const newBreakSeconds = (freshRecord?.break_seconds || 0) + breakDuration;
+    const existingBreaks = normalizeBreaks(freshRecord?.breaks ?? breaksRef.current);
+    const openIdx = existingBreaks.findIndex((b) => !b.end_time);
+    const breakStartIso =
+      (openIdx !== -1 ? existingBreaks[openIdx].start_time : null) ||
+      activeBreak?.start_time ||
+      freshRecord?.last_updated;
 
-      const now = new Date().toISOString();
+    const pausedAtMs = breakStartIso ? new Date(breakStartIso).getTime() : Date.now();
+    const breakDuration = Math.max(0, Math.floor((Date.now() - pausedAtMs) / 1000));
+    const newBreakSeconds = (freshRecord?.break_seconds || 0) + breakDuration;
+    const now = new Date().toISOString();
 
+    const updatedBreaks = [...existingBreaks];
+    if (openIdx !== -1) {
+      updatedBreaks[openIdx] = {
+        ...updatedBreaks[openIdx],
+        end_time: now,
+        duration_seconds: breakDuration,
+      };
+    } else if (activeBreak) {
+      updatedBreaks.push({
+        ...activeBreak,
+        end_time: now,
+        duration_seconds: breakDuration,
+      });
+    }
+
+    const { error } = await supabase
+      .from("attendance")
+      .update({
+        status: "active",
+        break_seconds: newBreakSeconds,
+        breaks: updatedBreaks,
+        last_updated: now,
+      })
+      .eq("id", attendanceId);
+
+    if (error && error.message.toLowerCase().includes("breaks")) {
       await supabase
         .from("attendance")
         .update({
@@ -399,13 +600,17 @@ export default function AttendancePage() {
           last_updated: now,
         })
         .eq("id", attendanceId);
-
-      breakSecondsRef.current = newBreakSeconds;
-      setStatus("active");
-      // startTime stays the same (original clock-in) — the ticking effect
-      // now correctly subtracts the updated breakSecondsRef.current.
-      lsSet(`attendance_timer_${attendanceId}`, JSON.stringify({ time: timerRef.current, lastTick: Date.now() }));
     }
+
+    breakSecondsRef.current = newBreakSeconds;
+    setBreaks(updatedBreaks);
+    breaksRef.current = updatedBreaks;
+    setActiveBreak(null);
+    setBreakTimer(0);
+    setStatus("active");
+    // startTime stays the same (original clock-in) — the ticking effect
+    // now correctly subtracts the updated breakSecondsRef.current.
+    lsSet(`attendance_timer_${attendanceId}`, JSON.stringify({ time: timerRef.current, lastTick: Date.now() }));
   };
 
   // ─── Manual stop ──────────────────────────────────────────────────────────
@@ -581,28 +786,46 @@ export default function AttendancePage() {
             </div>
 
             {/* Clock display */}
-            <div className={`rounded-2xl p-6 md:p-8 text-center mb-5 md:mb-6 shadow-inner transition-colors duration-700 ${showShiftBanner ? "bg-emerald-950" : darkMode ? "bg-zinc-950" : "bg-slate-950"}`}>
+            <div className={`rounded-2xl p-6 md:p-8 text-center mb-5 md:mb-6 shadow-inner transition-colors duration-700 ${status === "paused" ? "bg-amber-950/90 border border-amber-500/25" : showShiftBanner ? "bg-emerald-950" : darkMode ? "bg-zinc-950" : "bg-slate-950"}`}>
+              {status === "paused" && activeBreak && (
+                <div className="mb-3 flex flex-col items-center gap-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                    <BreakSlotIcon slot={activeBreak.slot} className="h-3.5 w-3.5 shrink-0" />
+                    <span>{BREAK_SLOT_META[activeBreak.slot].label}</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  </span>
+                  {activeBreak.comment && (
+                    <p className="text-xs font-medium text-amber-200/80 max-w-xs truncate">
+                      “{activeBreak.comment}”
+                    </p>
+                  )}
+                </div>
+              )}
               {isLoading ? (
                 <div className="text-4xl md:text-5xl font-mono font-black tracking-widest text-slate-600 animate-pulse">--:--:--</div>
               ) : (
-                <div className={`text-4xl md:text-5xl font-mono font-black tracking-widest transition-colors duration-300 ${showShiftBanner
-                  ? "text-emerald-300 drop-shadow-[0_0_12px_rgba(52,211,153,0.45)]"
-                  : status === "active"
-                    ? "text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.25)]"
-                    : "text-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.25)]"
+                <div className={`text-4xl md:text-5xl font-mono font-black tracking-widest transition-colors duration-300 ${status === "paused"
+                  ? "text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.35)]"
+                  : showShiftBanner
+                    ? "text-emerald-300 drop-shadow-[0_0_12px_rgba(52,211,153,0.45)]"
+                    : status === "active"
+                      ? "text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.25)]"
+                      : "text-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.25)]"
                   }`}>
-                  {formatTime(timer)}
+                  {status === "paused" && activeBreak ? formatTime(breakTimer) : formatTime(timer)}
                 </div>
               )}
-              {showShiftBanner && (
+              {showShiftBanner && status !== "paused" && (
                 <p className="text-[11px] text-emerald-400 font-bold mt-2 tracking-widest uppercase animate-pulse">
                   8-Hour Target Reached
                 </p>
               )}
-              <p className={`text-xs mt-2 font-medium ${darkMode ? "text-zinc-400" : "text-slate-400"}`}>
-                {startTime
-                  ? `Session initialized at ${new Date(startTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
-                  : "System idle; awaiting clock-in instruction"}
+              <p className={`text-xs mt-2 font-medium ${status === "paused" ? "text-amber-200/70" : darkMode ? "text-zinc-400" : "text-slate-400"}`}>
+                {status === "paused" && activeBreak
+                  ? `Work paused at ${formatTime(timer)} · Break started ${new Date(activeBreak.start_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+                  : startTime
+                    ? `Session initialized at ${new Date(startTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+                    : "System idle; awaiting clock-in instruction"}
               </p>
             </div>
 
@@ -716,6 +939,31 @@ export default function AttendancePage() {
                 <button onClick={handleStop} disabled={isStopping} className="py-3 md:py-4 bg-rose-600 hover:bg-rose-500 disabled:opacity-60 text-white font-bold rounded-xl transition-all tracking-wide text-sm shadow-md">
                   {isStopping ? "STOPPING..." : "STOP WORK"}
                 </button>
+              </div>
+            )}
+
+            {/* Completed Breaks Taken Today */}
+            {breaks.some((b) => Boolean(b.end_time)) && (
+              <div className={`rounded-2xl border p-3.5 space-y-2 ${darkMode ? "bg-zinc-950/60 border-zinc-800" : "bg-slate-50 border-slate-200/80"}`}>
+                <p className={`text-[10px] font-bold uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>
+                  Today&apos;s Breaks
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {breaks.filter((b) => Boolean(b.end_time)).map((b) => {
+                    const meta = BREAK_SLOT_META[b.slot];
+                    return (
+                      <span
+                        key={b.id}
+                        title={`${meta.label}: ${b.comment}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-bold ${darkMode ? meta.darkClass : meta.lightClass}`}
+                      >
+                        <BreakSlotIcon slot={b.slot} className="h-3.5 w-3.5 shrink-0" />
+                        <span>{meta.shortLabel}</span>
+                        <span className="font-mono">· {formatBreakDuration(b.duration_seconds)}</span>
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
             )}
 
@@ -911,6 +1159,108 @@ export default function AttendancePage() {
         </div>
 
       </main>
+
+      {/* ── Mandatory Break Reason Pop-up Modal ── */}
+      {showBreakModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+          onClick={() => !isStartingBreak && setShowBreakModal(false)}
+        >
+          <form
+            onSubmit={handleConfirmStartBreak}
+            onClick={(e) => e.stopPropagation()}
+            className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl space-y-5 ${darkMode ? "bg-zinc-900 border-zinc-800 text-zinc-100" : "bg-white border-slate-200 text-slate-900"}`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-lg font-black tracking-tight">Start Break</h3>
+                <p className={`text-xs mt-0.5 font-medium ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+                  Tell us which break you&apos;re taking before pausing your shift.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBreakModal(false)}
+                disabled={isStartingBreak}
+                aria-label="Close break modal"
+                className={`rounded-lg px-2 py-1 text-xs font-bold ${darkMode ? "text-zinc-500 hover:text-zinc-200" : "text-slate-400 hover:text-slate-700"}`}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <label className={`block text-[11px] font-bold uppercase tracking-wider ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+                Break Type
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {(["afternoon", "evening", "morning", "other"] as BreakSlot[]).map((slot) => {
+                  const meta = BREAK_SLOT_META[slot];
+                  const selected = breakSlot === slot;
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => setBreakSlot(slot)}
+                      className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all text-left cursor-pointer ${
+                        selected
+                          ? darkMode
+                            ? "border-amber-400 bg-amber-500/15 text-amber-300 ring-1 ring-amber-400/50"
+                            : "border-amber-500 bg-amber-50 text-amber-800 ring-1 ring-amber-400/50"
+                          : darkMode
+                            ? "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700"
+                            : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300"
+                      }`}
+                    >
+                      <BreakSlotIcon slot={slot} className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{meta.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className={`block text-[11px] font-bold uppercase tracking-wider ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+                Break Comment <span className="text-rose-500">*</span>
+              </label>
+              <textarea
+                rows={3}
+                required
+                autoFocus
+                value={breakComment}
+                onChange={(e) => {
+                  setBreakComment(e.target.value);
+                  if (breakError) setBreakError("");
+                }}
+                placeholder={breakSlot === "afternoon" ? "e.g., I'm taking lunch break" : breakSlot === "evening" ? "e.g., Taking evening tea break" : "e.g., Short break"}
+                className={`w-full rounded-xl border p-3 text-sm outline-none focus:ring-2 focus:ring-amber-500/40 ${darkMode ? "bg-zinc-950 border-zinc-700 text-zinc-100 placeholder-zinc-500" : "bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400"}`}
+              />
+              {breakError && (
+                <p className="text-xs font-semibold text-rose-500">{breakError}</p>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                disabled={isStartingBreak}
+                onClick={() => setShowBreakModal(false)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold ${darkMode ? "text-zinc-400 hover:bg-zinc-800" : "text-slate-600 hover:bg-slate-100"}`}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={isStartingBreak || !breakComment.trim()}
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white text-xs font-black tracking-wide shadow-sm transition-colors"
+              >
+                {isStartingBreak ? "Starting..." : "Start Break"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

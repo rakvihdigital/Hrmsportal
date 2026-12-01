@@ -3,6 +3,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { useTheme } from "@/app/providers/ThemeProvider";
+import { BreakSlotIcon } from "@/app/components/BreakSlotIcon";
+import {
+  BREAK_SLOT_META,
+  formatBreakDuration,
+  normalizeBreaks,
+  type BreakEntry,
+} from "@/lib/attendanceBreaks";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || "",
@@ -29,6 +36,7 @@ interface AttendanceRecord {
   total_work_seconds: number;
   status: string;
   break_seconds: number;
+  breaks?: BreakEntry[] | null;
   working_on: string | null;
 }
 
@@ -98,6 +106,72 @@ function StatusBadge({ status, darkMode }: { status: StatusKey; darkMode: boolea
       <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
       {cfg.label}
     </span>
+  );
+}
+
+function BreakBadges({
+  record,
+  darkMode,
+  detailed = false,
+}: {
+  record: AttendanceRecord | undefined;
+  darkMode: boolean;
+  detailed?: boolean;
+}) {
+  if (!record) return <span className={darkMode ? "text-zinc-600" : "text-slate-300"}>—</span>;
+  const entries = normalizeBreaks(record.breaks);
+
+  if (entries.length === 0) {
+    if (record.break_seconds > 0) {
+      return (
+        <span
+          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-[10px] font-bold ${
+            darkMode ? "bg-zinc-800 text-zinc-300 border-zinc-700" : "bg-slate-100 text-slate-700 border-slate-200"
+          }`}
+        >
+          <BreakSlotIcon slot="other" className="h-3 w-3 shrink-0" />
+          <span>{formatBreakDuration(record.break_seconds)}</span>
+        </span>
+      );
+    }
+    return <span className={darkMode ? "text-zinc-600" : "text-slate-300"}>—</span>;
+  }
+
+  return (
+    <div className={detailed ? "space-y-1.5" : "flex flex-wrap items-center gap-1.5"}>
+      {entries.map((b) => {
+        const meta = BREAK_SLOT_META[b.slot];
+        const isLive = !b.end_time;
+        const liveSeconds = isLive && b.start_time
+          ? Math.max(0, Math.floor((Date.now() - new Date(b.start_time).getTime()) / 1000))
+          : b.duration_seconds;
+        const timeRange = b.start_time
+          ? `${fmtClock(b.start_time)} – ${b.end_time ? fmtClock(b.end_time) : "Now"}`
+          : "";
+        const tooltip = `${meta.label}${b.comment ? `: "${b.comment}"` : ""}${timeRange ? ` (${timeRange})` : ""}`;
+
+        return (
+          <div key={b.id} className={detailed ? "space-y-0.5" : "inline-flex"}>
+            <span
+              title={tooltip}
+              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-[10px] font-bold whitespace-nowrap ${
+                darkMode ? meta.darkClass : meta.lightClass
+              }`}
+            >
+              <BreakSlotIcon slot={b.slot} className="h-3 w-3 shrink-0" />
+              <span>{meta.shortLabel}</span>
+              <span className="font-mono">· {formatBreakDuration(liveSeconds)}</span>
+              {isLive && <span className="ml-0.5 text-[9px] animate-pulse">●</span>}
+            </span>
+            {detailed && (b.comment || timeRange) && (
+              <p className={`text-[10px] leading-tight pl-0.5 ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+                {b.comment ? `“${b.comment}”` : ""}{b.comment && timeRange ? " · " : ""}{timeRange}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -197,7 +271,7 @@ setLoading(false);
     <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4 z-50" onClick={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-2xl border rounded-3xl shadow-2xl overflow-hidden flex flex-col transition-colors duration-300 ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"}`}
+        className={`w-full max-w-3xl border rounded-3xl shadow-2xl overflow-hidden flex flex-col transition-colors duration-300 ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"}`}
         style={{ maxHeight: "90vh" }}
       >
         {/* Modal Header */}
@@ -256,7 +330,7 @@ setLoading(false);
                   <table className="w-full text-xs border-collapse">
                     <thead>
                       <tr className={`border-b font-bold uppercase text-[9px] h-10 ${darkMode ? "bg-zinc-950/50 border-zinc-800 text-zinc-500" : "bg-slate-50 border-slate-100 text-slate-400"}`}>
-                        {["Date", "Status", "Check In", "Check Out", "Hours", "Working on"].map((h) => (
+                        {["Date", "Status", "Check In", "Check Out", "Hours", "Breaks", "Working on"].map((h) => (
                           <th key={h} className="px-4 text-left">{h}</th>
                         ))}
                       </tr>
@@ -281,7 +355,7 @@ setLoading(false);
           <tr key={dateStr} className={`h-12 ${darkMode ? "opacity-30" : "opacity-40"}`}>
             <td className="px-4 whitespace-nowrap">{fmtDate(dateStr)}</td>
             <td className="px-4"><span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${darkMode ? "bg-zinc-800 text-zinc-500 border-zinc-700" : "bg-slate-100 text-slate-400 border-slate-200"}`}>😴 Sunday</span></td>
-            <td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td>
+            <td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td>
             <td className={`px-4 ${darkMode ? "text-zinc-600" : "text-slate-300"}`}>Rest day</td>
           </tr>
         );
@@ -293,7 +367,7 @@ setLoading(false);
           <tr key={dateStr} className={`h-12 ${darkMode ? "opacity-40" : "opacity-50"}`}>
             <td className="px-4 whitespace-nowrap">{fmtDate(dateStr)}</td>
             <td className="px-4"><span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${darkMode ? "bg-violet-950/40 text-violet-400 border-violet-900/40" : "bg-violet-50 text-violet-600 border-violet-200"}`}>🎉 Holiday</span></td>
-            <td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td>
+            <td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td>
             <td className={`px-4 ${darkMode ? "text-zinc-600" : "text-slate-300"}`}>Company holiday</td>
           </tr>
         );
@@ -310,6 +384,7 @@ setLoading(false);
             <td className={`px-4 ${darkMode ? "text-zinc-600" : "text-slate-300"}`}>—</td>
             <td className={`px-4 ${darkMode ? "text-zinc-600" : "text-slate-300"}`}>—</td>
             <td className={`px-4 ${darkMode ? "text-zinc-600" : "text-slate-300"}`}>—</td>
+            <td className={`px-4 ${darkMode ? "text-zinc-600" : "text-slate-300"}`}>—</td>
           </tr>
         );
         continue;
@@ -322,6 +397,7 @@ setLoading(false);
           <td className="px-4 whitespace-nowrap font-mono">{fmtClock(r.start_time)}</td>
           <td className="px-4 whitespace-nowrap font-mono">{fmtClock(r.end_time)}</td>
           <td className="px-4 whitespace-nowrap">{fmtTime(r.total_work_seconds)}</td>
+          <td className="px-4 py-2"><BreakBadges record={r} darkMode={darkMode} detailed /></td>
           <td className={`px-4 max-w-[140px] truncate ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>{r.working_on || "—"}</td>
         </tr>
       );
@@ -382,6 +458,9 @@ setLoading(false);
             <span>Out: <span className="font-mono">{fmtClock(r.end_time)}</span></span>
             <span>{fmtTime(r.total_work_seconds)}</span>
           </div>
+          {(normalizeBreaks(r.breaks).length > 0 || r.break_seconds > 0) && (
+            <BreakBadges record={r} darkMode={darkMode} detailed />
+          )}
           {r.working_on && <p className={`text-[10px] truncate ${darkMode ? "text-zinc-600" : "text-slate-400"}`}>{r.working_on}</p>}
         </div>
       );
@@ -649,14 +728,14 @@ async function loadDaily() {
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                   <thead>
                     <tr className={`font-bold uppercase text-[10px] border-b h-12 ${darkMode ? "bg-zinc-900/50 text-zinc-500 border-zinc-800" : "bg-slate-50 text-slate-400 border-slate-100"}`}>
-                      {["Employee", "Status", "Check In", "Check Out", "Hours worked", "Working on", ""].map((h) => (
+                      {["Employee", "Status", "Check In", "Check Out", "Hours worked", "Breaks", "Working on", ""].map((h) => (
                         <th key={h} className="px-6 text-left">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody className={`divide-y font-medium ${darkMode ? "divide-zinc-800 text-zinc-300" : "divide-slate-100 text-slate-700"}`}>
                     {filteredEmployees.length === 0 ? (
-                      <tr><td colSpan={7} className={`text-center p-12 italic ${darkMode ? "text-zinc-600" : "text-slate-400"}`}>No employees found</td></tr>
+                      <tr><td colSpan={8} className={`text-center p-12 italic ${darkMode ? "text-zinc-600" : "text-slate-400"}`}>No employees found</td></tr>
                     ) : filteredEmployees.map((emp) => {
                       const r = attendanceMap[emp.id];
                       const status = getAttendanceStatus(r);
@@ -677,6 +756,7 @@ async function loadDaily() {
                           <td className={`px-6 font-mono ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>{fmtClock(r?.start_time ?? null)}</td>
                           <td className={`px-6 font-mono ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>{fmtClock(r?.end_time ?? null)}</td>
                           <td className="px-6">{fmtTime(r?.total_work_seconds ?? null)}</td>
+                          <td className="px-6 py-2"><BreakBadges record={r} darkMode={darkMode} /></td>
                           <td className={`px-6 max-w-[160px] truncate ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>{r?.working_on || "—"}</td>
                           <td className="px-6 pr-8 text-right">
                             <button
@@ -724,6 +804,11 @@ async function loadDaily() {
                           </div>
                         ))}
                       </div>
+                      {r && (normalizeBreaks(r.breaks).length > 0 || r.break_seconds > 0) && (
+                        <div className="pt-0.5">
+                          <BreakBadges record={r} darkMode={darkMode} />
+                        </div>
+                      )}
                       <button
                         onClick={() => setSelectedEmployee(emp)}
                         className={`w-full h-9 rounded-xl text-xs font-bold border transition-all cursor-pointer ${darkMode ? "bg-zinc-950 hover:bg-zinc-800 border-zinc-800 text-zinc-300" : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"}`}

@@ -89,8 +89,16 @@ export default function EmployeeSidebar() {
     },
   ];
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (confirm("Are you sure you want to log out of your workspace session?")) {
+      try {
+        const response = await fetch("/api/auth/logout", { method: "POST" });
+        if (!response.ok) throw new Error("Could not clear the secure session.");
+      } catch (error) {
+        console.error("Logout failed:", error);
+        alert("Could not securely sign out. Please try again.");
+        return;
+      }
       localStorage.clear();
       sessionStorage.clear();
       router.push("/");
@@ -128,11 +136,11 @@ export default function EmployeeSidebar() {
         darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
       }`}>
         <div className="flex items-center gap-3">
-          <div className="p-1 bg-white rounded-xl border border-slate-200 shadow-sm shrink-0">
-            <Image src="/logo.jpg" alt="Rakvih Logo" width={28} height={28} className="object-contain" />
+          <div className="p-0.5 shrink-0">
+            <Image src="/logo-full.png" alt="Rakvih Logo" width={36} height={36} className="object-contain" />
           </div>
           <div>
-            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-0.5">HRMS</span>
+            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-0.5">CRM</span>
           </div>
         </div>
 
@@ -206,13 +214,13 @@ export default function EmployeeSidebar() {
               </svg>
             </button>
 
-            <div className="p-2 bg-white rounded-xl border border-slate-200 shadow-sm shrink-0 mb-2">
+            <div className="p-1 shrink-0 mb-2">
               <Image
-                src="/logo.jpg"
+                src="/logo-full.png"
                 alt="Rakvih Logo"
-                width={40}
-                height={40}
-                className="object-contain filter drop-shadow-sm"
+                width={56}
+                height={56}
+                className="object-contain"
                 priority
               />
             </div>
@@ -220,7 +228,7 @@ export default function EmployeeSidebar() {
               <div className="font-black text-sm tracking-wide">Rakvih Console</div>
               <span className={`text-[10px] uppercase font-bold tracking-widest mt-0.5 block ${
                 darkMode ? "text-zinc-400" : "text-slate-500"
-              }`}>HRMS System</span>
+              }`}>CRM System</span>
             </div>
           </div>
 

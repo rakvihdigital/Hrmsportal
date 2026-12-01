@@ -41,6 +41,91 @@ interface ProjectLink {
     password?: string;
 }
 
+type PlatformCredentialKey = "google" | "hostinger" | "github" | "playstore" | "ios" | "vercel";
+
+interface PlatformCredential {
+    link: string;
+    accountId: string;
+    password: string;
+}
+
+type PlatformCredentialSet = Record<PlatformCredentialKey, PlatformCredential> & {
+    env_variables: string;
+};
+
+const PLATFORM_CREDENTIALS: {
+    key: PlatformCredentialKey;
+    label: string;
+    linkLabel: string;
+    idLabel: string;
+    linkPlaceholder: string;
+}[] = [
+    {
+        key: "google",
+        label: "Google Account",
+        linkLabel: "Account Link",
+        idLabel: "Account ID / Email",
+        linkPlaceholder: "https://myaccount.google.com",
+    },
+    {
+        key: "hostinger",
+        label: "Hosting (Hostinger / GoDaddy)",
+        linkLabel: "Hosting Control Panel Link",
+        idLabel: "Account ID / Email",
+        linkPlaceholder: "Hostinger or GoDaddy login URL",
+    },
+    {
+        key: "github",
+        label: "GitHub",
+        linkLabel: "Repository Link",
+        idLabel: "GitHub ID / Email",
+        linkPlaceholder: "https://github.com/account/repository",
+    },
+    {
+        key: "playstore",
+        label: "Google Play Store",
+        linkLabel: "Play Console / App Link",
+        idLabel: "Developer Account ID / Email",
+        linkPlaceholder: "https://play.google.com/console",
+    },
+    {
+        key: "ios",
+        label: "iOS / App Store",
+        linkLabel: "App Store Connect / App Link",
+        idLabel: "Apple ID / Email",
+        linkPlaceholder: "https://appstoreconnect.apple.com",
+    },
+    {
+        key: "vercel",
+        label: "Vercel",
+        linkLabel: "Project / Dashboard Link",
+        idLabel: "Account ID / Email",
+        linkPlaceholder: "https://vercel.com/dashboard",
+    },
+];
+
+const emptyPlatformCredentials: PlatformCredentialSet = {
+    google: { link: "", accountId: "", password: "" },
+    hostinger: { link: "", accountId: "", password: "" },
+    github: { link: "", accountId: "", password: "" },
+    playstore: { link: "", accountId: "", password: "" },
+    ios: { link: "", accountId: "", password: "" },
+    vercel: { link: "", accountId: "", password: "" },
+    env_variables: "",
+};
+
+const normalizePlatformCredentials = (
+    credentials?: Partial<PlatformCredentialSet> | null
+): PlatformCredentialSet => ({
+    google: { ...emptyPlatformCredentials.google, ...credentials?.google },
+    hostinger: { ...emptyPlatformCredentials.hostinger, ...credentials?.hostinger },
+    github: { ...emptyPlatformCredentials.github, ...credentials?.github },
+    playstore: { ...emptyPlatformCredentials.playstore, ...credentials?.playstore },
+    ios: { ...emptyPlatformCredentials.ios, ...credentials?.ios },
+    vercel: { ...emptyPlatformCredentials.vercel, ...credentials?.vercel },
+    env_variables: credentials?.env_variables || "",
+});
+
 interface Project {
     id: string;
     name: string;
@@ -51,6 +136,7 @@ interface Project {
     admin_password?: string;
     links: ProjectLink[];
     project_types: string[];
+    platform_credentials?: Partial<PlatformCredentialSet> | null;
     created_at?: string;
 }
 
@@ -64,6 +150,7 @@ interface ProjectFormData {
     admin_password: string;
     links: ProjectLink[];
     project_types: string[];
+    platform_credentials: PlatformCredentialSet;
 }
 
 const emptyForm: ProjectFormData = {
@@ -76,6 +163,7 @@ const emptyForm: ProjectFormData = {
     admin_password: "",
     links: [],
     project_types: [],
+    platform_credentials: emptyPlatformCredentials,
 };
 
 const emptyLinkDraft: ProjectLink = {
@@ -181,6 +269,33 @@ export default function ProjectsPage() {
         setLinkDraft((prev) => ({ ...prev, [field]: value }));
     };
 
+    const updatePlatformCredential = (
+        key: PlatformCredentialKey,
+        field: keyof PlatformCredential,
+        value: string
+    ) => {
+        setFormData((prev) => ({
+            ...prev,
+            platform_credentials: {
+                ...prev.platform_credentials,
+                [key]: {
+                    ...prev.platform_credentials[key],
+                    [field]: value,
+                },
+            },
+        }));
+    };
+
+    const updateEnvironmentVariables = (value: string) => {
+        setFormData((prev) => ({
+            ...prev,
+            platform_credentials: {
+                ...prev.platform_credentials,
+                env_variables: value,
+            },
+        }));
+    };
+
     const saveLinkDraft = () => {
         // ignore completely empty drafts
         if (!linkDraft.title.trim() && !linkDraft.url.trim()) {
@@ -216,6 +331,7 @@ export default function ProjectsPage() {
             admin_password: project.admin_password || "",
             links: project.links || [],
             project_types: project.project_types || [],
+            platform_credentials: normalizePlatformCredentials(project.platform_credentials),
         });
         setIsEditing(true);
         setIsModalOpen(true);
@@ -245,6 +361,39 @@ export default function ProjectsPage() {
             admin_password: formData.admin_password.trim(),
             links: cleanLinks,
             project_types: formData.project_types,
+            platform_credentials: {
+                google: {
+                    link: formData.platform_credentials.google.link.trim(),
+                    accountId: formData.platform_credentials.google.accountId.trim(),
+                    password: formData.platform_credentials.google.password.trim(),
+                },
+                hostinger: {
+                    link: formData.platform_credentials.hostinger.link.trim(),
+                    accountId: formData.platform_credentials.hostinger.accountId.trim(),
+                    password: formData.platform_credentials.hostinger.password.trim(),
+                },
+                github: {
+                    link: formData.platform_credentials.github.link.trim(),
+                    accountId: formData.platform_credentials.github.accountId.trim(),
+                    password: formData.platform_credentials.github.password.trim(),
+                },
+                playstore: {
+                    link: formData.platform_credentials.playstore.link.trim(),
+                    accountId: formData.platform_credentials.playstore.accountId.trim(),
+                    password: formData.platform_credentials.playstore.password.trim(),
+                },
+                ios: {
+                    link: formData.platform_credentials.ios.link.trim(),
+                    accountId: formData.platform_credentials.ios.accountId.trim(),
+                    password: formData.platform_credentials.ios.password.trim(),
+                },
+                vercel: {
+                    link: formData.platform_credentials.vercel.link.trim(),
+                    accountId: formData.platform_credentials.vercel.accountId.trim(),
+                    password: formData.platform_credentials.vercel.password.trim(),
+                },
+                env_variables: formData.platform_credentials.env_variables.trim(),
+            },
         };
 
         try {
@@ -310,6 +459,24 @@ export default function ProjectsPage() {
         setTimeout(() => setCopiedId(null), 2000);
     };
 
+    const handleCopyPlatformCredentials = (
+        project: Project,
+        key: PlatformCredentialKey,
+        label: string,
+        keyId: string
+    ) => {
+        const credentials = project.platform_credentials?.[key];
+        if (!credentials) return;
+
+        let textBlock = `*${label}*`;
+        if (credentials.link) textBlock += `\n*Link:* ${credentials.link}`;
+        if (credentials.accountId) textBlock += `\n*ID / Email:* ${credentials.accountId}`;
+        if (credentials.password) textBlock += `\n*Password:* ${credentials.password}`;
+        navigator.clipboard.writeText(textBlock);
+        setCopiedId(keyId);
+        setTimeout(() => setCopiedId(null), 2000);
+    };
+
     const handleCopyProjectPackage = (project: Project, keyId: string) => {
         let textBlock = `*Project:* ${project.name}\n*Description:* ${project.short_description || "—"}`;
         if (project.site_link) textBlock += `\n*Site:* ${project.site_link}`;
@@ -326,6 +493,16 @@ export default function ProjectsPage() {
                 if (l.password) textBlock += ` | pass: ${l.password}`;
             });
         }
+        PLATFORM_CREDENTIALS.forEach(({ key, label }) => {
+            const credentials = project.platform_credentials?.[key];
+            if (!credentials?.link && !credentials?.accountId && !credentials?.password) return;
+            textBlock += `\n\n*${label}*`;
+            if (credentials.link) textBlock += `\nLink: ${credentials.link}`;
+            if (credentials.accountId) textBlock += `\nID / Email: ${credentials.accountId}`;
+            if (credentials.password) textBlock += `\nPassword: ${credentials.password}`;
+        });
+        const envVariables = project.platform_credentials?.env_variables;
+        if (envVariables) textBlock += `\n\n*Environment Variables*\n${envVariables}`;
         navigator.clipboard.writeText(textBlock);
         setCopiedId(keyId);
         setTimeout(() => setCopiedId(null), 2000);
@@ -736,7 +913,7 @@ export default function ProjectsPage() {
                 {isModalOpen && (
                     <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
                         <div
-                            className={`w-full max-w-4xl border rounded-3xl p-6 shadow-xl my-8 transition-all duration-300 ${darkMode ? "bg-zinc-900 border-zinc-800 text-white" : "bg-white border-slate-200 text-slate-800"
+                            className={`w-full max-w-4xl max-h-[calc(100dvh-2rem)] flex flex-col border rounded-3xl p-6 shadow-xl my-auto transition-all duration-300 ${darkMode ? "bg-zinc-900 border-zinc-800 text-white" : "bg-white border-slate-200 text-slate-800"
                                 }`}
                         >
                             <h3
@@ -746,7 +923,7 @@ export default function ProjectsPage() {
                                 {isEditing ? "Edit Project" : "Add New Project"}
                             </h3>
 
-                            <form onSubmit={handleSubmit} className="space-y-4">
+                            <form onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto space-y-4">
                                 {/* ROW 1: Project Name & Site Link */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
@@ -844,6 +1021,121 @@ export default function ProjectsPage() {
                                         </div>
                                     </div>
                                 </div>
+
+                                <div className="space-y-2">
+                                    <div>
+                                        <label className={`text-[10px] font-bold uppercase block ${labelBase}`}>
+                                            Platform Accounts
+                                        </label>
+                                        <p className={`text-[10px] font-medium mt-0.5 ${labelBase}`}>
+                                            Optional links and login details for accounts used by this project.
+                                        </p>
+                                    </div>
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                                        {PLATFORM_CREDENTIALS.map(({ key, label, linkLabel, idLabel, linkPlaceholder }) => (
+                                            <section
+                                                key={key}
+                                                className={`p-3 rounded-xl border space-y-2 ${darkMode
+                                                        ? "bg-zinc-950/60 border-zinc-800"
+                                                        : "bg-slate-50/70 border-slate-100"
+                                                    }`}
+                                            >
+                                                <h4 className={`text-[10px] font-black uppercase ${darkMode ? "text-zinc-300" : "text-slate-700"}`}>
+                                                    {label}
+                                                </h4>
+                                                <div>
+                                                    <label className={`text-[9px] font-bold uppercase block mb-1 ${labelBase}`}>
+                                                        {linkLabel}
+                                                    </label>
+                                                    <input
+                                                        type="url"
+                                                        placeholder={linkPlaceholder}
+                                                        className={`w-full h-9 border rounded-lg px-3 text-xs font-medium outline-none ${inputBase}`}
+                                                        value={formData.platform_credentials[key].link}
+                                                        onChange={(e) => updatePlatformCredential(key, "link", e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                    <div>
+                                                        <label className={`text-[9px] font-bold uppercase block mb-1 ${labelBase}`}>
+                                                            {idLabel}
+                                                        </label>
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Optional"
+                                                            className={`w-full h-9 border rounded-lg px-3 text-xs font-medium outline-none ${inputBase}`}
+                                                            value={formData.platform_credentials[key].accountId}
+                                                            onChange={(e) => updatePlatformCredential(key, "accountId", e.target.value)}
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <label className={`text-[9px] font-bold uppercase block mb-1 ${labelBase}`}>
+                                                            Password
+                                                        </label>
+                                                        <div className="relative">
+                                                            <input
+                                                                type="text"
+                                                                placeholder="Optional"
+                                                                className={`w-full h-9 border rounded-lg px-3 pr-8 text-xs font-medium outline-none ${inputBase}`}
+                                                                value={formData.platform_credentials[key].password}
+                                                                onChange={(e) => updatePlatformCredential(key, "password", e.target.value)}
+                                                            />
+                                                            <CopyMiniButton
+                                                                text={formData.platform_credentials[key].password}
+                                                                keyId={`draft-${key}-password`}
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <section
+                                    className={`p-3 rounded-xl border space-y-2 ${darkMode
+                                            ? "bg-zinc-950/60 border-zinc-800"
+                                            : "bg-slate-50/70 border-slate-100"
+                                        }`}
+                                >
+                                    <div>
+                                        <label className={`text-[10px] font-bold uppercase block ${labelBase}`}>
+                                            Environment Variables (Optional)
+                                        </label>
+                                        <p className={`text-[10px] font-medium mt-0.5 ${labelBase}`}>
+                                            Enter one KEY=value per line. Do not include secrets unless project access is restricted.
+                                        </p>
+                                    </div>
+                                    <div className="relative">
+                                        <textarea
+                                            rows={5}
+                                            spellCheck={false}
+                                            placeholder={"NEXT_PUBLIC_API_URL=https://example.com\nAPI_SECRET=your-secret"}
+                                            className={`w-full border rounded-lg px-3 py-2 pr-9 text-xs font-mono outline-none resize-y ${inputBase}`}
+                                            value={formData.platform_credentials.env_variables}
+                                            onChange={(e) => updateEnvironmentVariables(e.target.value)}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                copyGeneric(
+                                                    formData.platform_credentials.env_variables,
+                                                    "draft-env-variables"
+                                                )
+                                            }
+                                            disabled={!formData.platform_credentials.env_variables}
+                                            title="Copy environment variables"
+                                            className={`absolute top-2 right-2 p-1 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer ${darkMode ? "text-zinc-500 hover:text-white" : "text-slate-400 hover:text-slate-700"
+                                                }`}
+                                        >
+                                            {copiedId === "draft-env-variables" ? (
+                                                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                            ) : (
+                                                <Copy className="w-3.5 h-3.5" />
+                                            )}
+                                        </button>
+                                    </div>
+                                </section>
 
                                 {/* PROJECT TYPE CHECKBOXES */}
                                 <div>
@@ -1294,6 +1586,133 @@ export default function ProjectsPage() {
                                         </div>
                                     </div>
                                 )}
+
+                                {selectedProject.platform_credentials?.env_variables && (
+                                    <div className={`border-t pt-2 space-y-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className={`text-[9px] uppercase font-bold ${labelBase}`}>
+                                                Environment Variables
+                                            </span>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    copyGeneric(
+                                                        selectedProject.platform_credentials?.env_variables || "",
+                                                        "env-variables-view"
+                                                    )
+                                                }
+                                                className={`h-7 px-2 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer ${darkMode
+                                                        ? "bg-zinc-900 hover:bg-zinc-800 text-zinc-300"
+                                                        : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
+                                                    }`}
+                                            >
+                                                {copiedId === "env-variables-view" ? (
+                                                    <><Check className="w-3 h-3" /> Copied</>
+                                                ) : (
+                                                    <><Copy className="w-3 h-3" /> Copy</>
+                                                )}
+                                            </button>
+                                        </div>
+                                        <pre className={`whitespace-pre-wrap break-all rounded-lg p-3 text-xs font-mono ${darkMode ? "bg-zinc-950 text-zinc-300" : "bg-slate-50 text-slate-700"}`}>
+                                            {selectedProject.platform_credentials.env_variables}
+                                        </pre>
+                                    </div>
+                                )}
+
+                                {PLATFORM_CREDENTIALS.filter(({ key }) => {
+                                    const credentials = selectedProject.platform_credentials?.[key];
+                                    return credentials?.link || credentials?.accountId || credentials?.password;
+                                }).map(({ key, label }) => {
+                                    const credentials = selectedProject.platform_credentials?.[key];
+                                    if (!credentials) return null;
+
+                                    return (
+                                        <div
+                                            key={key}
+                                            className={`border-t pt-2 space-y-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}
+                                        >
+                                            <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
+                                                {label}
+                                            </span>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                {credentials.link && (
+                                                    <div className="min-w-0">
+                                                        <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
+                                                            Link
+                                                        </span>
+                                                        <a
+                                                            href={credentials.link}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="text-xs font-mono font-bold text-indigo-500 hover:underline break-all"
+                                                        >
+                                                            {credentials.link}
+                                                        </a>
+                                                    </div>
+                                                )}
+                                                {credentials.accountId && (
+                                                    <div className="min-w-0">
+                                                        <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
+                                                            ID / Email
+                                                        </span>
+                                                        <div className="relative flex items-center">
+                                                            <span className="text-xs font-mono font-bold truncate pr-8">
+                                                                {credentials.accountId}
+                                                            </span>
+                                                            <CopyMiniButton
+                                                                text={credentials.accountId}
+                                                                keyId={`${key}-account-id-view`}
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                )}
+                                                {credentials.password && (
+                                                    <div className="min-w-0">
+                                                        <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
+                                                            Password
+                                                        </span>
+                                                        <div className="relative flex items-center">
+                                                            <span className="text-xs font-mono font-bold text-emerald-500 truncate pr-8">
+                                                                {credentials.password}
+                                                            </span>
+                                                            <CopyMiniButton
+                                                                text={credentials.password}
+                                                                keyId={`${key}-password-view`}
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    handleCopyPlatformCredentials(
+                                                        selectedProject,
+                                                        key,
+                                                        label,
+                                                        `${key}-credentials-view`
+                                                    )
+                                                }
+                                                className={`h-8 px-3 rounded-lg text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-all ${copiedId === `${key}-credentials-view`
+                                                        ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400"
+                                                        : darkMode
+                                                            ? "bg-zinc-900 hover:bg-zinc-800 text-zinc-300"
+                                                            : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
+                                                    }`}
+                                            >
+                                                {copiedId === `${key}-credentials-view` ? (
+                                                    <>
+                                                        <Check className="w-3 h-3" /> Copied
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <Copy className="w-3 h-3" /> Copy {label} Details
+                                                    </>
+                                                )}
+                                            </button>
+                                        </div>
+                                    );
+                                })}
 
                                 {/* ADDITIONAL LINKS - click to expand credentials */}
                                 <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>

@@ -27,6 +27,7 @@ const AVAILABLE_TABS = [
   { path: "/admin/dashboard", label: "Dashboard" },
   { path: "/admin/roles", label: "Role Configurations" },
   { path: "/admin/projects", label: "Project List" },
+  { path: "/admin/sales", label: "Sales" },
   { path: "/admin/employees", label: "Employee List" },
   { path: "/admin/emails", label: "Emails" },
   { path: "/admin/emails/tracking", label: "Email Tracking" },

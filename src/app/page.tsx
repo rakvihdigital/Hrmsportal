@@ -6,7 +6,6 @@ import Image from "next/image";
 import { createClient } from "@supabase/supabase-js";
 import { useTheme } from "@/app/providers/ThemeProvider"; 
 
-// Initialize client context mappings
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || "",
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ""
@@ -21,9 +20,6 @@ export default function AdminLoginPage() {
   
   const { darkMode, toggleTheme } = useTheme();
   const router = useRouter();
-
-  const adminEmail = "vijay.rakvih@gmail.com";
-  const adminPassword = "VijayRakvih@2026";
 
   // Sync HTML root for any external global styles
   useEffect(() => {
@@ -42,28 +38,43 @@ export default function AdminLoginPage() {
     const enteredEmail = email.trim().toLowerCase();
 
     try {
-      if (enteredEmail === adminEmail.toLowerCase() && password === adminPassword) {
-        localStorage.setItem("user_id", "00000000-0000-0000-0000-000000000000"); 
+      const sessionClearResponse = await fetch("/api/auth/logout", { method: "POST" });
+      if (!sessionClearResponse.ok) {
+        throw new Error("Could not clear the previous secure session. Please try again.");
+      }
+
+      const adminResponse = await fetch("/api/auth/admin-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: enteredEmail, password }),
+      });
+      if (adminResponse.ok) {
+        const { user } = await adminResponse.json();
+        localStorage.setItem("user_id", "00000000-0000-0000-0000-000000000000");
         localStorage.setItem("user_role", "admin");
-        localStorage.setItem("user_name", "Vijay Rakvih");
-        localStorage.setItem("user_email", enteredEmail);
+        localStorage.setItem("user_name", user.name);
+        localStorage.setItem("user_email", user.email);
         localStorage.removeItem("allowed_tabs");
 
         router.push("/admin/dashboard");
         return;
       }
+      if (adminResponse.status !== 401) {
+        const result = await adminResponse.json();
+        throw new Error(result.error || "Could not sign in as admin.");
+      }
 
-      const { data: employee, error: empError } = await supabase
+      const { data: employee, error: employeeError } = await supabase
         .from("employee_credentials")
         .select("id, auto_pass, role, name")
         .eq("email", enteredEmail)
         .maybeSingle();
 
-      if (empError) throw empError;
+      if (employeeError) throw employeeError;
 
       if (employee) {
         if (employee.auto_pass !== password) {
-          throw new Error("Invalid password sequence context signature.");
+          throw new Error("Invalid password.");
         }
 
         localStorage.setItem("user_id", employee.id);
@@ -72,29 +83,28 @@ export default function AdminLoginPage() {
         localStorage.setItem("user_email", enteredEmail);
         localStorage.removeItem("allowed_tabs");
 
-        if (employee.role.toLowerCase() === "admin") {
-          router.push("/admin/dashboard");
-        } else {
-          router.push("/employee/dashboard");
-        }
+        router.push(
+          employee.role.toLowerCase() === "admin"
+            ? "/admin/dashboard"
+            : "/employee/dashboard"
+        );
         return;
       }
 
-      const { data: subAdmin, error: subError } = await supabase
+      const { data: subAdmin, error: subAdminError } = await supabase
         .from("sub_admins")
         .select("id, auto_pass, name, department, allowed_tabs")
         .eq("email", enteredEmail)
         .maybeSingle();
 
-      if (subError) throw subError;
+      if (subAdminError) throw subAdminError;
 
       if (subAdmin) {
         if (subAdmin.auto_pass !== password) {
-          throw new Error("Invalid password sequence context signature.");
+          throw new Error("Invalid password.");
         }
 
         const allowedTabs: string[] = subAdmin.allowed_tabs || [];
-
         localStorage.setItem("user_id", subAdmin.id);
         localStorage.setItem("user_role", "sub-admin");
         localStorage.setItem("user_name", subAdmin.name);
@@ -112,24 +122,12 @@ export default function AdminLoginPage() {
         return;
       }
 
-      throw new Error("No user profile sequence mapped to this email profile context.");
-
-    } catch (err: any) {
-      console.error("Authentication handshake breakdown:", err);
-      setError(err?.message || "Invalid credential properties sequence. Please cross-verify entry properties.");
+      throw new Error("No account found for this email.");
+    } catch (err: unknown) {
+      console.error("Login failed:", err);
+      setError(err instanceof Error ? err.message : "Invalid email or password.");
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const handleAutoFill = (type: "admin" | "employee") => {
-    if (error) setError("");
-    if (type === "admin") {
-      setEmail(adminEmail);
-      setPassword(adminPassword);
-    } else {
-      setEmail("vyshnavivgowda@gmail.com");
-      setPassword("Vysh#$37");
     }
   };
 
@@ -178,18 +176,14 @@ export default function AdminLoginPage() {
 
         {/* BRAND LOGO DESIGN CONTAINER */}
         <div className="flex justify-center mb-6">
-          <div className={`p-3 rounded-2xl border shadow-sm transition-colors duration-300 ${
-            darkMode ? "bg-zinc-800 border-zinc-700" : "bg-slate-50 border-slate-100"
-          }`}>
-            <Image
-              src="/logo.jpg"
-              alt="Rakvih Logo"
-              width={80}
-              height={80}
-              className={`w-20 h-auto object-contain ${darkMode ? "brightness-110 contrast-125" : ""}`} 
-              priority
-            />
-          </div>
+          <Image
+            src="/logo-full.png"
+            alt="Rakvih Logo"
+            width={112}
+            height={112}
+            className={`w-28 h-auto object-contain ${darkMode ? "brightness-110 contrast-125" : ""}`}
+            priority
+          />
         </div>
 
         {/* COMPONENT META DATA ENTRIES */}
@@ -197,7 +191,7 @@ export default function AdminLoginPage() {
           <h1 className={`text-2xl md:text-3xl font-extrabold tracking-tight transition-colors duration-300 ${
             darkMode ? "text-[#d4dc9b]" : "text-[#505824]"
           }`}>
-            HRMS Portal
+            CRM Portal
           </h1>
           <p className={`text-sm mt-2 font-medium transition-colors duration-300 ${
             darkMode ? "text-zinc-400" : "text-slate-500"
@@ -301,40 +295,6 @@ export default function AdminLoginPage() {
           >
             {isLoading ? "Validating Session Vector..." : "Sign In to Workspace"}
           </button>
-
-         {/*  <div className={`mt-6 p-4 border rounded-xl space-y-3 transition-colors duration-300 ${
-            darkMode ? "bg-[#505824]/10 border-[#505824]/20" : "bg-[#505824]/5 border-[#505824]/10"
-          }`}>
-            <span className={`text-xs font-bold uppercase tracking-wider block ${
-              darkMode ? "text-[#d4dc9b]" : "text-[#505824]"
-            }`}>
-              Workspace Simulation Macros
-            </span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => handleAutoFill("admin")}
-                className={`flex-1 text-[11px] font-bold py-1.5 px-2.5 rounded-lg transition-colors border ${
-                  darkMode 
-                    ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700 border-zinc-700" 
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200"
-                }`}
-              >
-                ⚡ Admin Macro
-              </button>
-              <button
-                type="button"
-                onClick={() => handleAutoFill("employee")}
-                className={`flex-1 text-[11px] font-bold py-1.5 px-2.5 rounded-lg transition-colors border ${
-                  darkMode 
-                    ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700 border-zinc-700" 
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200"
-                }`}
-              >
-                ⚡ Employee Macro
-              </button>
-            </div>
-          </div> */}
 
         </form>
       </div>

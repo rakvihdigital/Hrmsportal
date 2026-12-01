@@ -35,7 +35,10 @@ export default function RouteGuard({ children }: { children: React.ReactNode }) 
       allowedTabs = [];
     }
 
-    if (!allowedTabs.includes(pathname)) {
+    const hasPathAccess = allowedTabs.some(
+      (allowedPath) => pathname === allowedPath || pathname.startsWith(`${allowedPath}/`)
+    );
+    if (!hasPathAccess) {
       setBlocked(true);
     }
     setChecked(true);

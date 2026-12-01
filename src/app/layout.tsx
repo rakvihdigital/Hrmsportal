@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HRM Rakvih",
-  description: "Enterprise Human Resource Management Portal for Rakvih",
+  title: "Rakvih CRM",
+  description: "Customer Relationship Management Portal for Rakvih",
   icons: {
-    icon: "/logo.jpg", // Links browser tab icon straight to your public image file
-    apple: "/logo.jpg",
+    icon: "/logo.png", // Links browser tab icon straight to your public image file
+    apple: "/logo.png",
   },
 };
 

@@ -1,5 +1,15 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Sales CRM setup
+
+The Sales tables are private and accessed through server-side API routes. The built-in admin
+sign-in retains its existing email/password and creates a signed, HttpOnly server session; the
+existing server-only `SUPABASE_SERVICE_ROLE_KEY` signs that session and accesses the private
+tables. Employee and sub-admin sign-ins keep their previous flow and do not receive Sales API
+access. Never expose the service-role key to the browser. The Purchase Orders and Invoices
+modules additionally require their `sales_purchase_orders` and `sales_invoices` tables to be
+created in Supabase.
+
 ## Getting Started
 
 First, run the development server:

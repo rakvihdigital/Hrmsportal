@@ -1,15 +1,41 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "@/app/providers/ThemeProvider";
+import {
+  Building2,
+  ChartNoAxesCombined,
+  CircleUserRound,
+  Files,
+  Folder,
+  FileText,
+  Target,
+  Truck,
+  WalletCards,
+} from "lucide-react";
 
 // Paths that must NEVER be granted to a sub-admin, no matter what is
 // stored in their allowed_tabs. Sub-admin management is a full-admin-only
 // capability and is intentionally not delegable from the creation form.
 const ADMIN_ONLY_PATHS = ["/admin/sub-admin"];
+
+interface NavChild {
+  label: string;
+  href: string;
+  section: string;
+  icon: ReactNode;
+}
+
+interface NavItem {
+  path: string;
+  label: string;
+  icon: ReactNode;
+  adminOnly?: boolean;
+  children?: NavChild[];
+}
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -17,6 +43,7 @@ export default function Sidebar() {
 
   const { darkMode, toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const [isSalesOpen, setIsSalesOpen] = useState(pathname.startsWith("/admin/sales"));
 
   // --- CURRENT USER CONTEXT (read once on mount; logout/login navigates away anyway) ---
   const [userRole, setUserRole] = useState<string>("");
@@ -44,7 +71,7 @@ export default function Sidebar() {
     }
   }, []);
 
-  const menuItems = [
+  const menuItems: NavItem[] = [
     {
       path: "/admin/dashboard",
       label: "Dashboard",
@@ -80,6 +107,21 @@ export default function Sidebar() {
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h7" />
         </svg>
       ),
+    },
+    {
+      path: "/admin/sales",
+      label: "Sales",
+      icon: <Folder className="h-6 w-6 fill-indigo-500 text-indigo-500" />,
+      children: [
+        { label: "Leads", href: "/admin/sales/leads", section: "leads", icon: <Target className="h-6 w-6" /> },
+        { label: "Contacts", href: "/admin/sales/contacts", section: "contacts", icon: <CircleUserRound className="h-6 w-6" /> },
+        { label: "Accounts", href: "/admin/sales/accounts", section: "accounts", icon: <Building2 className="h-6 w-6" /> },
+        { label: "Deals", href: "/admin/sales/deals", section: "deals", icon: <WalletCards className="h-6 w-6" /> },
+        { label: "Forecasts", href: "/admin/sales/forecasts", section: "forecasts", icon: <ChartNoAxesCombined className="h-6 w-6" /> },
+        { label: "Documents", href: "/admin/sales/documents", section: "documents", icon: <Files className="h-6 w-6" /> },
+        { label: "Purchase Items", href: "/admin/sales/purchase-orders", section: "purchase-orders", icon: <Truck className="h-6 w-6" /> },
+        { label: "Invoices", href: "/admin/sales/invoices", section: "invoices", icon: <FileText className="h-6 w-6" /> },
+      ],
     },
     {
       path: "/admin/employees",
@@ -169,16 +211,31 @@ export default function Sidebar() {
   // - Full admin & employee roles: see every item (unchanged behavior).
   // - Sub-admin: only sees items whose path is in their allowed_tabs,
   //   AND Sub Admin management is always excluded regardless of allowed_tabs.
-  const visibleMenuItems = menuItems.filter((item) => {
-    if (userRole !== "sub-admin") return true; // admin / employee: unrestricted
+  const canAccessMenuPath = (path: string) => {
+    if (userRole !== "sub-admin") return true;
+    if (ADMIN_ONLY_PATHS.includes(path)) return false;
+    if (!allowedTabs) return false;
+    return allowedTabs.some((allowedPath) =>
+      path === allowedPath || path.startsWith(`${allowedPath}/`)
+    );
+  };
 
-    if (ADMIN_ONLY_PATHS.includes(item.path)) return false; // hard block, ignores allowed_tabs entirely
-    if (!allowedTabs) return false; // still loading/unset — render nothing until known
-    return allowedTabs.includes(item.path);
-  });
+  const visibleMenuItems = menuItems.filter((item) =>
+    item.children
+      ? item.children.length > 0 && canAccessMenuPath(item.path)
+      : canAccessMenuPath(item.path)
+  );
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (confirm("Are you sure you want to sign out of the management panel?")) {
+      try {
+        const response = await fetch("/api/auth/logout", { method: "POST" });
+        if (!response.ok) throw new Error("Could not clear the secure session.");
+      } catch (error) {
+        console.error("Logout failed:", error);
+        alert("Could not securely sign out. Please try again.");
+        return;
+      }
       localStorage.clear();
       sessionStorage.clear();
       router.push("/");
@@ -186,6 +243,57 @@ export default function Sidebar() {
   };
 
   const renderNavLinks = () => visibleMenuItems.map((item) => {
+    if (item.children) {
+      const isSalesActive = pathname.startsWith(item.path);
+      return (
+        <div key={item.path} className="shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsSalesOpen((open) => !open)}
+            aria-expanded={isSalesOpen}
+            className={`w-full h-11 flex items-center gap-3.5 px-4 rounded-xl font-bold text-sm transition-all duration-200 group relative ${isSalesActive
+                ? "text-slate-950 bg-[#ffcf0f] shadow-lg shadow-[#ffcf0f]/10"
+                : `${darkMode ? "text-slate-300 hover:text-white hover:bg-zinc-800/60" : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"}`
+              }`}
+          >
+            <span className={isSalesActive ? "text-slate-950" : "text-indigo-500"}>
+              {item.icon}
+            </span>
+            <span className="flex-1 text-left tracking-wide">{item.label}</span>
+            <svg
+              className={`w-4 h-4 transition-transform ${isSalesOpen ? "rotate-180" : ""}`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2.5}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          {isSalesOpen && (
+            <div className="ml-5 mt-1 space-y-0.5">
+              {item.children.map((child) => (
+                <Link
+                  key={child.section}
+                  href={child.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`min-h-[52px] flex items-center gap-4 px-3 rounded-lg text-sm font-medium transition-colors ${darkMode
+                      ? "text-slate-300 hover:text-white hover:bg-zinc-800/60"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                    }`}
+                >
+                  <span className={`w-6 shrink-0 ${darkMode ? "text-slate-500" : "text-slate-400"}`}>
+                    {child.icon}
+                  </span>
+                  <span>{child.label}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
     const isActive = pathname === item.path;
     return (
       <Link
@@ -219,11 +327,11 @@ export default function Sidebar() {
       <header className={`xl:hidden w-full h-16 fixed top-0 left-0 px-4 flex items-center justify-between z-20 transition-colors duration-300 border-b ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
         }`}>
         <div className="flex items-center gap-3">
-          <div className="p-1 bg-white rounded-xl border border-slate-200 shadow-sm shrink-0">
-            <Image src="/logo.jpg" alt="Rakvih Logo" width={28} height={28} className="object-contain" />
+          <div className="p-0.5 shrink-0">
+            <Image src="/logo-full.png" alt="Rakvih Logo" width={36} height={36} className="object-contain" />
           </div>
           <div>
-            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-0.5">HRMS</span>
+            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-0.5">CRM</span>
           </div>
         </div>
 
@@ -292,19 +400,19 @@ export default function Sidebar() {
               </svg>
             </button>
 
-            <div className="p-2 bg-white rounded-xl border border-slate-200 shadow-sm shrink-0 mb-2">
+            <div className="p-1 shrink-0 mb-2">
               <Image
-                src="/logo.jpg"
+                src="/logo-full.png"
                 alt="Rakvih Logo"
-                width={40}
-                height={40}
-                className="object-contain filter drop-shadow-sm"
+                width={56}
+                height={56}
+                className="object-contain"
                 priority
               />
             </div>
             <div className="leading-tight">
               <span className={`text-[10px] uppercase font-bold tracking-widest mt-0.5 block ${darkMode ? "text-[#d4dc9b]" : "text-[#505824]"
-                }`}>HRMS System</span>
+                }`}>CRM System</span>
             </div>
           </div>
 
