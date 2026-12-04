@@ -42,7 +42,7 @@ interface ProjectLink {
 }
 
 type PlatformCredentialKey = "google" | "hostinger" | "github" | "playstore" | "ios" | "vercel";
-type PlatformLoginMethod = "" | "google";
+type PlatformLoginMethod = "" | "google" | "rakvih";
 type PlatformAccountType = "" | "rakvih" | "own";
 
 interface PlatformCredential {
@@ -291,7 +291,11 @@ export default function ProjectsPage() {
         value: string
     ) => {
         const platformUpdate: Partial<PlatformCredential> = { [field]: value };
-        if (key === "hostinger" && field === "loginMethod" && value === "google") {
+        if (
+            key === "hostinger" &&
+            field === "loginMethod" &&
+            (value === "google" || value === "rakvih")
+        ) {
             platformUpdate.accountId = "";
             platformUpdate.password = "";
         }
@@ -403,10 +407,10 @@ export default function ProjectsPage() {
                 hostinger: {
                     link: formData.platform_credentials.hostinger.link.trim(),
                     loginMethod: formData.platform_credentials.hostinger.loginMethod || "",
-                    accountId: formData.platform_credentials.hostinger.loginMethod === "google"
+                    accountId: formData.platform_credentials.hostinger.loginMethod
                         ? ""
                         : formData.platform_credentials.hostinger.accountId.trim(),
-                    password: formData.platform_credentials.hostinger.loginMethod === "google"
+                    password: formData.platform_credentials.hostinger.loginMethod
                         ? ""
                         : formData.platform_credentials.hostinger.password.trim(),
                 },
@@ -522,13 +526,21 @@ export default function ProjectsPage() {
 
         let textBlock = `*${label}*`;
         const isStore = key === "playstore" || key === "ios";
-        const isRakvihHosted = isStore && credentials.accountType === "rakvih";
+        const isRakvihHosted =
+            (isStore && credentials.accountType === "rakvih") ||
+            (key === "hostinger" && credentials.loginMethod === "rakvih");
         const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
         if (key !== "google" && (!isStore || credentials.accountType) && credentials.link) {
             textBlock += `\n*Link:* ${credentials.link}`;
         }
         if (key === "hostinger") {
-            textBlock += `\n*Sign-in:* ${credentials.loginMethod === "google" ? "Google sign-in" : "Not preferred"}`;
+            const signInMethod =
+                credentials.loginMethod === "google"
+                    ? "Google sign-in"
+                    : credentials.loginMethod === "rakvih"
+                      ? "Rakvih account"
+                      : "Not preferred";
+            textBlock += `\n*Sign-in:* ${signInMethod}`;
         }
         if (credentials.accountType) {
             textBlock += `\n*Account type:* ${credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}`;
@@ -567,13 +579,21 @@ export default function ProjectsPage() {
                 textBlock += `\nLink: ${credentials.link}`;
             }
             if (key === "hostinger") {
-                textBlock += `\nSign-in: ${credentials.loginMethod === "google" ? "Google sign-in" : "Not preferred"}`;
+                const signInMethod =
+                    credentials.loginMethod === "google"
+                        ? "Google sign-in"
+                        : credentials.loginMethod === "rakvih"
+                          ? "Rakvih account"
+                          : "Not preferred";
+                textBlock += `\nSign-in: ${signInMethod}`;
             }
             if (credentials.accountType) {
                 textBlock += `\nAccount type: ${credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}`;
             }
             const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
-            const isRakvihHosted = isStore && credentials.accountType === "rakvih";
+            const isRakvihHosted =
+                (isStore && credentials.accountType === "rakvih") ||
+                (key === "hostinger" && credentials.loginMethod === "rakvih");
             if (!usesSharedGoogle && !isRakvihHosted) {
                 if (credentials.accountId) textBlock += `\nID / Email: ${credentials.accountId}`;
                 if (credentials.password) textBlock += `\nPassword: ${credentials.password}`;
@@ -1123,7 +1143,9 @@ export default function ProjectsPage() {
                                                 key === "google" ||
                                                 key === "github" ||
                                                 key === "vercel" ||
-                                                (key === "hostinger" && credentials.loginMethod !== "google") ||
+                                                (key === "hostinger" &&
+                                                    credentials.loginMethod !== "google" &&
+                                                    credentials.loginMethod !== "rakvih") ||
                                                 (isStore && credentials.accountType === "own");
 
                                             return (
@@ -1148,6 +1170,7 @@ export default function ProjectsPage() {
                                                                 {[
                                                                     { value: "", label: "Not preferred" },
                                                                     { value: "google", label: "Google sign-in" },
+                                                                    { value: "rakvih", label: "Rakvih account" },
                                                                 ].map((option) => (
                                                                     <label key={option.label} className={`inline-flex cursor-pointer items-center gap-1.5 text-[10px] font-medium ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
                                                                         <input
@@ -1789,7 +1812,9 @@ export default function ProjectsPage() {
                                     const credentials = selectedProject.platform_credentials?.[key];
                                     if (!credentials) return null;
                                     const isStore = key === "playstore" || key === "ios";
-                                    const isRakvihHosted = isStore && credentials.accountType === "rakvih";
+                                    const isRakvihHosted =
+                                        (isStore && credentials.accountType === "rakvih") ||
+                                        (key === "hostinger" && credentials.loginMethod === "rakvih");
                                     const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
                                     const showLink = key !== "google" && (!isStore || Boolean(credentials.accountType));
 
@@ -1804,7 +1829,11 @@ export default function ProjectsPage() {
                                             {key === "hostinger" && (
                                                 <div className={`text-[10px] ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
                                                     <span className={`font-bold ${labelBase}`}>Sign-in method: </span>
-                                                    {credentials.loginMethod === "google" ? "Google sign-in" : "Not preferred"}
+                                                    {credentials.loginMethod === "google"
+                                                        ? "Google sign-in"
+                                                        : credentials.loginMethod === "rakvih"
+                                                          ? "Rakvih account"
+                                                          : "Not preferred"}
                                                 </div>
                                             )}
                                             {isStore && credentials.accountType && (
