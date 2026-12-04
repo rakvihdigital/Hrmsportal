@@ -303,7 +303,6 @@ export default function ProjectsPage() {
             platformUpdate.loginMethod = "";
         }
         if ((key === "playstore" || key === "ios") && field === "accountType" && value === "rakvih") {
-            platformUpdate.link = "";
             platformUpdate.accountId = "";
             platformUpdate.password = "";
         }
@@ -417,7 +416,7 @@ export default function ProjectsPage() {
                     password: formData.platform_credentials.github.password.trim(),
                 },
                 playstore: {
-                    link: formData.platform_credentials.playstore.accountType === "own"
+                    link: formData.platform_credentials.playstore.accountType
                         ? formData.platform_credentials.playstore.link.trim()
                         : "",
                     accountId: formData.platform_credentials.playstore.accountType === "own"
@@ -429,7 +428,7 @@ export default function ProjectsPage() {
                     accountType: formData.platform_credentials.playstore.accountType || "",
                 },
                 ios: {
-                    link: formData.platform_credentials.ios.accountType === "own"
+                    link: formData.platform_credentials.ios.accountType
                         ? formData.platform_credentials.ios.link.trim()
                         : "",
                     accountId: formData.platform_credentials.ios.accountType === "own"
@@ -525,7 +524,7 @@ export default function ProjectsPage() {
         const isStore = key === "playstore" || key === "ios";
         const isRakvihHosted = isStore && credentials.accountType === "rakvih";
         const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
-        if (key !== "google" && (!isStore || credentials.accountType === "own") && credentials.link) {
+        if (key !== "google" && (!isStore || credentials.accountType) && credentials.link) {
             textBlock += `\n*Link:* ${credentials.link}`;
         }
         if (key === "hostinger") {
@@ -564,7 +563,7 @@ export default function ProjectsPage() {
             if (!credentials?.link && !credentials?.accountId && !credentials?.password && !credentials?.loginMethod && !credentials?.accountType) return;
             textBlock += `\n\n*${label}*`;
             const isStore = key === "playstore" || key === "ios";
-            if (key !== "google" && (!isStore || credentials.accountType === "own") && credentials.link) {
+            if (key !== "google" && (!isStore || credentials.accountType) && credentials.link) {
                 textBlock += `\nLink: ${credentials.link}`;
             }
             if (key === "hostinger") {
@@ -1114,7 +1113,7 @@ export default function ProjectsPage() {
                                         {PLATFORM_CREDENTIALS.map(({ key, label, linkLabel, idLabel, linkPlaceholder }) => {
                                             const credentials = formData.platform_credentials[key];
                                             const isStore = key === "playstore" || key === "ios";
-                                            const showLink = key !== "google" && (!isStore || credentials.accountType === "own");
+                                            const showLink = key !== "google" && (!isStore || Boolean(credentials.accountType));
                                             const showHostingerLoginOptions =
                                                 key === "hostinger" &&
                                                 Boolean(credentials.link.trim()) &&
@@ -1204,7 +1203,7 @@ export default function ProjectsPage() {
                                                             </label>
                                                             <input
                                                                 type="url"
-                                                                required={isStore && credentials.accountType === "own"}
+                                                                required={isStore && Boolean(credentials.accountType)}
                                                                 placeholder={linkPlaceholder}
                                                                 className={`h-9 w-full rounded-lg border px-3 text-xs font-medium outline-none ${inputBase}`}
                                                                 value={credentials.link}
@@ -1792,7 +1791,7 @@ export default function ProjectsPage() {
                                     const isStore = key === "playstore" || key === "ios";
                                     const isRakvihHosted = isStore && credentials.accountType === "rakvih";
                                     const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
-                                    const showLink = key !== "google" && (!isStore || credentials.accountType === "own");
+                                    const showLink = key !== "google" && (!isStore || Boolean(credentials.accountType));
 
                                     return (
                                         <div
