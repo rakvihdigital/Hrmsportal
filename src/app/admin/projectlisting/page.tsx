@@ -42,11 +42,15 @@ interface ProjectLink {
 }
 
 type PlatformCredentialKey = "google" | "hostinger" | "github" | "playstore" | "ios" | "vercel";
+type PlatformLoginMethod = "" | "google";
+type PlatformAccountType = "" | "rakvih" | "own";
 
 interface PlatformCredential {
     link: string;
     accountId: string;
     password: string;
+    loginMethod?: PlatformLoginMethod;
+    accountType?: PlatformAccountType;
 }
 
 type PlatformCredentialSet = Record<PlatformCredentialKey, PlatformCredential> & {
@@ -62,10 +66,10 @@ const PLATFORM_CREDENTIALS: {
 }[] = [
     {
         key: "google",
-        label: "Google Account",
-        linkLabel: "Account Link",
-        idLabel: "Account ID / Email",
-        linkPlaceholder: "https://myaccount.google.com",
+        label: "Google sign-in",
+        linkLabel: "",
+        idLabel: "Gmail ID / Email",
+        linkPlaceholder: "",
     },
     {
         key: "hostinger",
@@ -118,10 +122,22 @@ const normalizePlatformCredentials = (
     credentials?: Partial<PlatformCredentialSet> | null
 ): PlatformCredentialSet => ({
     google: { ...emptyPlatformCredentials.google, ...credentials?.google },
-    hostinger: { ...emptyPlatformCredentials.hostinger, ...credentials?.hostinger },
+    hostinger: {
+        ...emptyPlatformCredentials.hostinger,
+        ...credentials?.hostinger,
+        loginMethod: credentials?.hostinger?.loginMethod || "",
+    },
     github: { ...emptyPlatformCredentials.github, ...credentials?.github },
-    playstore: { ...emptyPlatformCredentials.playstore, ...credentials?.playstore },
-    ios: { ...emptyPlatformCredentials.ios, ...credentials?.ios },
+    playstore: {
+        ...emptyPlatformCredentials.playstore,
+        ...credentials?.playstore,
+        accountType: credentials?.playstore?.accountType || "",
+    },
+    ios: {
+        ...emptyPlatformCredentials.ios,
+        ...credentials?.ios,
+        accountType: credentials?.ios?.accountType || "",
+    },
     vercel: { ...emptyPlatformCredentials.vercel, ...credentials?.vercel },
     env_variables: credentials?.env_variables || "",
 });
@@ -274,13 +290,31 @@ export default function ProjectsPage() {
         field: keyof PlatformCredential,
         value: string
     ) => {
+        const platformUpdate: Partial<PlatformCredential> = { [field]: value };
+        if (key === "hostinger" && field === "loginMethod" && value === "google") {
+            platformUpdate.accountId = "";
+            platformUpdate.password = "";
+        }
+        if (
+            key === "hostinger" &&
+            (field === "accountId" || field === "password") &&
+            value.trim()
+        ) {
+            platformUpdate.loginMethod = "";
+        }
+        if ((key === "playstore" || key === "ios") && field === "accountType" && value === "rakvih") {
+            platformUpdate.link = "";
+            platformUpdate.accountId = "";
+            platformUpdate.password = "";
+        }
+
         setFormData((prev) => ({
             ...prev,
             platform_credentials: {
                 ...prev.platform_credentials,
                 [key]: {
                     ...prev.platform_credentials[key],
-                    [field]: value,
+                    ...platformUpdate,
                 },
             },
         }));
@@ -363,14 +397,19 @@ export default function ProjectsPage() {
             project_types: formData.project_types,
             platform_credentials: {
                 google: {
-                    link: formData.platform_credentials.google.link.trim(),
+                    link: "",
                     accountId: formData.platform_credentials.google.accountId.trim(),
                     password: formData.platform_credentials.google.password.trim(),
                 },
                 hostinger: {
                     link: formData.platform_credentials.hostinger.link.trim(),
-                    accountId: formData.platform_credentials.hostinger.accountId.trim(),
-                    password: formData.platform_credentials.hostinger.password.trim(),
+                    loginMethod: formData.platform_credentials.hostinger.loginMethod || "",
+                    accountId: formData.platform_credentials.hostinger.loginMethod === "google"
+                        ? ""
+                        : formData.platform_credentials.hostinger.accountId.trim(),
+                    password: formData.platform_credentials.hostinger.loginMethod === "google"
+                        ? ""
+                        : formData.platform_credentials.hostinger.password.trim(),
                 },
                 github: {
                     link: formData.platform_credentials.github.link.trim(),
@@ -378,14 +417,28 @@ export default function ProjectsPage() {
                     password: formData.platform_credentials.github.password.trim(),
                 },
                 playstore: {
-                    link: formData.platform_credentials.playstore.link.trim(),
-                    accountId: formData.platform_credentials.playstore.accountId.trim(),
-                    password: formData.platform_credentials.playstore.password.trim(),
+                    link: formData.platform_credentials.playstore.accountType === "own"
+                        ? formData.platform_credentials.playstore.link.trim()
+                        : "",
+                    accountId: formData.platform_credentials.playstore.accountType === "own"
+                        ? formData.platform_credentials.playstore.accountId.trim()
+                        : "",
+                    password: formData.platform_credentials.playstore.accountType === "own"
+                        ? formData.platform_credentials.playstore.password.trim()
+                        : "",
+                    accountType: formData.platform_credentials.playstore.accountType || "",
                 },
                 ios: {
-                    link: formData.platform_credentials.ios.link.trim(),
-                    accountId: formData.platform_credentials.ios.accountId.trim(),
-                    password: formData.platform_credentials.ios.password.trim(),
+                    link: formData.platform_credentials.ios.accountType === "own"
+                        ? formData.platform_credentials.ios.link.trim()
+                        : "",
+                    accountId: formData.platform_credentials.ios.accountType === "own"
+                        ? formData.platform_credentials.ios.accountId.trim()
+                        : "",
+                    password: formData.platform_credentials.ios.accountType === "own"
+                        ? formData.platform_credentials.ios.password.trim()
+                        : "",
+                    accountType: formData.platform_credentials.ios.accountType || "",
                 },
                 vercel: {
                     link: formData.platform_credentials.vercel.link.trim(),
@@ -469,9 +522,22 @@ export default function ProjectsPage() {
         if (!credentials) return;
 
         let textBlock = `*${label}*`;
-        if (credentials.link) textBlock += `\n*Link:* ${credentials.link}`;
-        if (credentials.accountId) textBlock += `\n*ID / Email:* ${credentials.accountId}`;
-        if (credentials.password) textBlock += `\n*Password:* ${credentials.password}`;
+        const isStore = key === "playstore" || key === "ios";
+        const isRakvihHosted = isStore && credentials.accountType === "rakvih";
+        const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
+        if (key !== "google" && (!isStore || credentials.accountType === "own") && credentials.link) {
+            textBlock += `\n*Link:* ${credentials.link}`;
+        }
+        if (key === "hostinger") {
+            textBlock += `\n*Sign-in:* ${credentials.loginMethod === "google" ? "Google sign-in" : "Not preferred"}`;
+        }
+        if (credentials.accountType) {
+            textBlock += `\n*Account type:* ${credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}`;
+        }
+        if (!usesSharedGoogle && !isRakvihHosted) {
+            if (credentials.accountId) textBlock += `\n*ID / Email:* ${credentials.accountId}`;
+            if (credentials.password) textBlock += `\n*Password:* ${credentials.password}`;
+        }
         navigator.clipboard.writeText(textBlock);
         setCopiedId(keyId);
         setTimeout(() => setCopiedId(null), 2000);
@@ -495,11 +561,24 @@ export default function ProjectsPage() {
         }
         PLATFORM_CREDENTIALS.forEach(({ key, label }) => {
             const credentials = project.platform_credentials?.[key];
-            if (!credentials?.link && !credentials?.accountId && !credentials?.password) return;
+            if (!credentials?.link && !credentials?.accountId && !credentials?.password && !credentials?.loginMethod && !credentials?.accountType) return;
             textBlock += `\n\n*${label}*`;
-            if (credentials.link) textBlock += `\nLink: ${credentials.link}`;
-            if (credentials.accountId) textBlock += `\nID / Email: ${credentials.accountId}`;
-            if (credentials.password) textBlock += `\nPassword: ${credentials.password}`;
+            const isStore = key === "playstore" || key === "ios";
+            if (key !== "google" && (!isStore || credentials.accountType === "own") && credentials.link) {
+                textBlock += `\nLink: ${credentials.link}`;
+            }
+            if (key === "hostinger") {
+                textBlock += `\nSign-in: ${credentials.loginMethod === "google" ? "Google sign-in" : "Not preferred"}`;
+            }
+            if (credentials.accountType) {
+                textBlock += `\nAccount type: ${credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}`;
+            }
+            const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
+            const isRakvihHosted = isStore && credentials.accountType === "rakvih";
+            if (!usesSharedGoogle && !isRakvihHosted) {
+                if (credentials.accountId) textBlock += `\nID / Email: ${credentials.accountId}`;
+                if (credentials.password) textBlock += `\nPassword: ${credentials.password}`;
+            }
         });
         const envVariables = project.platform_credentials?.env_variables;
         if (envVariables) textBlock += `\n\n*Environment Variables*\n${envVariables}`;
@@ -1022,7 +1101,7 @@ export default function ProjectsPage() {
                                     </div>
                                 </div>
 
-                                <div className="space-y-2">
+                                <div className="space-y-1.5">
                                     <div>
                                         <label className={`text-[10px] font-bold uppercase block ${labelBase}`}>
                                             Platform Accounts
@@ -1031,64 +1110,143 @@ export default function ProjectsPage() {
                                             Optional links and login details for accounts used by this project.
                                         </p>
                                     </div>
-                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                                        {PLATFORM_CREDENTIALS.map(({ key, label, linkLabel, idLabel, linkPlaceholder }) => (
-                                            <section
-                                                key={key}
-                                                className={`p-3 rounded-xl border space-y-2 ${darkMode
-                                                        ? "bg-zinc-950/60 border-zinc-800"
-                                                        : "bg-slate-50/70 border-slate-100"
+                                    <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
+                                        {PLATFORM_CREDENTIALS.map(({ key, label, linkLabel, idLabel, linkPlaceholder }) => {
+                                            const credentials = formData.platform_credentials[key];
+                                            const isStore = key === "playstore" || key === "ios";
+                                            const showLink = key !== "google" && (!isStore || credentials.accountType === "own");
+                                            const showHostingerLoginOptions =
+                                                key === "hostinger" &&
+                                                Boolean(credentials.link.trim()) &&
+                                                !credentials.accountId.trim() &&
+                                                !credentials.password.trim();
+                                            const showCredentials =
+                                                key === "google" ||
+                                                key === "github" ||
+                                                key === "vercel" ||
+                                                (key === "hostinger" && credentials.loginMethod !== "google") ||
+                                                (isStore && credentials.accountType === "own");
+
+                                            return (
+                                                <section
+                                                    key={key}
+                                                    className={`space-y-1.5 rounded-xl border p-2 ${
+                                                        darkMode
+                                                            ? "border-zinc-800 bg-zinc-950/60"
+                                                            : "border-slate-100 bg-slate-50/70"
                                                     }`}
-                                            >
-                                                <h4 className={`text-[10px] font-black uppercase ${darkMode ? "text-zinc-300" : "text-slate-700"}`}>
-                                                    {label}
-                                                </h4>
-                                                <div>
-                                                    <label className={`text-[9px] font-bold uppercase block mb-1 ${labelBase}`}>
-                                                        {linkLabel}
-                                                    </label>
-                                                    <input
-                                                        type="url"
-                                                        placeholder={linkPlaceholder}
-                                                        className={`w-full h-9 border rounded-lg px-3 text-xs font-medium outline-none ${inputBase}`}
-                                                        value={formData.platform_credentials[key].link}
-                                                        onChange={(e) => updatePlatformCredential(key, "link", e.target.value)}
-                                                    />
-                                                </div>
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                                    <div>
-                                                        <label className={`text-[9px] font-bold uppercase block mb-1 ${labelBase}`}>
-                                                            {idLabel}
-                                                        </label>
-                                                        <input
-                                                            type="text"
-                                                            placeholder="Optional"
-                                                            className={`w-full h-9 border rounded-lg px-3 text-xs font-medium outline-none ${inputBase}`}
-                                                            value={formData.platform_credentials[key].accountId}
-                                                            onChange={(e) => updatePlatformCredential(key, "accountId", e.target.value)}
-                                                        />
-                                                    </div>
-                                                    <div>
-                                                        <label className={`text-[9px] font-bold uppercase block mb-1 ${labelBase}`}>
-                                                            Password
-                                                        </label>
-                                                        <div className="relative">
+                                                >
+                                                    <h4 className={`text-[10px] font-black uppercase ${darkMode ? "text-zinc-300" : "text-slate-700"}`}>
+                                                        {label}
+                                                    </h4>
+
+                                                    {showHostingerLoginOptions && (
+                                                        <fieldset>
+                                                            <legend className={`mb-1 text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                Sign-in preference
+                                                            </legend>
+                                                            <div className="flex flex-wrap gap-x-3 gap-y-1">
+                                                                {[
+                                                                    { value: "", label: "Not preferred" },
+                                                                    { value: "google", label: "Google sign-in" },
+                                                                ].map((option) => (
+                                                                    <label key={option.label} className={`inline-flex cursor-pointer items-center gap-1.5 text-[10px] font-medium ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
+                                                                        <input
+                                                                            type="radio"
+                                                                            name="hostinger-login-method"
+                                                                            value={option.value}
+                                                                            checked={(credentials.loginMethod || "") === option.value}
+                                                                            onChange={() => updatePlatformCredential(key, "loginMethod", option.value)}
+                                                                            className="h-3.5 w-3.5 accent-[#71894b]"
+                                                                        />
+                                                                        {option.label}
+                                                                    </label>
+                                                                ))}
+                                                            </div>
+                                                        </fieldset>
+                                                    )}
+
+                                                    {isStore && (
+                                                        <fieldset>
+                                                            <legend className={`mb-1 text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                Account type (optional)
+                                                            </legend>
+                                                            <div className="flex flex-wrap gap-x-3 gap-y-1">
+                                                                {[
+                                                                    { value: "rakvih", label: "Rakvih account" },
+                                                                    { value: "own", label: "Own account" },
+                                                                ].map((option) => (
+                                                                    <label key={option.value} className={`inline-flex cursor-pointer items-center gap-1.5 text-[10px] font-medium ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
+                                                                        <input
+                                                                            type="radio"
+                                                                            name={`${key}-account-type`}
+                                                                            value={option.value}
+                                                                            checked={(credentials.accountType || "") === option.value}
+                                                                            onChange={() => updatePlatformCredential(key, "accountType", option.value)}
+                                                                            className="h-3.5 w-3.5 accent-[#71894b]"
+                                                                        />
+                                                                        {option.label}
+                                                                    </label>
+                                                                ))}
+                                                            </div>
+                                                            {credentials.accountType === "rakvih" && (
+                                                                <p className={`mt-1 text-[10px] ${labelBase}`}>
+                                                                    Managed by Rakvih; no project account details are needed.
+                                                                </p>
+                                                            )}
+                                                        </fieldset>
+                                                    )}
+
+                                                    {showLink && (
+                                                        <div>
+                                                            <label className={`mb-1 block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                {linkLabel}
+                                                            </label>
                                                             <input
-                                                                type="text"
-                                                                placeholder="Optional"
-                                                                className={`w-full h-9 border rounded-lg px-3 pr-8 text-xs font-medium outline-none ${inputBase}`}
-                                                                value={formData.platform_credentials[key].password}
-                                                                onChange={(e) => updatePlatformCredential(key, "password", e.target.value)}
-                                                            />
-                                                            <CopyMiniButton
-                                                                text={formData.platform_credentials[key].password}
-                                                                keyId={`draft-${key}-password`}
+                                                                type="url"
+                                                                required={isStore && credentials.accountType === "own"}
+                                                                placeholder={linkPlaceholder}
+                                                                className={`h-9 w-full rounded-lg border px-3 text-xs font-medium outline-none ${inputBase}`}
+                                                                value={credentials.link}
+                                                                onChange={(e) => updatePlatformCredential(key, "link", e.target.value)}
                                                             />
                                                         </div>
-                                                    </div>
-                                                </div>
-                                            </section>
-                                        ))}
+                                                    )}
+
+                                                    {showCredentials && (
+                                                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                                            <div>
+                                                                <label className={`mb-1 block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                    {idLabel}
+                                                                </label>
+                                                                <input
+                                                                    type="text"
+                                                                    placeholder="Optional"
+                                                                    className={`h-9 w-full rounded-lg border px-3 text-xs font-medium outline-none ${inputBase}`}
+                                                                    value={credentials.accountId}
+                                                                    onChange={(e) => updatePlatformCredential(key, "accountId", e.target.value)}
+                                                                />
+                                                            </div>
+                                                            <div>
+                                                                <label className={`mb-1 block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                    Password
+                                                                </label>
+                                                                <div className="relative">
+                                                                    <input
+                                                                        type="text"
+                                                                        placeholder="Optional"
+                                                                        className={`h-9 w-full rounded-lg border px-3 pr-8 text-xs font-medium outline-none ${inputBase}`}
+                                                                        value={credentials.password}
+                                                                        onChange={(e) => updatePlatformCredential(key, "password", e.target.value)}
+                                                                    />
+                                                                    <CopyMiniButton text={credentials.password} keyId={`draft-${key}-password`} />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </section>
+                                            );
+                                        })}
                                     </div>
                                 </div>
 
@@ -1621,10 +1779,20 @@ export default function ProjectsPage() {
 
                                 {PLATFORM_CREDENTIALS.filter(({ key }) => {
                                     const credentials = selectedProject.platform_credentials?.[key];
-                                    return credentials?.link || credentials?.accountId || credentials?.password;
+                                    return (
+                                        credentials?.accountId ||
+                                        credentials?.password ||
+                                        (key !== "google" && credentials?.link) ||
+                                        credentials?.loginMethod ||
+                                        credentials?.accountType
+                                    );
                                 }).map(({ key, label }) => {
                                     const credentials = selectedProject.platform_credentials?.[key];
                                     if (!credentials) return null;
+                                    const isStore = key === "playstore" || key === "ios";
+                                    const isRakvihHosted = isStore && credentials.accountType === "rakvih";
+                                    const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
+                                    const showLink = key !== "google" && (!isStore || credentials.accountType === "own");
 
                                     return (
                                         <div
@@ -1634,8 +1802,20 @@ export default function ProjectsPage() {
                                             <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
                                                 {label}
                                             </span>
+                                            {key === "hostinger" && (
+                                                <div className={`text-[10px] ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
+                                                    <span className={`font-bold ${labelBase}`}>Sign-in method: </span>
+                                                    {credentials.loginMethod === "google" ? "Google sign-in" : "Not preferred"}
+                                                </div>
+                                            )}
+                                            {isStore && credentials.accountType && (
+                                                <div className={`text-[10px] ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
+                                                    <span className={`font-bold ${labelBase}`}>Account type: </span>
+                                                    {credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}
+                                                </div>
+                                            )}
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                                {credentials.link && (
+                                                {showLink && credentials.link && (
                                                     <div className="min-w-0">
                                                         <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
                                                             Link
@@ -1650,7 +1830,7 @@ export default function ProjectsPage() {
                                                         </a>
                                                     </div>
                                                 )}
-                                                {credentials.accountId && (
+                                                {!usesSharedGoogle && !isRakvihHosted && credentials.accountId && (
                                                     <div className="min-w-0">
                                                         <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
                                                             ID / Email
@@ -1666,7 +1846,7 @@ export default function ProjectsPage() {
                                                         </div>
                                                     </div>
                                                 )}
-                                                {credentials.password && (
+                                                {!usesSharedGoogle && !isRakvihHosted && credentials.password && (
                                                     <div className="min-w-0">
                                                         <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
                                                             Password
