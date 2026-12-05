@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { useTheme } from "@/app/providers/ThemeProvider";
 import {
@@ -41,8 +41,17 @@ interface ProjectLink {
     password?: string;
 }
 
-type PlatformCredentialKey = "google" | "hostinger" | "github" | "playstore" | "ios" | "vercel";
-type PlatformLoginMethod = "" | "google" | "rakvih";
+interface ProjectDocument {
+    id: string;
+    fileName: string;
+    storagePath: string;
+    url: string;
+    title: string;
+    description: string;
+}
+
+type PlatformCredentialKey = "google" | "hostinger" | "github" | "playstore" | "ios" | "vercel" | "razorpay";
+type PlatformLoginMethod = "" | "google" | "rakvih" | "not_specified";
 type PlatformAccountType = "" | "rakvih" | "own";
 
 interface PlatformCredential {
@@ -55,6 +64,7 @@ interface PlatformCredential {
 
 type PlatformCredentialSet = Record<PlatformCredentialKey, PlatformCredential> & {
     env_variables: string;
+    documents: ProjectDocument[];
 };
 
 const PLATFORM_CREDENTIALS: {
@@ -106,6 +116,13 @@ const PLATFORM_CREDENTIALS: {
         idLabel: "Account ID / Email",
         linkPlaceholder: "https://vercel.com/dashboard",
     },
+    {
+        key: "razorpay",
+        label: "Razorpay",
+        linkLabel: "Dashboard / Payment Link",
+        idLabel: "Account ID / Email",
+        linkPlaceholder: "https://dashboard.razorpay.com",
+    },
 ];
 
 const emptyPlatformCredentials: PlatformCredentialSet = {
@@ -115,7 +132,9 @@ const emptyPlatformCredentials: PlatformCredentialSet = {
     playstore: { link: "", accountId: "", password: "" },
     ios: { link: "", accountId: "", password: "" },
     vercel: { link: "", accountId: "", password: "" },
+    razorpay: { link: "", accountId: "", password: "" },
     env_variables: "",
+    documents: [],
 };
 
 const normalizePlatformCredentials = (
@@ -139,7 +158,9 @@ const normalizePlatformCredentials = (
         accountType: credentials?.ios?.accountType || "",
     },
     vercel: { ...emptyPlatformCredentials.vercel, ...credentials?.vercel },
+    razorpay: { ...emptyPlatformCredentials.razorpay, ...credentials?.razorpay },
     env_variables: credentials?.env_variables || "",
+    documents: credentials?.documents || [],
 });
 
 interface Project {
@@ -206,8 +227,12 @@ export default function ProjectsPage() {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isEditing, setIsEditing] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isUploadingDocuments, setIsUploadingDocuments] = useState(false);
+    const [persistedDocumentPaths, setPersistedDocumentPaths] = useState<string[]>([]);
+    const [pendingDocumentDeletions, setPendingDocumentDeletions] = useState<string[]>([]);
 
     const [formData, setFormData] = useState<ProjectFormData>(emptyForm);
+    const documentInputRef = useRef<HTMLInputElement>(null);
 
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const [expandedLinkId, setExpandedLinkId] = useState<string | null>(null);
@@ -292,7 +317,7 @@ export default function ProjectsPage() {
     ) => {
         const platformUpdate: Partial<PlatformCredential> = { [field]: value };
         if (
-            key === "hostinger" &&
+            (key === "hostinger" || key === "razorpay") &&
             field === "loginMethod" &&
             (value === "google" || value === "rakvih")
         ) {
@@ -300,7 +325,7 @@ export default function ProjectsPage() {
             platformUpdate.password = "";
         }
         if (
-            key === "hostinger" &&
+            (key === "hostinger" || key === "razorpay") &&
             (field === "accountId" || field === "password") &&
             value.trim()
         ) {
@@ -333,6 +358,129 @@ export default function ProjectsPage() {
         }));
     };
 
+    const handleProjectDocumentUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        const files = Array.from(event.target.files || []);
+        if (!files.length) return;
+
+        setIsUploadingDocuments(true);
+        const uploadedDocuments: ProjectDocument[] = [];
+        const uploadErrors: string[] = [];
+
+        try {
+            for (const file of files) {
+                try {
+                    const safeFileName = file.name.replace(/[^\w.-]/g, "_");
+                    const storagePath = `project-listing/${makeId()}-${safeFileName}`;
+                    const { error } = await supabase.storage
+                        .from("project-docs")
+                        .upload(storagePath, file, { contentType: file.type || undefined });
+
+                    if (error) throw error;
+
+                    const { data } = supabase.storage.from("project-docs").getPublicUrl(storagePath);
+                    uploadedDocuments.push({
+                        id: makeId(),
+                        fileName: file.name,
+                        storagePath,
+                        url: data.publicUrl,
+                        title: "",
+                        description: "",
+                    });
+                } catch (error) {
+                    uploadErrors.push(
+                        `${file.name}: ${error instanceof Error ? error.message : "Unexpected upload error."}`
+                    );
+                }
+            }
+
+            if (uploadedDocuments.length) {
+                setFormData((prev) => ({
+                    ...prev,
+                    platform_credentials: {
+                        ...prev.platform_credentials,
+                        documents: [...prev.platform_credentials.documents, ...uploadedDocuments],
+                    },
+                }));
+            }
+            if (uploadErrors.length) {
+                alert(`Some documents could not be uploaded:\n${uploadErrors.join("\n")}`);
+            }
+        } finally {
+            setIsUploadingDocuments(false);
+            event.target.value = "";
+        }
+    };
+
+    const updateProjectDocument = (
+        documentId: string,
+        field: "title" | "description",
+        value: string
+    ) => {
+        setFormData((prev) => ({
+            ...prev,
+            platform_credentials: {
+                ...prev.platform_credentials,
+                documents: prev.platform_credentials.documents.map((document) =>
+                    document.id === documentId ? { ...document, [field]: value } : document
+                ),
+            },
+        }));
+    };
+
+    const removeProjectDocument = async (document: ProjectDocument) => {
+        if (document.storagePath && !persistedDocumentPaths.includes(document.storagePath)) {
+            try {
+                const { error } = await supabase.storage
+                    .from("project-docs")
+                    .remove([document.storagePath]);
+                if (error) throw error;
+            } catch (error) {
+                console.error("Could not remove uploaded project document:", error);
+                alert(
+                    `Could not remove ${document.fileName}: ${
+                        error instanceof Error ? error.message : "Unexpected storage error."
+                    }`
+                );
+                return;
+            }
+        }
+        if (document.storagePath && persistedDocumentPaths.includes(document.storagePath)) {
+            setPendingDocumentDeletions((paths) =>
+                paths.includes(document.storagePath) ? paths : [...paths, document.storagePath]
+            );
+        }
+
+        setFormData((prev) => ({
+            ...prev,
+            platform_credentials: {
+                ...prev.platform_credentials,
+                documents: prev.platform_credentials.documents.filter(
+                    (item) => item.id !== document.id
+                ),
+            },
+        }));
+    };
+
+    const closeProjectModal = async () => {
+        const unsavedPaths = formData.platform_credentials.documents
+            .filter((document) => document.storagePath && !persistedDocumentPaths.includes(document.storagePath))
+            .map((document) => document.storagePath);
+        if (unsavedPaths.length) {
+            try {
+                const { error } = await supabase.storage.from("project-docs").remove(unsavedPaths);
+                if (error) throw error;
+            } catch (error) {
+                console.error("Could not remove unsaved project documents:", error);
+                alert(
+                    `Could not remove unsaved document uploads: ${
+                        error instanceof Error ? error.message : "Unexpected storage error."
+                    }`
+                );
+            }
+        }
+        setIsModalOpen(false);
+    };
+
     const saveLinkDraft = () => {
         // ignore completely empty drafts
         if (!linkDraft.title.trim() && !linkDraft.url.trim()) {
@@ -353,6 +501,8 @@ export default function ProjectsPage() {
 
     const openCreateModal = () => {
         setFormData(emptyForm);
+        setPersistedDocumentPaths([]);
+        setPendingDocumentDeletions([]);
         setIsEditing(false);
         setIsModalOpen(true);
     };
@@ -370,6 +520,11 @@ export default function ProjectsPage() {
             project_types: project.project_types || [],
             platform_credentials: normalizePlatformCredentials(project.platform_credentials),
         });
+        const documentPaths = (project.platform_credentials?.documents || [])
+            .map((document) => document.storagePath)
+            .filter(Boolean);
+        setPersistedDocumentPaths(documentPaths);
+        setPendingDocumentDeletions([]);
         setIsEditing(true);
         setIsModalOpen(true);
     };
@@ -448,7 +603,24 @@ export default function ProjectsPage() {
                     accountId: formData.platform_credentials.vercel.accountId.trim(),
                     password: formData.platform_credentials.vercel.password.trim(),
                 },
+                razorpay: {
+                    link: formData.platform_credentials.razorpay.link.trim(),
+                    loginMethod: formData.platform_credentials.razorpay.loginMethod || "",
+                    accountId: formData.platform_credentials.razorpay.loginMethod === "google" ||
+                        formData.platform_credentials.razorpay.loginMethod === "rakvih"
+                        ? ""
+                        : formData.platform_credentials.razorpay.accountId.trim(),
+                    password: formData.platform_credentials.razorpay.loginMethod === "google" ||
+                        formData.platform_credentials.razorpay.loginMethod === "rakvih"
+                        ? ""
+                        : formData.platform_credentials.razorpay.password.trim(),
+                },
                 env_variables: formData.platform_credentials.env_variables.trim(),
+                documents: formData.platform_credentials.documents.map((document) => ({
+                    ...document,
+                    title: document.title.trim(),
+                    description: document.description.trim(),
+                })),
             },
         };
 
@@ -462,6 +634,15 @@ export default function ProjectsPage() {
             } else {
                 const { error } = await supabase.from("projects").insert([payload]);
                 if (error) throw error;
+            }
+            if (pendingDocumentDeletions.length) {
+                const { error: removeError } = await supabase.storage
+                    .from("project-docs")
+                    .remove(pendingDocumentDeletions);
+                if (removeError) {
+                    console.error("Could not remove project documents from storage:", removeError);
+                    alert(`Project saved, but some removed documents remain in storage: ${removeError.message}`);
+                }
             }
             setIsModalOpen(false);
             fetchProjects();
@@ -481,8 +662,21 @@ export default function ProjectsPage() {
     const handleDelete = async (id: string) => {
         if (!confirm("Permanently delete this project?")) return;
         try {
+            const project = projects.find((item) => item.id === id);
             const { error } = await supabase.from("projects").delete().eq("id", id);
             if (error) throw error;
+            const documentPaths = (project?.platform_credentials?.documents || [])
+                .map((document) => document.storagePath)
+                .filter(Boolean);
+            if (documentPaths.length) {
+                const { error: removeError } = await supabase.storage
+                    .from("project-docs")
+                    .remove(documentPaths);
+                if (removeError) {
+                    console.error("Could not remove project documents after project deletion:", removeError);
+                    alert(`Project deleted, but some document files remain in storage: ${removeError.message}`);
+                }
+            }
             fetchProjects();
         } catch (err) {
             console.error("Error deleting project:", err);
@@ -528,18 +722,21 @@ export default function ProjectsPage() {
         const isStore = key === "playstore" || key === "ios";
         const isRakvihHosted =
             (isStore && credentials.accountType === "rakvih") ||
-            (key === "hostinger" && credentials.loginMethod === "rakvih");
-        const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
+            ((key === "hostinger" || key === "razorpay") && credentials.loginMethod === "rakvih");
+        const usesSharedGoogle =
+            (key === "hostinger" || key === "razorpay") && credentials.loginMethod === "google";
         if (key !== "google" && (!isStore || credentials.accountType) && credentials.link) {
             textBlock += `\n*Link:* ${credentials.link}`;
         }
-        if (key === "hostinger") {
+        if (key === "hostinger" || key === "razorpay") {
             const signInMethod =
                 credentials.loginMethod === "google"
                     ? "Google sign-in"
                     : credentials.loginMethod === "rakvih"
                       ? "Rakvih account"
-                      : "Not preferred";
+                      : credentials.loginMethod === "not_specified"
+                        ? "Not specified"
+                        : "Not preferred";
             textBlock += `\n*Sign-in:* ${signInMethod}`;
         }
         if (credentials.accountType) {
@@ -570,6 +767,14 @@ export default function ProjectsPage() {
                 if (l.password) textBlock += ` | pass: ${l.password}`;
             });
         }
+        const documents = project.platform_credentials?.documents || [];
+        if (documents.length) {
+            textBlock += `\n\n*Project Documents:*`;
+            documents.forEach((document) => {
+                textBlock += `\n- ${document.title || document.fileName}: ${document.url}`;
+                if (document.description) textBlock += ` | ${document.description}`;
+            });
+        }
         PLATFORM_CREDENTIALS.forEach(({ key, label }) => {
             const credentials = project.platform_credentials?.[key];
             if (!credentials?.link && !credentials?.accountId && !credentials?.password && !credentials?.loginMethod && !credentials?.accountType) return;
@@ -578,22 +783,25 @@ export default function ProjectsPage() {
             if (key !== "google" && (!isStore || credentials.accountType) && credentials.link) {
                 textBlock += `\nLink: ${credentials.link}`;
             }
-            if (key === "hostinger") {
+            if (key === "hostinger" || key === "razorpay") {
                 const signInMethod =
                     credentials.loginMethod === "google"
                         ? "Google sign-in"
                         : credentials.loginMethod === "rakvih"
                           ? "Rakvih account"
-                          : "Not preferred";
+                          : credentials.loginMethod === "not_specified"
+                            ? "Not specified"
+                            : "Not preferred";
                 textBlock += `\nSign-in: ${signInMethod}`;
             }
             if (credentials.accountType) {
                 textBlock += `\nAccount type: ${credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}`;
             }
-            const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
+            const usesSharedGoogle =
+                (key === "hostinger" || key === "razorpay") && credentials.loginMethod === "google";
             const isRakvihHosted =
                 (isStore && credentials.accountType === "rakvih") ||
-                (key === "hostinger" && credentials.loginMethod === "rakvih");
+                ((key === "hostinger" || key === "razorpay") && credentials.loginMethod === "rakvih");
             if (!usesSharedGoogle && !isRakvihHosted) {
                 if (credentials.accountId) textBlock += `\nID / Email: ${credentials.accountId}`;
                 if (credentials.password) textBlock += `\nPassword: ${credentials.password}`;
@@ -1139,10 +1347,18 @@ export default function ProjectsPage() {
                                                 Boolean(credentials.link.trim()) &&
                                                 !credentials.accountId.trim() &&
                                                 !credentials.password.trim();
+                                            const showRazorpayLoginOptions =
+                                                key === "razorpay" &&
+                                                Boolean(credentials.link.trim()) &&
+                                                !credentials.accountId.trim() &&
+                                                !credentials.password.trim();
                                             const showCredentials =
                                                 key === "google" ||
                                                 key === "github" ||
                                                 key === "vercel" ||
+                                                (key === "razorpay" &&
+                                                    credentials.loginMethod !== "google" &&
+                                                    credentials.loginMethod !== "rakvih") ||
                                                 (key === "hostinger" &&
                                                     credentials.loginMethod !== "google" &&
                                                     credentials.loginMethod !== "rakvih") ||
@@ -1176,6 +1392,33 @@ export default function ProjectsPage() {
                                                                         <input
                                                                             type="radio"
                                                                             name="hostinger-login-method"
+                                                                            value={option.value}
+                                                                            checked={(credentials.loginMethod || "") === option.value}
+                                                                            onChange={() => updatePlatformCredential(key, "loginMethod", option.value)}
+                                                                            className="h-3.5 w-3.5 accent-[#71894b]"
+                                                                        />
+                                                                        {option.label}
+                                                                    </label>
+                                                                ))}
+                                                            </div>
+                                                        </fieldset>
+                                                    )}
+
+                                                    {showRazorpayLoginOptions && (
+                                                        <fieldset>
+                                                            <legend className={`mb-1 text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                Sign-in preference
+                                                            </legend>
+                                                            <div className="flex flex-wrap gap-x-3 gap-y-1">
+                                                                {[
+                                                                    { value: "not_specified", label: "Not specified" },
+                                                                    { value: "google", label: "Google sign-in" },
+                                                                    { value: "rakvih", label: "Rakvih account" },
+                                                                ].map((option) => (
+                                                                    <label key={option.value} className={`inline-flex cursor-pointer items-center gap-1.5 text-[10px] font-medium ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
+                                                                        <input
+                                                                            type="radio"
+                                                                            name="razorpay-login-method"
                                                                             value={option.value}
                                                                             checked={(credentials.loginMethod || "") === option.value}
                                                                             onChange={() => updatePlatformCredential(key, "loginMethod", option.value)}
@@ -1222,11 +1465,10 @@ export default function ProjectsPage() {
                                                     {showLink && (
                                                         <div>
                                                             <label className={`mb-1 block text-[9px] font-bold uppercase ${labelBase}`}>
-                                                                {linkLabel}
+                                                                {linkLabel}{isStore ? " (optional)" : ""}
                                                             </label>
                                                             <input
                                                                 type="url"
-                                                                required={isStore && Boolean(credentials.accountType)}
                                                                 placeholder={linkPlaceholder}
                                                                 className={`h-9 w-full rounded-lg border px-3 text-xs font-medium outline-none ${inputBase}`}
                                                                 value={credentials.link}
@@ -1271,6 +1513,95 @@ export default function ProjectsPage() {
                                         })}
                                     </div>
                                 </div>
+
+                                <section
+                                    className={`space-y-2 rounded-xl border p-3 ${
+                                        darkMode
+                                            ? "border-zinc-800 bg-zinc-950/60"
+                                            : "border-slate-100 bg-slate-50/70"
+                                    }`}
+                                >
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div>
+                                            <label className={`block text-[10px] font-bold uppercase ${labelBase}`}>
+                                                Project Documents (Optional)
+                                            </label>
+                                            <p className={`mt-0.5 text-[10px] ${labelBase}`}>
+                                                Multiple files are allowed. Title and description are optional. Files are publicly accessible by URL.
+                                            </p>
+                                        </div>
+                                        <input
+                                            ref={documentInputRef}
+                                            type="file"
+                                            multiple
+                                            className="hidden"
+                                            onChange={handleProjectDocumentUpload}
+                                            disabled={isUploadingDocuments}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => documentInputRef.current?.click()}
+                                            disabled={isUploadingDocuments}
+                                            className={`h-8 shrink-0 rounded-lg px-3 text-[10px] font-bold disabled:cursor-not-allowed disabled:opacity-50 ${
+                                                darkMode
+                                                    ? "bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
+                                                    : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                                            }`}
+                                        >
+                                            {isUploadingDocuments ? "Uploading..." : "Add Documents"}
+                                        </button>
+                                    </div>
+
+                                    {formData.platform_credentials.documents.map((document) => (
+                                        <div
+                                            key={document.id}
+                                            className={`grid grid-cols-1 gap-2 rounded-lg border p-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] ${
+                                                darkMode
+                                                    ? "border-zinc-800 bg-zinc-900/70"
+                                                    : "border-slate-200 bg-white"
+                                            }`}
+                                        >
+                                            <div className="min-w-0">
+                                                <a
+                                                    href={document.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="block truncate text-[10px] font-bold text-indigo-500 hover:underline"
+                                                >
+                                                    {document.fileName}
+                                                </a>
+                                                <input
+                                                    type="text"
+                                                    placeholder="Title (optional)"
+                                                    aria-label={`Title for ${document.fileName}`}
+                                                    className={`mt-1 h-8 w-full rounded-md border px-2 text-[10px] outline-none ${inputBase}`}
+                                                    value={document.title}
+                                                    onChange={(event) =>
+                                                        updateProjectDocument(document.id, "title", event.target.value)
+                                                    }
+                                                />
+                                            </div>
+                                            <input
+                                                type="text"
+                                                placeholder="Description (optional)"
+                                                aria-label={`Description for ${document.fileName}`}
+                                                className={`h-8 w-full self-end rounded-md border px-2 text-[10px] outline-none ${inputBase}`}
+                                                value={document.description}
+                                                onChange={(event) =>
+                                                    updateProjectDocument(document.id, "description", event.target.value)
+                                                }
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => void removeProjectDocument(document)}
+                                                className="flex h-8 items-center justify-center gap-1 self-end rounded-md px-2 text-[10px] font-bold text-rose-500 hover:bg-rose-500/10"
+                                            >
+                                                <Trash2 className="h-3 w-3" />
+                                                Remove
+                                            </button>
+                                        </div>
+                                    ))}
+                                </section>
 
                                 <section
                                     className={`p-3 rounded-xl border space-y-2 ${darkMode
@@ -1452,7 +1783,8 @@ export default function ProjectsPage() {
                                 >
                                     <button
                                         type="button"
-                                        onClick={() => setIsModalOpen(false)}
+                                        onClick={() => void closeProjectModal()}
+                                        disabled={isUploadingDocuments}
                                         className={`h-9 px-4 text-xs font-bold cursor-pointer ${darkMode ? "text-zinc-400 hover:text-white" : "text-slate-500 hover:text-slate-800"
                                             }`}
                                     >
@@ -1460,13 +1792,13 @@ export default function ProjectsPage() {
                                     </button>
                                     <button
                                         type="submit"
-                                        disabled={isSubmitting}
+                                        disabled={isSubmitting || isUploadingDocuments}
                                         className={`h-9 px-5 text-xs font-black rounded-xl shadow-xs cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed ${darkMode
                                                 ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
                                                 : "bg-[#ffcf0f] text-[#505824] hover:bg-[#ebd052]"
                                             }`}
                                     >
-                                        {isSubmitting ? "Saving..." : "Save Project"}
+                                        {isUploadingDocuments ? "Uploading documents..." : isSubmitting ? "Saving..." : "Save Project"}
                                     </button>
                                 </div>
                             </form>
@@ -1584,17 +1916,17 @@ export default function ProjectsPage() {
 
                 {/* VIEW / INSPECT MODAL */}
                 {isViewModalOpen && selectedProject && (
-                    <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-slate-950/40 p-2 backdrop-blur-xs sm:p-4">
                         <div
-                            className={`w-full max-w-lg border rounded-3xl p-6 shadow-xl relative my-8 transition-all duration-300 ${darkMode ? "bg-zinc-900 border-zinc-800 text-white" : "bg-white border-slate-200 text-slate-800"
+                            className={`flex max-h-[calc(100dvh-1rem)] min-h-0 w-full max-w-2xl flex-col rounded-2xl border p-3 shadow-xl transition-all duration-300 sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl sm:p-5 ${darkMode ? "bg-zinc-900 border-zinc-800 text-white" : "bg-white border-slate-200 text-slate-800"
                                 }`}
                         >
-                            <h3 className={`text-[10px] font-black uppercase tracking-wider mb-4 ${labelBase}`}>
+                            <h3 className={`mb-3 shrink-0 text-[10px] font-black uppercase tracking-wider sm:mb-4 ${labelBase}`}>
                                 Project Inspection
                             </h3>
 
                             <div
-                                className={`p-4 rounded-2xl border space-y-3 ${darkMode ? "bg-zinc-950/50 border-zinc-800" : "bg-slate-50 border-slate-150"
+                                className={`min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl border p-3 pr-2 space-y-3 sm:rounded-2xl sm:p-4 ${darkMode ? "bg-zinc-950/50 border-zinc-800" : "bg-slate-50 border-slate-150"
                                     }`}
                             >
                                 <div>
@@ -1767,6 +2099,37 @@ export default function ProjectsPage() {
                                     </div>
                                 )}
 
+                                {!!selectedProject.platform_credentials?.documents?.length && (
+                                    <div className={`space-y-2 border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
+                                        <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                            Project Documents
+                                        </span>
+                                        {selectedProject.platform_credentials.documents.map((document) => (
+                                            <div
+                                                key={document.id}
+                                                className={`rounded-lg border p-2 ${darkMode ? "border-zinc-800 bg-zinc-950/60" : "border-slate-100 bg-slate-50/70"}`}
+                                            >
+                                                <a
+                                                    href={document.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-xs font-bold text-indigo-500 hover:underline"
+                                                >
+                                                    {document.title || document.fileName}
+                                                </a>
+                                                {document.description && (
+                                                    <p className={`mt-1 text-[10px] ${labelBase}`}>
+                                                        {document.description}
+                                                    </p>
+                                                )}
+                                                <p className={`mt-1 truncate text-[9px] ${labelBase}`}>
+                                                    {document.fileName}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
                                 {selectedProject.platform_credentials?.env_variables && (
                                     <div className={`border-t pt-2 space-y-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
                                         <div className="flex items-center justify-between gap-2">
@@ -1814,8 +2177,11 @@ export default function ProjectsPage() {
                                     const isStore = key === "playstore" || key === "ios";
                                     const isRakvihHosted =
                                         (isStore && credentials.accountType === "rakvih") ||
-                                        (key === "hostinger" && credentials.loginMethod === "rakvih");
-                                    const usesSharedGoogle = key === "hostinger" && credentials.loginMethod === "google";
+                                        ((key === "hostinger" || key === "razorpay") &&
+                                            credentials.loginMethod === "rakvih");
+                                    const usesSharedGoogle =
+                                        (key === "hostinger" || key === "razorpay") &&
+                                        credentials.loginMethod === "google";
                                     const showLink = key !== "google" && (!isStore || Boolean(credentials.accountType));
 
                                     return (
@@ -1826,13 +2192,15 @@ export default function ProjectsPage() {
                                             <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
                                                 {label}
                                             </span>
-                                            {key === "hostinger" && (
+                                            {(key === "hostinger" || key === "razorpay") && (
                                                 <div className={`text-[10px] ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
                                                     <span className={`font-bold ${labelBase}`}>Sign-in method: </span>
                                                     {credentials.loginMethod === "google"
                                                         ? "Google sign-in"
                                                         : credentials.loginMethod === "rakvih"
                                                           ? "Rakvih account"
+                                                          : credentials.loginMethod === "not_specified"
+                                                            ? "Not specified"
                                                           : "Not preferred"}
                                                 </div>
                                             )}
@@ -2027,11 +2395,11 @@ export default function ProjectsPage() {
                                 </div>
                             </div>
 
-                            <div className="mt-5 flex gap-3">
+                            <div className="mt-3 flex shrink-0 flex-col-reverse gap-2 border-t pt-3 sm:mt-4 sm:flex-row sm:gap-3 sm:pt-4">
                                 <button
                                     type="button"
                                     onClick={() => handleCopyProjectPackage(selectedProject, "project-package")}
-                                    className={`flex-1 h-11 text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2 ${copiedId === "project-package"
+                                    className={`h-10 flex-1 text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2 sm:h-11 ${copiedId === "project-package"
                                             ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
                                             : darkMode
                                                 ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
@@ -2051,7 +2419,7 @@ export default function ProjectsPage() {
                                 <button
                                     type="button"
                                     onClick={() => setIsViewModalOpen(false)}
-                                    className={`h-11 px-4 text-xs font-bold rounded-xl transition-all cursor-pointer ${darkMode ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                    className={`h-10 px-4 text-xs font-bold rounded-xl transition-all cursor-pointer sm:h-11 ${darkMode ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                                         }`}
                                 >
                                     Close
