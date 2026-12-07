@@ -27,12 +27,12 @@ const TEMPLATE_OPTIONS = [
 ] as const;
 
 const METADATA_BADGE_MAP: Record<string, { label: string; colorClass: string }> = {
-    onboarding: { label: "Onboarding", colorClass: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
-    commencement: { label: "Commencement", colorClass: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-    confirmation: { label: "Confirmation", colorClass: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
+    onboarding: { label: "Onboarding", colorClass: "bg-[#ffcf0f]/15 text-[#505824] dark:text-[#ffcf0f] border-[#ffcf0f]/35" },
+    commencement: { label: "Commencement", colorClass: "bg-[#edf2e4] dark:bg-[#d4e19c]/15 text-[#505824] dark:text-[#d4e19c] border-[#505824]/25 dark:border-[#d4e19c]/30" },
+    confirmation: { label: "Confirmation", colorClass: "bg-[#edf2e4] dark:bg-[#d4e19c]/15 text-[#505824] dark:text-[#d4e19c] border-[#505824]/25 dark:border-[#d4e19c]/30" },
     offer_letter: { label: "Offer Letter", colorClass: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-    bank_details: { label: "Bank Details", colorClass: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-    appointment: { label: "Appointment", colorClass: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20" },
+    bank_details: { label: "Bank Details", colorClass: "bg-[#ffcf0f]/15 text-[#505824] dark:text-[#ffcf0f] border-[#ffcf0f]/35" },
+    appointment: { label: "Appointment", colorClass: "bg-[#ffcf0f]/15 text-[#505824] dark:text-[#ffcf0f] border-[#ffcf0f]/35" },
     policy_document: { label: "Policy Doc", colorClass: "bg-rose-500/10 text-rose-400 border-rose-500/20" },
     general: { label: "General Mail", colorClass: "bg-zinc-500/10 text-zinc-400 border-zinc-500/20" }
 };
@@ -90,7 +90,7 @@ export default function CommunicationTrackingDashboard() {
     });
 
     return (
-        <div className={`min-h-screen p-4 md:p-10 antialiased transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"}`}>
+        <div className={`antialiased transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"}`}>
             <div className="max-w-7xl mx-auto space-y-5 md:space-y-8">
                 
                 {/* HEADER ACTION BANNER */}
@@ -114,8 +114,8 @@ export default function CommunicationTrackingDashboard() {
                         <p className="text-2xl md:text-3xl font-black mt-1 md:mt-2 tracking-tight">{isLoading ? "—" : totalCount}</p>
                     </div>
                     <div className={`p-4 md:p-6 rounded-2xl border transition-all ${darkMode ? "bg-zinc-900/40 border-zinc-800/50" : "bg-white border-slate-200/80 shadow-sm"}`}>
-                        <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-emerald-500">Successfully Delivered</p>
-                        <p className="text-2xl md:text-3xl font-black mt-1 md:mt-2 tracking-tight text-emerald-500">{isLoading ? "—" : sentCount}</p>
+                        <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-[#505824] dark:text-[#d4e19c]">Successfully Delivered</p>
+                        <p className="text-2xl md:text-3xl font-black mt-1 md:mt-2 tracking-tight text-[#505824] dark:text-[#d4e19c]">{isLoading ? "—" : sentCount}</p>
                     </div>
                     <div className={`p-4 md:p-6 rounded-2xl border transition-all ${darkMode ? "bg-zinc-900/40 border-zinc-800/50" : "bg-white border-slate-200/80 shadow-sm"}`}>
                         <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-amber-500">Pending Deliveries</p>
@@ -140,7 +140,7 @@ export default function CommunicationTrackingDashboard() {
                             </button>
                             <button
                                 onClick={() => setFilterTab('sent')}
-                                className={`px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs font-bold rounded-xl transition-all ${filterTab === 'sent' ? "bg-emerald-600 text-white shadow-sm" : "text-slate-400 hover:text-emerald-500"}`}
+                                className={`px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs font-bold rounded-xl transition-all ${filterTab === 'sent' ? "bg-[#505824] text-white shadow-sm" : "text-slate-400 hover:text-[#505824] dark:text-[#d4e19c]"}`}
                             >
                                 Delivered ({sentCount})
                             </button>
@@ -156,7 +156,7 @@ export default function CommunicationTrackingDashboard() {
                             <select
                                 value={selectedTemplateFilter}
                                 onChange={(e) => setSelectedTemplateFilter(e.target.value)}
-                                className={`text-[11px] md:text-xs font-bold px-3 py-1.5 md:px-4 md:py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-[#c4a174]/40 transition-all cursor-pointer flex-1 md:flex-none ${
+                                className={`text-[11px] md:text-xs font-bold px-3 py-1.5 md:px-4 md:py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-[#505824]/30 transition-all cursor-pointer flex-1 md:flex-none ${
                                     darkMode 
                                         ? "bg-zinc-900 border-zinc-800 text-zinc-300 focus:border-zinc-700" 
                                         : "bg-white border-slate-200 text-slate-700 focus:border-slate-300"
@@ -247,13 +247,13 @@ export default function CommunicationTrackingDashboard() {
                                             <div className="text-right flex flex-col items-end gap-1.5 shrink-0">
                                                 <span className={`text-[8px] md:text-[9px] font-extrabold tracking-wider px-2 py-0.5 md:py-1 rounded-lg border ${
                                                     emp.has_received_email 
-                                                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                                                        ? 'bg-[#edf2e4] text-[#505824] border-[#505824]/25 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c] dark:border-[#d4e19c]/30' 
                                                         : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
                                                 }`}>
                                                     {emp.has_received_email ? "DELIVERED" : "PENDING"}
                                                 </span>
                                                 {emp.has_received_email && (
-                                                    <span className="text-[10px] font-medium text-[#c4a174] hover:underline hidden sm:inline">
+                                                    <span className="text-[10px] font-medium text-[#505824] dark:text-[#d4e19c] hover:underline hidden sm:inline">
                                                         View logs →
                                                     </span>
                                                 )}
@@ -279,7 +279,7 @@ export default function CommunicationTrackingDashboard() {
                             <div className="truncate">
                                 <h3 className="text-sm md:text-base font-bold tracking-tight flex flex-wrap items-center gap-1.5 md:gap-2">
                                     <span>Outbound Transmission Audit</span>
-                                    <span className="text-[8px] md:text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 uppercase tracking-wider">
+                                    <span className="text-[8px] md:text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-[#edf2e4] dark:bg-[#d4e19c]/15 border border-[#505824]/25 dark:border-[#d4e19c]/30 text-[#505824] dark:text-[#d4e19c] uppercase tracking-wider">
                                         Verified
                                     </span>
                                 </h3>
@@ -307,7 +307,7 @@ export default function CommunicationTrackingDashboard() {
                                 </div>
                                 <div>
                                     <p className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-wide">Historical Dispatches</p>
-                                    <p className="font-bold text-[#c4a174] text-xs md:text-sm mt-1 tracking-tight">
+                                    <p className="font-bold text-[#505824] dark:text-[#d4e19c] text-xs md:text-sm mt-1 tracking-tight">
                                         {parseSentEmails(activePreviewEmployee.sent_emails).length} Records Transmitted
                                     </p>
                                 </div>

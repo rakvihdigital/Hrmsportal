@@ -652,13 +652,13 @@ export default function AttendancePage() {
 
   // ─── Status color helpers ─────────────────────────────────────────────────
   const getStatusColor = (stat: string) => {
-    if (stat === "active") return "bg-emerald-500";
+    if (stat === "active") return "bg-[#505824]";
     if (stat === "paused") return "bg-amber-500";
     return darkMode ? "bg-zinc-500" : "bg-slate-400";
   };
 
   const getStatusBadge = (stat: string) => {
-    if (stat === "active") return darkMode ? "bg-emerald-950/30 text-emerald-400" : "bg-emerald-50 text-emerald-700";
+    if (stat === "active") return darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]";
     if (stat === "paused") return darkMode ? "bg-amber-950/30 text-amber-400" : "bg-amber-50 text-amber-700";
     return darkMode ? "bg-zinc-800 text-zinc-400" : "bg-slate-100 text-slate-700";
   };
@@ -728,10 +728,10 @@ export default function AttendancePage() {
       <div className={`rounded-3xl border p-5 md:p-6 shadow-sm transition-colors duration-300 ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+            <h2 className={`text-xl md:text-2xl font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
               Workspace Management
             </h2>
-            <p className={`text-xs md:text-sm mt-1 font-medium ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+            <p className={`text-xs md:text-sm mt-1 font-normal ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
               Record working milestones, project workloads, and verify past daily submissions.
             </p>
           </div>
@@ -744,12 +744,12 @@ export default function AttendancePage() {
 
       {/* ── 8h Shift Complete Banner ── */}
       {showShiftBanner && (
-        <div className="rounded-2xl bg-emerald-600 text-white px-4 md:px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
+        <div className="rounded-2xl bg-[#505824] text-white px-4 md:px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <span className="text-xl">✅</span>
             <div>
               <p className="font-black text-sm tracking-wide">Shift Target Achieved — 8 Hours Completed!</p>
-              <p className="text-xs text-emerald-100 font-medium">
+              <p className="text-xs text-[#edf2e4] font-medium">
                 Your timer is still running. Click <strong>Stop Work</strong> whenever you're ready to finalize your timesheet.
               </p>
             </div>
@@ -757,7 +757,7 @@ export default function AttendancePage() {
           <button
             onClick={handleStop}
             disabled={isStopping}
-            className="bg-white text-emerald-700 font-black text-xs px-5 py-2.5 rounded-xl hover:bg-emerald-50 transition-colors shadow-sm whitespace-nowrap disabled:opacity-60"
+            className="bg-[#ffcf0f] text-[#181f10] font-semibold text-xs px-5 py-2.5 rounded-xl hover:bg-[#f2bd00] transition-colors shadow-sm whitespace-nowrap disabled:opacity-60"
           >
             {isStopping ? "Stopping..." : "Stop Work Now"}
           </button>
@@ -775,9 +775,9 @@ export default function AttendancePage() {
               </h2>
               {status !== "idle" && (
                 <span className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full font-bold ${showShiftBanner
-                  ? "bg-emerald-100 text-emerald-700"
+                  ? "bg-[#edf2e4] text-[#505824]"
                   : status === "active"
-                    ? "bg-emerald-50 text-emerald-700"
+                    ? "bg-[#edf2e4] text-[#505824]"
                     : darkMode ? "bg-amber-950/30 text-amber-400" : "bg-amber-50 text-amber-700"
                   }`}>
                   {showShiftBanner ? "Shift Complete ✓" : status === "active" ? "Tracking Live" : "Paused"}
@@ -786,7 +786,7 @@ export default function AttendancePage() {
             </div>
 
             {/* Clock display */}
-            <div className={`rounded-2xl p-6 md:p-8 text-center mb-5 md:mb-6 shadow-inner transition-colors duration-700 ${status === "paused" ? "bg-amber-950/90 border border-amber-500/25" : showShiftBanner ? "bg-emerald-950" : darkMode ? "bg-zinc-950" : "bg-slate-950"}`}>
+            <div className={`rounded-2xl p-6 md:p-8 text-center mb-5 md:mb-6 shadow-inner transition-colors duration-700 ${status === "paused" ? "bg-amber-950/90 border border-amber-500/25" : showShiftBanner ? "bg-[#1f2614]" : darkMode ? "bg-zinc-950" : "bg-slate-950"}`}>
               {status === "paused" && activeBreak && (
                 <div className="mb-3 flex flex-col items-center gap-1">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
@@ -807,16 +807,16 @@ export default function AttendancePage() {
                 <div className={`text-4xl md:text-5xl font-mono font-black tracking-widest transition-colors duration-300 ${status === "paused"
                   ? "text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.35)]"
                   : showShiftBanner
-                    ? "text-emerald-300 drop-shadow-[0_0_12px_rgba(52,211,153,0.45)]"
+                    ? "text-[#ffcf0f] drop-shadow-[0_0_12px_rgba(255,207,15,0.45)]"
                     : status === "active"
-                      ? "text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.25)]"
+                      ? "text-[#d4e19c] drop-shadow-[0_0_8px_rgba(212,225,156,0.3)]"
                       : "text-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.25)]"
                   }`}>
                   {status === "paused" && activeBreak ? formatTime(breakTimer) : formatTime(timer)}
                 </div>
               )}
               {showShiftBanner && status !== "paused" && (
-                <p className="text-[11px] text-emerald-400 font-bold mt-2 tracking-widest uppercase animate-pulse">
+                <p className="text-[11px] text-[#ffcf0f] font-semibold mt-2 tracking-widest uppercase animate-pulse">
                   8-Hour Target Reached
                 </p>
               )}
@@ -837,7 +837,7 @@ export default function AttendancePage() {
               </div>
               <div className={`w-full h-2.5 rounded-full overflow-hidden ${darkMode ? "bg-zinc-800" : "bg-slate-100"}`}>
                 <div
-                  className={`h-full transition-all duration-500 rounded-full ${showShiftBanner ? "bg-emerald-500" : status === "active" ? "bg-emerald-500" : "bg-amber-500"}`}
+                  className={`h-full transition-all duration-500 rounded-full ${showShiftBanner ? "bg-[#ffcf0f]" : status === "active" ? "bg-[#505824]" : "bg-[#ffcf0f]"}`}
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -854,9 +854,9 @@ export default function AttendancePage() {
                 Current Working Objectives
               </label>
               <input
-                className={`w-full p-3 md:p-4 rounded-xl border placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-sm ${darkMode
-                  ? "bg-zinc-950 border-zinc-700 text-zinc-100 focus:border-emerald-500"
-                  : "bg-slate-50 border-slate-200 text-slate-900 focus:border-emerald-500"
+                className={`w-full p-3 md:p-4 rounded-xl border placeholder-slate-400 focus:outline-none focus:border-[#505824] focus:ring-1 focus:ring-[#505824] transition-all text-sm ${darkMode
+                  ? "bg-zinc-950 border-zinc-700 text-zinc-100 focus:border-[#505824]"
+                  : "bg-slate-50 border-slate-200 text-slate-900 focus:border-[#505824]"
                   }`}
                 placeholder="Ex: Refactoring API endpoints, designing onboarding states..."
                 value={workingOn}
@@ -908,16 +908,16 @@ export default function AttendancePage() {
 
               if (todayHoliday) {
                 return (
-                  <div className={`p-4 rounded-xl text-center border border-dashed ${darkMode ? "bg-violet-950/20 border-violet-800 text-violet-300" : "bg-violet-50 border-violet-300 text-violet-700"}`}>
+                  <div className={`p-4 rounded-xl text-center border border-dashed ${darkMode ? "bg-[#ffcf0f]/10 border-[#ffcf0f]/30 text-[#ffcf0f]" : "bg-[#ffcf0f]/15 border-[#ffcf0f]/50 text-[#505824]"}`}>
                     <p className="text-lg mb-1">🎉</p>
-                    <p className="font-black text-sm">Today is a Holiday!</p>
-                    <p className={`text-xs font-semibold mt-1 ${darkMode ? "text-violet-400" : "text-violet-500"}`}>{todayHoliday.title} — You cannot start a work session today.</p>
+                    <p className="font-semibold text-sm">Today is a Holiday!</p>
+                    <p className={`text-xs font-normal mt-1 ${darkMode ? "text-[#ffcf0f]/80" : "text-[#505824]/80"}`}>{todayHoliday.title} — You cannot start a work session today.</p>
                   </div>
                 );
               }
 
               return (
-                <button onClick={handleStart} className="w-full py-3 md:py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl transition-all tracking-wide text-sm shadow-md">
+                <button onClick={handleStart} className={`w-full py-3 md:py-4 font-semibold rounded-xl transition-all tracking-wide text-sm shadow-md ${darkMode ? "bg-[#d4e19c] hover:bg-[#e1ecaf] text-[#181f10]" : "bg-[#505824] hover:bg-[#3f461b] text-white"}`}>
                   START WORK
                 </button>
               );
@@ -930,8 +930,8 @@ export default function AttendancePage() {
                   className={`py-3 md:py-4 font-bold rounded-xl transition-all tracking-wide text-sm border ${status === "active"
                     ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
                     : darkMode
-                      ? "bg-emerald-950/30 border-emerald-900/30 text-emerald-400 hover:bg-emerald-950/50"
-                      : "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
+                      ? "bg-[#d4e19c]/15 border-[#d4e19c]/30 text-[#d4e19c] hover:bg-[#d4e19c]/25"
+                      : "bg-[#edf2e4] border-[#505824]/25 text-[#505824] hover:bg-[#dfe8ce]"
                     }`}
                 >
                   {status === "active" ? "PAUSE BREAK" : "RESUME WORK"}
@@ -980,27 +980,27 @@ export default function AttendancePage() {
 
           {/* ── Header row ── */}
           <div className="flex items-center justify-between mb-5 md:mb-6">
-            <h2 className={`text-xs md:text-sm font-bold uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>
+            <h2 className={`text-xs md:text-sm font-semibold uppercase tracking-wider ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
               {currentMonthLabel} — Timesheet
             </h2>
-            <span className={`text-[11px] font-semibold px-3 py-1 rounded-full ${darkMode ? "bg-emerald-950/30 text-emerald-400" : "bg-emerald-50 text-emerald-700"}`}>
+            <span className={`text-[11px] font-medium px-3 py-1 rounded-full ${darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]"}`}>
               Today: {todayLabel}
             </span>
           </div>
 
           {/* ── Summary stat cards ── */}
           <div className="grid grid-cols-3 gap-3 mb-6">
-            <div className={`p-3 md:p-4 rounded-2xl border text-center ${darkMode ? "bg-emerald-950/20 border-emerald-900/40" : "bg-emerald-50 border-emerald-200"}`}>
-              <p className={`text-2xl font-black leading-none mb-1 ${darkMode ? "text-emerald-400" : "text-emerald-700"}`}>{fullCount}</p>
-              <p className={`text-[10px] font-semibold ${darkMode ? "text-emerald-600" : "text-emerald-600"}`}>Full shifts (8h+)</p>
+            <div className={`p-3 md:p-4 rounded-2xl border text-center ${darkMode ? "bg-[#d4e19c]/10 border-[#d4e19c]/25" : "bg-[#edf2e4] border-[#505824]/20"}`}>
+              <p className={`text-2xl font-semibold leading-none mb-1 ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`}>{fullCount}</p>
+              <p className={`text-[10px] font-medium ${darkMode ? "text-[#d4e19c]/80" : "text-[#505824]/80"}`}>Full shifts (8h+)</p>
             </div>
-            <div className={`p-3 md:p-4 rounded-2xl border text-center ${darkMode ? "bg-amber-950/20 border-amber-900/40" : "bg-orange-50 border-orange-200"}`}>
-              <p className={`text-2xl font-black leading-none mb-1 ${darkMode ? "text-amber-400" : "text-orange-600"}`}>{shortCount}</p>
-              <p className={`text-[10px] font-semibold ${darkMode ? "text-amber-600" : "text-orange-500"}`}>Under 8 hours</p>
+            <div className={`p-3 md:p-4 rounded-2xl border text-center ${darkMode ? "bg-[#ffcf0f]/10 border-[#ffcf0f]/25" : "bg-[#ffcf0f]/15 border-[#ffcf0f]/40"}`}>
+              <p className={`text-2xl font-semibold leading-none mb-1 ${darkMode ? "text-[#ffcf0f]" : "text-amber-700"}`}>{shortCount}</p>
+              <p className={`text-[10px] font-medium ${darkMode ? "text-[#ffcf0f]/80" : "text-amber-700/80"}`}>Under 8 hours</p>
             </div>
-            <div className={`p-3 md:p-4 rounded-2xl border text-center ${darkMode ? "bg-red-950/20 border-red-900/40" : "bg-red-50 border-red-200"}`}>
-              <p className={`text-2xl font-black leading-none mb-1 ${darkMode ? "text-red-400" : "text-red-600"}`}>{absentCount}</p>
-              <p className={`text-[10px] font-semibold ${darkMode ? "text-red-600" : "text-red-500"}`}>Absent</p>
+            <div className={`p-3 md:p-4 rounded-2xl border text-center ${darkMode ? "bg-rose-950/20 border-rose-900/40" : "bg-rose-50 border-rose-200"}`}>
+              <p className={`text-2xl font-semibold leading-none mb-1 ${darkMode ? "text-rose-400" : "text-rose-600"}`}>{absentCount}</p>
+              <p className={`text-[10px] font-medium ${darkMode ? "text-rose-400/80" : "text-rose-600/80"}`}>Absent</p>
             </div>
           </div>
 
@@ -1012,18 +1012,18 @@ export default function AttendancePage() {
               // ── 1. TODAY with live session ──────────────────────────────
               if (isToday && (status === "active" || status === "paused")) {
                 return (
-                  <div key={dateStr} className={`flex items-center justify-between p-3 md:p-4 rounded-2xl border ring-1 ring-emerald-500 ${darkMode ? "bg-emerald-950/20 border-emerald-800" : "bg-emerald-50/70 border-emerald-300"}`}>
+                  <div key={dateStr} className={`flex items-center justify-between p-3 md:p-4 rounded-2xl border ring-1 ring-[#505824]/40 ${darkMode ? "bg-[#d4e19c]/10 border-[#d4e19c]/35" : "bg-[#edf2e4]/80 border-[#505824]/30"}`}>
                     <div className="min-w-0">
                       <p className={`font-bold text-sm ${darkMode ? "text-white" : "text-slate-900"}`}>{label}</p>
-                      <p className="text-[11px] text-emerald-600 font-medium truncate max-w-[180px]">
+                      <p className="text-[11px] text-[#505824] dark:text-[#d4e19c] font-medium truncate max-w-[180px]">
                         {workingOn || "Active session"}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg border ${darkMode ? "text-emerald-400 bg-emerald-950/40 border-emerald-900/40" : "text-emerald-700 bg-emerald-100 border-emerald-200"}`}>
+                      <span className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg border ${darkMode ? "text-[#d4e19c] bg-[#d4e19c]/15 border-[#d4e19c]/30" : "text-[#505824] bg-[#edf2e4] border-[#505824]/25"}`}>
                         {formatTime(timer)}
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-1 rounded-lg animate-pulse ${darkMode ? "bg-emerald-950/30 text-emerald-400" : "bg-emerald-100 text-emerald-600"}`}>
+                      <span className={`text-[10px] font-bold px-2 py-1 rounded-lg animate-pulse ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f]" : "bg-[#ffcf0f]/25 text-[#505824]"}`}>
                         ● {status === "paused" ? "PAUSED" : "LIVE"}
                       </span>
                     </div>
@@ -1034,18 +1034,18 @@ export default function AttendancePage() {
               // ── 2. TODAY is a holiday (and no active session) ───────────
               if (isToday && holiday) {
                 return (
-                  <div key={dateStr} className={`flex items-center justify-between p-3 md:p-4 rounded-2xl border ring-1 ring-violet-400 ${darkMode ? "bg-violet-950/20 border-violet-800" : "bg-violet-50/70 border-violet-300"}`}>
+                  <div key={dateStr} className={`flex items-center justify-between p-3 md:p-4 rounded-2xl border ring-1 ring-[#ffcf0f]/60 ${darkMode ? "bg-[#ffcf0f]/10 border-[#ffcf0f]/30" : "bg-[#ffcf0f]/15 border-[#ffcf0f]/40"}`}>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <p className={`font-bold text-sm ${darkMode ? "text-white" : "text-slate-900"}`}>{label}</p>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${darkMode ? "bg-violet-900/40 text-violet-300" : "bg-violet-100 text-violet-600"}`}>TODAY</span>
+                        <p className={`font-semibold text-sm ${darkMode ? "text-white" : "text-slate-900"}`}>{label}</p>
+                        <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${darkMode ? "bg-[#ffcf0f]/20 text-[#ffcf0f]" : "bg-[#ffcf0f]/30 text-[#505824]"}`}>TODAY</span>
                       </div>
-                      <p className={`text-[11px] font-medium ${darkMode ? "text-violet-400" : "text-violet-600"}`}>
+                      <p className={`text-[11px] font-normal ${darkMode ? "text-[#ffcf0f]/90" : "text-[#505824]"}`}>
                         🎉 {holiday.title}
                         {holiday.description ? ` — ${holiday.description}` : ""}
                       </p>
                     </div>
-                    <span className={`text-[10px] font-bold px-2 py-1 rounded-lg shrink-0 ${darkMode ? "bg-violet-900/40 text-violet-300" : "bg-violet-100 text-violet-600"}`}>
+                    <span className={`text-[10px] font-medium px-2 py-1 rounded-lg shrink-0 ${darkMode ? "bg-[#ffcf0f]/20 text-[#ffcf0f]" : "bg-[#ffcf0f]/30 text-[#505824]"}`}>
                       Holiday
                     </span>
                   </div>
@@ -1055,14 +1055,14 @@ export default function AttendancePage() {
               // ── 3. Company holiday (past day) ───────────────────────────
               if (holiday) {
                 return (
-                  <div key={dateStr} className={`flex items-center justify-between p-3 rounded-2xl border border-dashed ${darkMode ? "border-violet-800/50 bg-violet-950/10" : "border-violet-200 bg-violet-50/40"}`}>
+                  <div key={dateStr} className={`flex items-center justify-between p-3 rounded-2xl border border-dashed ${darkMode ? "border-[#ffcf0f]/25 bg-[#ffcf0f]/5" : "border-[#ffcf0f]/40 bg-[#ffcf0f]/10"}`}>
                     <div className="min-w-0">
-                      <p className={`font-semibold text-sm ${darkMode ? "text-violet-300" : "text-violet-700"}`}>{label}</p>
-                      <p className={`text-[11px] font-medium ${darkMode ? "text-violet-500" : "text-violet-500"}`}>
+                      <p className={`font-medium text-sm ${darkMode ? "text-[#ffcf0f]" : "text-[#505824]"}`}>{label}</p>
+                      <p className={`text-[11px] font-normal ${darkMode ? "text-[#ffcf0f]/75" : "text-[#505824]/80"}`}>
                         🎉 {holiday.title}
                       </p>
                     </div>
-                    <span className={`text-[10px] font-bold px-2 py-1 rounded-lg shrink-0 ${darkMode ? "bg-violet-900/30 text-violet-400" : "bg-violet-100 text-violet-600"}`}>
+                    <span className={`text-[10px] font-medium px-2 py-1 rounded-lg shrink-0 ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f]" : "bg-[#ffcf0f]/25 text-[#505824]"}`}>
                       {holiday.category}
                     </span>
                   </div>
@@ -1100,8 +1100,8 @@ export default function AttendancePage() {
                   key={record.id}
                   className={`group flex items-center justify-between p-3 md:p-4 rounded-2xl border gap-3 transition-all ${isOver
                     ? darkMode
-                      ? "bg-emerald-950/20 border-emerald-900/40 hover:bg-emerald-950/30"
-                      : "bg-emerald-50/60 border-emerald-200/60 hover:bg-emerald-50"
+                      ? "bg-[#d4e19c]/[0.07] border-[#d4e19c]/25 hover:bg-[#d4e19c]/12"
+                      : "bg-[#edf2e4]/70 border-[#505824]/20 hover:bg-[#edf2e4]"
                     : darkMode
                       ? "bg-red-950/20 border-red-900/40 hover:bg-red-950/30"
                       : "bg-red-50/40 border-red-200/50 hover:bg-red-50"
@@ -1116,7 +1116,7 @@ export default function AttendancePage() {
                           onChange={(e) => setEditTask(e.target.value)}
                           className={`p-1.5 border rounded-lg text-xs w-full max-w-xs focus:outline-none ${darkMode ? "bg-zinc-950 border-zinc-700 text-zinc-100" : "bg-white border-slate-200 text-slate-900"}`}
                         />
-                        <button onClick={() => saveInlineEdit(record.id)} className="text-xs text-emerald-600 font-bold hover:underline">Save</button>
+                        <button onClick={() => saveInlineEdit(record.id)} className="text-xs text-[#505824] dark:text-[#d4e19c] font-semibold hover:underline">Save</button>
                         <button onClick={() => setEditingId(null)} className="text-xs text-slate-400 font-bold hover:underline">Cancel</button>
                       </div>
                     ) : (
@@ -1129,12 +1129,12 @@ export default function AttendancePage() {
                   <div className="flex items-center gap-2 md:gap-3 shrink-0">
                     <div className="text-right">
                       <p className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg border ${isOver
-                        ? darkMode ? "text-emerald-400 bg-emerald-950/40 border-emerald-900/40" : "text-emerald-700 bg-emerald-100 border-emerald-200"
+                        ? darkMode ? "text-[#d4e19c] bg-[#d4e19c]/15 border-[#d4e19c]/30" : "text-[#505824] bg-[#edf2e4] border-[#505824]/25"
                         : darkMode ? "text-red-400 bg-red-950/30 border-red-900/40" : "text-red-600 bg-red-100 border-red-200"
                         }`}>
                         {formatTime(record.total_work_seconds)}
                       </p>
-                      <p className={`text-[10px] font-semibold mt-0.5 ${isOver ? "text-emerald-500" : "text-red-400"}`}>
+                      <p className={`text-[10px] font-semibold mt-0.5 ${isOver ? "text-[#505824] dark:text-[#d4e19c]" : "text-rose-500"}`}>
                         {isOver ? "✓ Full shift" : "⚠ Incomplete"}
                       </p>
                     </div>

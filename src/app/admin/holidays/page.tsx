@@ -153,16 +153,16 @@ export default function HolidaysManagementPage() {
     switch (category) {
       case "Public":
         return darkMode
-          ? "bg-emerald-950/40 text-emerald-400 border-emerald-900/60"
-          : "bg-emerald-50 text-emerald-700 border-emerald-200/60";
+          ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30"
+          : "bg-[#edf2e4] text-[#505824] border-[#505824]/25";
       case "Company Off":
         return darkMode
           ? "bg-amber-950/40 text-amber-400 border-amber-900/60"
           : "bg-amber-50 text-amber-700 border-amber-200/60";
       default:
         return darkMode
-          ? "bg-blue-950/40 text-blue-400 border-blue-900/60"
-          : "bg-blue-50 text-blue-700 border-blue-200/60";
+          ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30"
+          : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45";
     }
   };
 
@@ -182,8 +182,8 @@ export default function HolidaysManagementPage() {
 
   return (
     <div
-      className={`min-h-screen antialiased p-4 md:p-8 pt-6 space-y-6 transition-colors duration-300 ${
-        darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+      className={`antialiased space-y-6 transition-colors duration-300 ${
+        darkMode ? "text-zinc-100" : "text-slate-800"
       }`}
     >
       <div className="max-w-7xl mx-auto space-y-6">
@@ -351,7 +351,7 @@ export default function HolidaysManagementPage() {
                                   onChange={handleEditInputChange}
                                   className={`w-full h-9 px-2 text-sm font-semibold border rounded-lg outline-none transition-all ${
                                     darkMode
-                                      ? "bg-zinc-950 border-zinc-700 text-white focus:border-indigo-500"
+                                      ? "bg-zinc-950 border-zinc-700 text-white focus:border-[#d4e19c]"
                                       : "bg-white border-slate-200 text-slate-800 focus:border-slate-400"
                                   }`}
                                 />
@@ -432,7 +432,7 @@ export default function HolidaysManagementPage() {
                                   <button
                                     onClick={() => handleUpdateHoliday(item.id)}
                                     disabled={isSubmitting}
-                                    className="h-8 px-3 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-colors cursor-pointer disabled:opacity-50"
+                                    className="h-8 px-3 bg-[#505824] text-white rounded-lg text-xs font-bold hover:bg-[#3f461b] transition-colors cursor-pointer disabled:opacity-50"
                                   >
                                     Save
                                   </button>
@@ -646,7 +646,7 @@ export default function HolidaysManagementPage() {
                               <button
                                 onClick={() => handleUpdateHoliday(item.id)}
                                 disabled={isSubmitting}
-                                className="flex-1 h-9 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors cursor-pointer disabled:opacity-50"
+                                className="flex-1 h-9 bg-[#505824] text-white rounded-xl text-xs font-bold hover:bg-[#3f461b] transition-colors cursor-pointer disabled:opacity-50"
                               >
                                 Save Changes
                               </button>
@@ -750,7 +750,7 @@ export default function HolidaysManagementPage() {
                     onChange={handleInputChange}
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                     }`}
                   />
@@ -772,7 +772,7 @@ export default function HolidaysManagementPage() {
                     onChange={handleInputChange}
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all font-mono ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-700 focus:border-[#505824]"
                     }`}
                   />
@@ -792,7 +792,7 @@ export default function HolidaysManagementPage() {
                     onChange={handleInputChange}
                     className={`w-full h-11 border rounded-xl px-4 font-bold text-sm outline-none cursor-pointer transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-700 focus:border-[#505824]"
                     }`}
                   >
@@ -818,7 +818,7 @@ export default function HolidaysManagementPage() {
                     onChange={handleInputChange}
                     className={`w-full p-3 border rounded-xl text-sm font-medium outline-none transition-all resize-none ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                     }`}
                   />

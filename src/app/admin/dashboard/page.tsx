@@ -400,15 +400,15 @@ export default function AdminAnalyticsDashboard() {
                       : "bg-[#edf2e4] text-[#505824]"
                     : metric.tone === "emerald"
                       ? darkMode
-                        ? "bg-emerald-400/15 text-emerald-300"
-                        : "bg-emerald-50 text-emerald-700"
+                        ? "bg-[#d4e19c]/15 text-[#d4e19c]"
+                        : "bg-[#edf2e4] text-[#505824]"
                       : metric.tone === "amber"
                         ? darkMode
                           ? "bg-amber-300/15 text-amber-200"
                           : "bg-amber-50 text-amber-700"
                         : darkMode
-                          ? "bg-sky-400/15 text-sky-300"
-                          : "bg-sky-50 text-sky-700"
+                          ? "bg-[#ffcf0f]/15 text-[#ffcf0f]"
+                          : "bg-[#ffcf0f]/20 text-[#505824]"
                 }`}
               >
                 {metric.icon}
@@ -440,7 +440,7 @@ export default function AdminAnalyticsDashboard() {
             </div>
             <span
               className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
-                darkMode ? "bg-emerald-400/15 text-emerald-300" : "bg-emerald-50 text-emerald-700"
+                darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]"
               }`}
             >
               {collectionPercentage}% collected
@@ -708,12 +708,12 @@ export default function AdminAnalyticsDashboard() {
                           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
                             project.status === "Completed"
                               ? darkMode
-                                ? "bg-emerald-400/15 text-emerald-300"
-                                : "bg-emerald-50 text-emerald-700"
+                                ? "bg-[#d4e19c]/15 text-[#d4e19c]"
+                                : "bg-[#edf2e4] text-[#505824]"
                               : project.status === "In Progress"
                                 ? darkMode
-                                  ? "bg-sky-400/15 text-sky-300"
-                                  : "bg-sky-50 text-sky-700"
+                                  ? "bg-[#ffcf0f]/15 text-[#ffcf0f]"
+                                  : "bg-[#ffcf0f]/20 text-[#505824]"
                                 : darkMode
                                   ? "bg-amber-300/15 text-amber-200"
                                   : "bg-amber-50 text-amber-700"
@@ -761,7 +761,7 @@ export default function AdminAnalyticsDashboard() {
               </div>
               <span
                 className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                  darkMode ? "bg-emerald-400/15 text-emerald-300" : "bg-emerald-50 text-emerald-700"
+                  darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]"
                 }`}
               >
                 <CircleDollarSign className="h-5 w-5" />
@@ -770,8 +770,8 @@ export default function AdminAnalyticsDashboard() {
 
             <div className="space-y-3">
               {[
-                { label: "Incentives", amount: payrollMetrics.breakdown.incentive, dot: "bg-emerald-500" },
-                { label: "Allowances", amount: payrollMetrics.breakdown.allowance, dot: "bg-sky-500" },
+                { label: "Incentives", amount: payrollMetrics.breakdown.incentive, dot: "bg-[#505824]" },
+                { label: "Allowances", amount: payrollMetrics.breakdown.allowance, dot: "bg-[#ffcf0f]" },
                 { label: "Bonuses", amount: payrollMetrics.breakdown.bonus, dot: "bg-[#8fa548]" },
                 { label: "Deductions", amount: payrollMetrics.breakdown.deduction, dot: "bg-rose-500" },
               ].map((item) => (
@@ -844,8 +844,8 @@ export default function AdminAnalyticsDashboard() {
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                     attendanceTab === "present"
                       ? darkMode
-                        ? "bg-emerald-500/20 text-emerald-300 shadow-xs"
-                        : "bg-white text-emerald-700 shadow-xs"
+                        ? "bg-[#d4e19c]/20 text-[#d4e19c] shadow-xs"
+                        : "bg-white text-[#505824] shadow-xs"
                       : mutedTextClass
                   }`}
                 >
@@ -914,7 +914,7 @@ export default function AdminAnalyticsDashboard() {
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
-                          darkMode ? "bg-emerald-400/15 text-emerald-300" : "bg-emerald-50 text-emerald-700"
+                          darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]"
                         }`}
                       >
                         {emp.name.slice(0, 2).toUpperCase()}
@@ -930,8 +930,8 @@ export default function AdminAnalyticsDashboard() {
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           emp.ongoing
-                            ? darkMode ? "bg-sky-400/15 text-sky-300" : "bg-sky-50 text-sky-700"
-                            : darkMode ? "bg-emerald-400/15 text-emerald-300" : "bg-emerald-50 text-emerald-700"
+                            ? darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f]" : "bg-[#ffcf0f]/20 text-[#505824]"
+                            : darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]"
                         }`}
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-current" />

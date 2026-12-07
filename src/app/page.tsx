@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { createClient } from "@supabase/supabase-js";
-import { useTheme } from "@/app/providers/ThemeProvider"; 
+import { Eye, EyeOff, Moon, Sun } from "lucide-react";
+import { useTheme } from "@/app/providers/ThemeProvider";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || "",
@@ -17,11 +18,10 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const { darkMode, toggleTheme } = useTheme();
   const router = useRouter();
 
-  // Sync HTML root for any external global styles
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add("dark");
@@ -132,171 +132,178 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col items-center justify-center px-4 relative overflow-hidden transition-colors duration-300 ${
-      darkMode 
-        ? "bg-zinc-950 text-zinc-100" 
-        : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#505824]/10 via-slate-50 to-slate-100 text-slate-900"
-    }`}>
-      
-      {/* Ambient background glow accentuation grids */}
-      <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] blur-[120px] rounded-full pointer-events-none transition-colors duration-300 ${
-        darkMode ? "bg-[#505824]/10" : "bg-[#505824]/5"
-      }`} />
+    <div
+      className={`relative min-h-screen flex items-center justify-center px-4 py-8 overflow-hidden transition-colors duration-300 ${
+        darkMode ? "bg-[#0b0f0a] text-zinc-100" : "bg-[#e9eee0] text-slate-900"
+      }`}
+    >
+      {/* Top brand accent hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#505824] via-[#ffcf0f] to-[#505824]"
+      />
 
-      {/* Primary user-interaction execution module card layout */}
-      <div className={`w-full max-w-md backdrop-blur-xl rounded-3xl p-8 md:p-10 relative z-10 transition-all duration-300 border ${
-        darkMode 
-          ? "bg-zinc-900/90 border-zinc-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.4)]" 
-          : "bg-white/80 border-slate-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
-      }`}>
-        
-        {/* THEME TOGGLE ELEMENT */}
-        <div className="absolute top-5 right-5 z-20">
+      {/* Ambient radial glow */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 ${
+          darkMode
+            ? "bg-[radial-gradient(ellipse_at_top_right,_rgba(255,207,15,0.09),_transparent_45%),radial-gradient(ellipse_at_bottom_left,_rgba(163,190,94,0.12),_transparent_50%)]"
+            : "bg-[radial-gradient(ellipse_at_top_right,_rgba(255,207,15,0.22),_transparent_45%),radial-gradient(ellipse_at_bottom_left,_rgba(80,88,36,0.15),_transparent_50%)]"
+        }`}
+      />
+
+      {/* Centered Login Card */}
+      <div
+        className={`relative z-10 w-full max-w-[420px] overflow-hidden rounded-3xl border transition-all duration-300 ${
+          darkMode
+            ? "border-[#d4e19c]/15 bg-[#151916] shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
+            : "border-[#505824]/15 bg-white shadow-[0_20px_60px_rgba(35,42,20,0.12)]"
+        }`}
+      >
+        {/* Sleek top brand accent strip */}
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#505824] via-[#ffcf0f] to-[#505824]" />
+
+        <div className="relative p-7 sm:p-9">
+          {/* Theme toggle */}
           <button
             type="button"
             onClick={toggleTheme}
-            className={`p-2 rounded-xl border hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm ${
+            className={`absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-xl border transition-all duration-150 ${
               darkMode
-                ? "bg-zinc-800/80 border-zinc-700/60 text-zinc-300"
-                : "bg-slate-100/80 border-slate-200/60 text-slate-700"
+                ? "border-[#d4e19c]/15 bg-white/[0.05] text-[#ffcf0f] hover:bg-white/[0.1]"
+                : "border-[#505824]/15 bg-[#f2f5ea] text-[#505824] hover:bg-[#e7ecd9]"
             }`}
-            aria-label="Toggle theme mode"
+            aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
           >
-            {darkMode ? (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 text-amber-400">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m0 13.5V21M4.22 4.22l1.58 1.58m12.42 12.42l1.58 1.58M3 12h2.25m13.5 0H21M4.22 19.78l1.58-1.58M17.64 6.36l1.58-1.58M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 text-slate-700">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998z" />
-              </svg>
-            )}
+            {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-        </div>
 
-        {/* BRAND LOGO DESIGN CONTAINER */}
-        <div className="flex justify-center mb-6">
-          <Image
-            src="/logo-full.png"
-            alt="Rakvih Logo"
-            width={112}
-            height={112}
-            className={`w-28 h-auto object-contain ${darkMode ? "brightness-110 contrast-125" : ""}`}
-            priority
-          />
-        </div>
-
-        {/* COMPONENT META DATA ENTRIES */}
-        <div className="text-center mb-8">
-          <h1 className={`text-2xl md:text-3xl font-extrabold tracking-tight transition-colors duration-300 ${
-            darkMode ? "text-[#d4dc9b]" : "text-[#505824]"
-          }`}>
-            CRM Portal
-          </h1>
-          <p className={`text-sm mt-2 font-medium transition-colors duration-300 ${
-            darkMode ? "text-zinc-400" : "text-slate-500"
-          }`}>
-            Provide identity vectors to access dashboard utilities
-          </p>
-        </div>
-
-        {/* INPUT INTERACTION CONTROL PANELS */}
-        <form onSubmit={handleLogin} className="space-y-5">
-          
-          <div>
-            <label className={`text-xs font-bold tracking-wider uppercase mb-2 block transition-colors duration-300 ${
-              darkMode ? "text-[#d4dc9b]/80" : "text-[#505824]/80"
-            }`}>
-              Email Address
-            </label>
-            <input
-              type="email"
-              placeholder="name@rakvih.com"
-              disabled={isLoading}
-              className={`w-full h-12 rounded-xl px-4 outline-none transition-all duration-200 border disabled:opacity-60 focus:ring-4 ${
+          {/* Centered Logo */}
+          <div className="flex justify-center mb-5 mt-1">
+            <span
+              className={`flex h-24 w-24 items-center justify-center rounded-2xl p-3 transition-colors ${
                 darkMode
-                  ? "bg-zinc-800/40 border-zinc-700 text-zinc-100 placeholder-zinc-500 focus:border-[#d4dc9b] focus:bg-zinc-800 focus:ring-[#d4dc9b]/10"
-                  : "bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#505824] focus:bg-white focus:ring-[#505824]/10"
+                  ? "bg-[#f8faef] ring-1 ring-[#ffcf0f]/50 shadow-md"
+                  : "bg-[#f6f8f1] ring-1 ring-[#505824]/15"
               }`}
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (error) setError("");
-              }}
-              required
-            />
+            >
+              <Image
+                src="/logo-full.png"
+                alt="Rakvih Logo"
+                width={84}
+                height={84}
+                className="h-auto w-full object-contain"
+                priority
+              />
+            </span>
           </div>
 
-          <div>
-            <label className={`text-xs font-bold tracking-wider uppercase mb-2 block transition-colors duration-300 ${
-              darkMode ? "text-[#d4dc9b]/80" : "text-[#505824]/80"
-            }`}>
-              Password
-            </label>
-            <div className="relative w-full">
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="••••••••"
-                disabled={isLoading}
-                className={`w-full h-12 rounded-xl pl-4 pr-12 outline-none transition-all duration-200 border disabled:opacity-60 focus:ring-4 ${
-                  darkMode
-                    ? "bg-zinc-800/40 border-zinc-700 text-zinc-100 placeholder-zinc-500 focus:border-[#d4dc9b] focus:bg-zinc-800 focus:ring-[#d4dc9b]/10"
-                    : "bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#505824] focus:bg-white focus:ring-[#505824]/10"
+          {/* Title only — clean and minimal */}
+          <h1
+            className={`text-center text-2xl font-semibold tracking-tight mb-7 ${
+              darkMode ? "text-[#d4e19c]" : "text-[#505824]"
+            }`}
+          >
+            CRM Portal
+          </h1>
+
+          {/* Form */}
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label
+                htmlFor="login-email"
+                className={`mb-1.5 block text-xs font-semibold uppercase tracking-wider ${
+                  darkMode ? "text-[#d4e19c]/85" : "text-[#505824]/85"
                 }`}
-                value={password}
+              >
+                Email Address
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                placeholder="name@rakvih.com"
+                disabled={isLoading}
+                className={`h-12 w-full rounded-xl border px-4 text-sm outline-none transition-all duration-200 disabled:opacity-60 focus:ring-4 ${
+                  darkMode
+                    ? "border-white/10 bg-[#0d110b] text-zinc-100 placeholder-zinc-500 focus:border-[#d4e19c] focus:ring-[#d4e19c]/15"
+                    : "border-slate-200 bg-[#f6f8f1] text-slate-900 placeholder-slate-400 focus:border-[#505824] focus:bg-white focus:ring-[#505824]/12"
+                }`}
+                value={email}
                 onChange={(e) => {
-                  setPassword(e.target.value);
+                  setEmail(e.target.value);
                   if (error) setError("");
                 }}
                 required
               />
-              
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className={`absolute right-4 top-1/2 -translate-y-1/2 p-1 transition-colors duration-150 rounded-lg focus:outline-none ${
-                  darkMode ? "text-zinc-500 hover:text-zinc-300" : "text-slate-400 hover:text-slate-600"
+            </div>
+
+            <div>
+              <label
+                htmlFor="login-password"
+                className={`mb-1.5 block text-xs font-semibold uppercase tracking-wider ${
+                  darkMode ? "text-[#d4e19c]/85" : "text-[#505824]/85"
                 }`}
-                tabIndex={-1}
               >
-                {showPassword ? (
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-                  </svg>
-                ) : (
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                  </svg>
-                )}
-              </button>
+                Password
+              </label>
+              <div className="relative w-full">
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="••••••••"
+                  disabled={isLoading}
+                  className={`h-12 w-full rounded-xl border pl-4 pr-12 text-sm outline-none transition-all duration-200 disabled:opacity-60 focus:ring-4 ${
+                    darkMode
+                      ? "border-white/10 bg-[#0d110b] text-zinc-100 placeholder-zinc-500 focus:border-[#d4e19c] focus:ring-[#d4e19c]/15"
+                      : "border-slate-200 bg-[#f6f8f1] text-slate-900 placeholder-slate-400 focus:border-[#505824] focus:bg-white focus:ring-[#505824]/12"
+                  }`}
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (error) setError("");
+                  }}
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className={`absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 transition-colors ${
+                    darkMode
+                      ? "text-zinc-500 hover:bg-white/5 hover:text-zinc-200"
+                      : "text-slate-400 hover:bg-slate-200/60 hover:text-[#505824]"
+                  }`}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  tabIndex={-1}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
-          </div>
 
-          {error && (
-            <div className={`text-xs md:text-sm p-3.5 rounded-xl flex items-center gap-2 font-medium transition-colors duration-300 border ${
-              darkMode ? "bg-red-950/20 border-red-900/30 text-red-400" : "bg-red-50 border-red-100 text-red-600"
-            }`}>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 shrink-0">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-              </svg>
-              <span>{error}</span>
-            </div>
-          )}
+            {error && (
+              <div
+                className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-xs sm:text-sm font-medium ${
+                  darkMode
+                    ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                    : "border-rose-200 bg-rose-50 text-rose-700"
+                }`}
+              >
+                <span className="h-2 w-2 shrink-0 rounded-full bg-rose-500" />
+                <span>{error}</span>
+              </div>
+            )}
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className={`w-full h-12 rounded-xl active:scale-[0.98] transition-all duration-200 font-bold tracking-wide mt-2 flex items-center justify-center disabled:opacity-50 ${
-              darkMode 
-                ? "bg-[#eab308] hover:bg-[#ca8a04] text-zinc-950 shadow-none" 
-                : "bg-[#ffcf0f] hover:bg-[#eab308] text-[#505824] shadow-md shadow-[#ffcf0f]/20"
-            }`}
-          >
-            {isLoading ? "Validating Session Vector..." : "Sign In to Workspace"}
-          </button>
-
-        </form>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="mt-2 flex h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#ffcf0f] to-[#f0bc00] text-sm font-semibold text-[#181f10] shadow-[0_8px_24px_rgba(255,207,15,0.28)] transition-all duration-200 hover:brightness-105 active:scale-[0.99] disabled:opacity-50"
+            >
+              {isLoading ? "Signing in..." : "Sign In"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

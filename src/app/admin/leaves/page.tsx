@@ -146,7 +146,7 @@ export default function AdminLeavesPage() {
 
   return (
     <main
-      className={`min-h-screen p-4 md:p-8 pt-6 transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+      className={`transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"
         }`}
     >
       <div className="max-w-7xl mx-auto space-y-6">
@@ -209,7 +209,7 @@ export default function AdminLeavesPage() {
           {/* Card 2 */}
           <div className={`p-4 sm:p-5 rounded-2xl border shadow-sm transition-colors ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
             }`}>
-            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-500">
+            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#505824] dark:text-[#d4e19c]">
               Sick Days
             </span>
             <div className={`text-xl sm:text-2xl font-black mt-1 ${darkMode ? "text-white" : "text-slate-900"}`}>
@@ -220,7 +220,7 @@ export default function AdminLeavesPage() {
           {/* Card 3 */}
           <div className={`p-4 sm:p-5 rounded-2xl border shadow-sm transition-colors ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
             }`}>
-            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-blue-500">
+            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-[#ffcf0f]">
               Casual Days
             </span>
             <div className={`text-xl sm:text-2xl font-black mt-1 ${darkMode ? "text-white" : "text-slate-900"}`}>
@@ -347,7 +347,7 @@ export default function AdminLeavesPage() {
                         <td className="px-6 py-4 align-top">
                           <span
                             className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase border ${item.status === "Approved"
-                                ? "bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-900/30"
+                                ? "bg-[#edf2e4] text-[#505824] border-[#505824]/25 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c] dark:border-[#d4e19c]/30"
                                 : item.status === "Rejected"
                                   ? "bg-rose-50 text-rose-700 border-rose-100 dark:bg-rose-950/30 dark:text-rose-400 dark:border-rose-900/30"
                                   : "bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-900/30"
@@ -364,7 +364,7 @@ export default function AdminLeavesPage() {
                                 <div className="flex items-center justify-end gap-2">
                                   <button
                                     onClick={() => handleApprove(item.id)}
-                                    className="h-8 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition-colors shadow-sm cursor-pointer"
+                                    className="h-8 px-3 bg-[#505824] hover:bg-[#3f461b] text-white text-xs font-bold rounded-lg transition-colors shadow-sm cursor-pointer"
                                   >
                                     Approve
                                   </button>
@@ -494,7 +494,7 @@ export default function AdminLeavesPage() {
 
                         <span
                           className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase border ${item.status === "Approved"
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-900/30"
+                              ? "bg-[#edf2e4] text-[#505824] border-[#505824]/25 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c] dark:border-[#d4e19c]/30"
                               : item.status === "Rejected"
                                 ? "bg-rose-50 text-rose-700 border-rose-100 dark:bg-rose-950/30 dark:text-rose-400 dark:border-rose-900/30"
                                 : "bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-900/30"
@@ -522,7 +522,7 @@ export default function AdminLeavesPage() {
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => handleApprove(item.id)}
-                              className="flex-1 h-9 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl transition-colors shadow-sm cursor-pointer"
+                              className="flex-1 h-9 bg-[#505824] hover:bg-[#3f461b] text-white text-[11px] font-bold rounded-xl transition-colors shadow-sm cursor-pointer"
                             >
                               Approve
                             </button>

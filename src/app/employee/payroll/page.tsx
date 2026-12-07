@@ -145,14 +145,14 @@ export default function EmployeePayrollDashboard() {
     }`}>
       <div className="space-y-6 md:space-y-8">
 
-        {/* Header */}
+        {/* Unified Page Header matching Attendance */}
         <div className={`p-5 md:p-6 border rounded-3xl shadow-sm transition-colors ${
           darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
         }`}>
-          <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
-            My Payroll & Incentives
-          </h1>
-          <p className={`text-xs font-medium mt-1 ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+          <h2 className={`text-xl md:text-2xl font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+            My Payslips &amp; Incentives
+          </h2>
+          <p className={`text-xs md:text-sm font-normal mt-1 ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
             View your personal incentive totals, payout horizon, and full transaction history.
           </p>
         </div>
@@ -208,19 +208,19 @@ export default function EmployeePayrollDashboard() {
                 <div className="p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div className="space-y-2">
                     <p className={`text-[10px] md:text-xs font-bold uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Account</p>
-                    <p className={`text-base md:text-lg font-black ${darkMode ? "text-white" : "text-slate-900"}`}>{employee.name}</p>
+                    <p className={`text-base md:text-lg font-semibold ${darkMode ? "text-white" : "text-slate-900"}`}>{employee.name}</p>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[10px] md:text-[11px] font-mono font-bold px-2 py-0.5 rounded-md ${
+                      <span className={`text-[10px] md:text-[11px] font-mono font-medium px-2 py-0.5 rounded-md ${
                         darkMode ? "bg-zinc-800 text-zinc-400" : "bg-slate-100 text-slate-500"
                       }`}>
                         {employee.employee_id}
                       </span>
-                      <span className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                      <span className={`text-[10px] md:text-[11px] font-medium px-2 py-0.5 rounded-md ${
                         darkMode ? "bg-zinc-800 text-zinc-400" : "bg-slate-100 text-slate-500"
                       }`}>
                         {employee.role}
                       </span>
-                      <span className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-md border ${
+                      <span className={`text-[10px] md:text-[11px] font-medium px-2 py-0.5 rounded-md border ${
                         darkMode 
                           ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" 
                           : "bg-[#edf2e4] text-[#505824] border-[#505824]/20"
@@ -230,10 +230,10 @@ export default function EmployeePayrollDashboard() {
                     </div>
                   </div>
                   <div className="sm:text-right">
-                    <p className={`text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1 ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>
+                    <p className={`text-[10px] md:text-xs font-medium uppercase tracking-wider mb-1 ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>
                       Total Incentives Earned
                     </p>
-                    <p className="text-3xl md:text-4xl font-black text-emerald-500 font-mono tracking-tight">
+                    <p className={`text-3xl md:text-4xl font-semibold font-mono tracking-tight ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`}>
                       ₹{calculateIncentivesTotal(employee.id, incentiveMonths).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </p>
                     <p className={`text-[11px] font-semibold mt-1 ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>
@@ -262,8 +262,8 @@ export default function EmployeePayrollDashboard() {
                   darkMode ? "text-zinc-400" : "text-slate-500"
                 }`}>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    Total Paid: <span className="text-emerald-500 font-bold">₹{totalPaidAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#505824] dark:bg-[#d4e19c]" />
+                    Total Paid: <span className="text-[#505824] dark:text-[#d4e19c] font-semibold">₹{totalPaidAmount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                   </span>
                   <span className={darkMode ? "text-zinc-800 hidden sm:inline" : "text-slate-200 hidden sm:inline"}>|</span>
                   <span className="flex items-center gap-1.5">
@@ -303,13 +303,13 @@ export default function EmployeePayrollDashboard() {
                               })}
                             </td>
                             <td className="py-4 px-6">
-                              <span className={`text-[9px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded border ${
+                              <span className={`text-[9px] uppercase font-medium tracking-wider px-2 py-0.5 rounded border ${
                                 inc.type === "incentive"
-                                  ? (darkMode ? "bg-emerald-950/40 text-emerald-400 border-emerald-900/50" : "bg-emerald-50 text-emerald-700 border-emerald-100")
+                                  ? (darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" : "bg-[#edf2e4] text-[#505824] border-[#505824]/20")
                                   : inc.type === "bonus"
-                                  ? (darkMode ? "bg-blue-950/40 text-blue-400 border-blue-900/50" : "bg-blue-50 text-blue-700 border-blue-100")
+                                  ? (darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40")
                                   : inc.type === "allowance"
-                                  ? (darkMode ? "bg-amber-950/40 text-amber-400 border-amber-900/50" : "bg-amber-50 text-amber-700 border-amber-100")
+                                  ? (darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40")
                                   : (darkMode ? "bg-rose-950/40 text-rose-400 border-rose-900/50" : "bg-rose-50 text-rose-700 border-rose-100")
                               }`}>
                                 {inc.type}
@@ -332,14 +332,14 @@ export default function EmployeePayrollDashboard() {
                             <td className="py-4 px-6 text-center">
                               <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold border select-none ${
                                 inc.payment_status === "Paid"
-                                  ? (darkMode ? "bg-emerald-950/30 text-emerald-400 border-emerald-900/50" : "bg-emerald-50 text-emerald-700 border-emerald-200")
+                                  ? (darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30" : "bg-[#edf2e4] text-[#505824] border-[#505824]/25")
                                   : (darkMode ? "bg-amber-950/30 text-amber-400 border-amber-900/50" : "bg-amber-50 text-amber-700 border-amber-200")
                               }`}>
                                 {inc.payment_status === "Paid" ? "🟢 Paid" : "🔴 Unpaid"}
                               </span>
                             </td>
                             <td className={`py-4 px-6 text-right font-mono font-bold text-sm ${
-                              inc.type === "deduction" ? "text-rose-500" : "text-emerald-500"
+                              inc.type === "deduction" ? "text-rose-500" : "text-[#505824] dark:text-[#d4e19c]"
                             }`}>
                               {inc.type === "deduction" ? "-" : "+"}₹
                               {Number(inc.amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
@@ -362,13 +362,13 @@ export default function EmployeePayrollDashboard() {
                               day: "numeric",
                             })}
                           </span>
-                          <span className={`text-[9px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded border ${
+                          <span className={`text-[9px] uppercase font-medium tracking-wider px-2 py-0.5 rounded border ${
                             inc.type === "incentive"
-                              ? (darkMode ? "bg-emerald-950/40 text-emerald-400 border-emerald-900/50" : "bg-emerald-50 text-emerald-700 border-emerald-100")
+                              ? (darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" : "bg-[#edf2e4] text-[#505824] border-[#505824]/20")
                               : inc.type === "bonus"
-                              ? (darkMode ? "bg-blue-950/40 text-blue-400 border-blue-900/50" : "bg-blue-50 text-blue-700 border-blue-100")
+                              ? (darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40")
                               : inc.type === "allowance"
-                              ? (darkMode ? "bg-amber-950/40 text-amber-400 border-amber-900/50" : "bg-amber-50 text-amber-700 border-amber-100")
+                              ? (darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40")
                               : (darkMode ? "bg-rose-950/40 text-rose-400 border-rose-900/50" : "bg-rose-50 text-rose-700 border-rose-100")
                           }`}>
                             {inc.type}
@@ -395,13 +395,13 @@ export default function EmployeePayrollDashboard() {
                         <div className="flex items-center justify-between pt-1">
                           <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl text-[10px] font-bold border select-none ${
                             inc.payment_status === "Paid"
-                              ? (darkMode ? "bg-emerald-950/30 text-emerald-400 border-emerald-900/50" : "bg-emerald-50 text-emerald-700 border-emerald-200")
+                              ? (darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30" : "bg-[#edf2e4] text-[#505824] border-[#505824]/25")
                               : (darkMode ? "bg-amber-950/30 text-amber-400 border-amber-900/50" : "bg-amber-50 text-amber-700 border-amber-200")
                           }`}>
                             {inc.payment_status === "Paid" ? "🟢 Paid" : "🔴 Unpaid"}
                           </span>
                           <span className={`font-mono font-bold text-sm ${
-                            inc.type === "deduction" ? "text-rose-500" : "text-emerald-500"
+                            inc.type === "deduction" ? "text-rose-500" : "text-[#505824] dark:text-[#d4e19c]"
                           }`}>
                             {inc.type === "deduction" ? "-" : "+"}₹
                             {Number(inc.amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}

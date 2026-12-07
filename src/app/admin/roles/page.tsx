@@ -50,8 +50,8 @@ export default function RolesPage() {
 
   return (
      <div
-      className={`min-h-screen antialiased p-4 md:p-8 pt-2 space-y-6 transition-colors duration-300 ${
-        darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+      className={`antialiased space-y-6 transition-colors duration-300 ${
+        darkMode ? "text-zinc-100" : "text-slate-800"
       }`}
     >
     <div className="space-y-6 max-w-7xl mx-auto transition-colors duration-300">

@@ -833,7 +833,7 @@ export default function ProjectsPage() {
         ? "bg-zinc-900 border-zinc-800"
         : "bg-white border-slate-200";
     const inputBase = darkMode
-        ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+        ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]";
     const labelBase = darkMode ? "text-zinc-500" : "text-slate-400";
 
@@ -861,7 +861,7 @@ export default function ProjectsPage() {
                 }`}
         >
             {copiedId === keyId ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="w-3.5 h-3.5 text-[#505824] dark:text-[#d4e19c]" />
             ) : (
                 <Copy className="w-3.5 h-3.5" />
             )}
@@ -870,7 +870,7 @@ export default function ProjectsPage() {
 
     return (
         <div
-            className={`min-h-screen antialiased p-4 md:p-8 pt-6 space-y-6 transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+            className={`antialiased space-y-6 transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"
                 }`}
         >
             <div className="max-w-7xl mx-auto space-y-6">
@@ -1079,8 +1079,8 @@ export default function ProjectsPage() {
                                                                     setIsViewModalOpen(true);
                                                                 }}
                                                                 className={`p-2 rounded-lg transition-colors cursor-pointer ${darkMode
-                                                                        ? "text-zinc-500 hover:text-blue-400 hover:bg-zinc-950"
-                                                                        : "text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                                                                        ? "text-zinc-500 hover:text-[#ffcf0f] hover:bg-zinc-950"
+                                                                        : "text-slate-400 hover:text-[#505824] hover:bg-[#edf2e4]"
                                                                     }`}
                                                                 title="Inspect Project"
                                                             >
@@ -1566,7 +1566,7 @@ export default function ProjectsPage() {
                                                     href={document.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="block truncate text-[10px] font-bold text-indigo-500 hover:underline"
+                                                    className="block truncate text-[10px] font-bold text-[#505824] dark:text-[#d4e19c] hover:underline"
                                                 >
                                                     {document.fileName}
                                                 </a>
@@ -1640,7 +1640,7 @@ export default function ProjectsPage() {
                                                 }`}
                                         >
                                             {copiedId === "draft-env-variables" ? (
-                                                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                                <Check className="w-3.5 h-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                             ) : (
                                                 <Copy className="w-3.5 h-3.5" />
                                             )}
@@ -1661,7 +1661,7 @@ export default function ProjectsPage() {
                                                     key={type}
                                                     className={`flex items-center gap-2 h-9 px-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${checked
                                                             ? darkMode
-                                                                ? "bg-indigo-500/10 border-indigo-500 text-indigo-300"
+                                                                ? "bg-[#d4e19c]/15 border-[#d4e19c] text-[#d4e19c]"
                                                                 : "bg-[#ffcf0f]/20 border-[#505824] text-[#505824]"
                                                             : darkMode
                                                                 ? "bg-zinc-950 border-zinc-800 text-zinc-400"
@@ -1740,12 +1740,12 @@ export default function ProjectsPage() {
                                                                         rowCopyKey
                                                                     )
                                                                 }
-                                                                className={`p-1.5 rounded-md cursor-pointer ${darkMode ? "text-zinc-500 hover:text-emerald-400" : "text-slate-400 hover:text-emerald-600"
+                                                                className={`p-1.5 rounded-md cursor-pointer ${darkMode ? "text-zinc-500 hover:text-[#d4e19c]" : "text-slate-400 hover:text-[#505824]"
                                                                     }`}
                                                                 title="Copy link & credentials"
                                                             >
                                                                 {copiedId === rowCopyKey ? (
-                                                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                                                    <Check className="w-3.5 h-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                                                 ) : (
                                                                     <Copy className="w-3.5 h-3.5" />
                                                                 )}
@@ -2038,7 +2038,7 @@ export default function ProjectsPage() {
                                                         }`}
                                                     >
                                                         {copiedId === "site-link-view" ? (
-                                                            <><Check className="h-3 w-3 text-emerald-500" /> Copied</>
+                                                            <><Check className="h-3 w-3 text-[#505824] dark:text-[#d4e19c]" /> Copied</>
                                                         ) : (
                                                             <><Copy className="h-3 w-3" /> Copy</>
                                                         )}
@@ -2101,7 +2101,7 @@ export default function ProjectsPage() {
                                                                     onClick={() => handleCopyAdminCreds(selectedProject, "admin-creds")}
                                                                     className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-bold transition-colors cursor-pointer ${
                                                                         copiedId === "admin-creds"
-                                                                            ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                                            ? "border-[#505824]/30 bg-[#edf2e4] text-[#505824] dark:border-[#d4e19c]/30 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c]"
                                                                             : darkMode
                                                                                 ? "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.09]"
                                                                                 : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
@@ -2143,7 +2143,7 @@ export default function ProjectsPage() {
                                                                                 title="Copy username"
                                                                             >
                                                                                 {copiedId === "admin-username-view" ? (
-                                                                                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                    <Check className="h-3.5 w-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                                                                 ) : (
                                                                                     <Copy className="h-3.5 w-3.5" />
                                                                                 )}
@@ -2162,7 +2162,7 @@ export default function ProjectsPage() {
                                                                                 <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
                                                                                     Password
                                                                                 </span>
-                                                                                <span className="mt-0.5 block truncate font-mono text-xs font-bold text-emerald-500">
+                                                                                <span className="mt-0.5 block truncate font-mono text-xs font-bold text-[#505824] dark:text-[#d4e19c]">
                                                                                     {selectedProject.admin_password}
                                                                                 </span>
                                                                             </div>
@@ -2177,7 +2177,7 @@ export default function ProjectsPage() {
                                                                                 title="Copy password"
                                                                             >
                                                                                 {copiedId === "admin-password-view" ? (
-                                                                                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                    <Check className="h-3.5 w-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                                                                 ) : (
                                                                                     <Copy className="h-3.5 w-3.5" />
                                                                                 )}
@@ -2285,7 +2285,7 @@ export default function ProjectsPage() {
                                                                         }
                                                                         className={`inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-[10px] font-bold transition-colors cursor-pointer ${
                                                                             copiedId === `${key}-credentials-view`
-                                                                                ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                                                ? "border-[#505824]/30 bg-[#edf2e4] text-[#505824] dark:border-[#d4e19c]/30 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c]"
                                                                                 : darkMode
                                                                                     ? "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]"
                                                                                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
@@ -2350,7 +2350,7 @@ export default function ProjectsPage() {
                                                                                     }`}
                                                                                 >
                                                                                     {copiedId === `${key}-account-id-view` ? (
-                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                        <Check className="h-3.5 w-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                                                                     ) : (
                                                                                         <Copy className="h-3.5 w-3.5" />
                                                                                     )}
@@ -2369,7 +2369,7 @@ export default function ProjectsPage() {
                                                                                     <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
                                                                                         Password
                                                                                     </span>
-                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold text-emerald-500">
+                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold text-[#505824] dark:text-[#d4e19c]">
                                                                                         {credentials.password}
                                                                                     </span>
                                                                                 </div>
@@ -2382,7 +2382,7 @@ export default function ProjectsPage() {
                                                                                     }`}
                                                                                 >
                                                                                     {copiedId === `${key}-password-view` ? (
-                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                        <Check className="h-3.5 w-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                                                                     ) : (
                                                                                         <Copy className="h-3.5 w-3.5" />
                                                                                     )}
@@ -2460,7 +2460,7 @@ export default function ProjectsPage() {
                                                 }
                                                 className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[10px] font-bold transition-colors cursor-pointer ${
                                                     copiedId === "env-variables-view"
-                                                        ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                        ? "border-[#505824]/30 bg-[#edf2e4] text-[#505824] dark:border-[#d4e19c]/30 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c]"
                                                         : darkMode
                                                             ? "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]"
                                                             : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -2571,7 +2571,7 @@ export default function ProjectsPage() {
                                                                         onClick={() => handleCopyLink(link, link.id)}
                                                                         className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-bold transition-colors cursor-pointer ${
                                                                             copiedId === link.id
-                                                                                ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                                                ? "border-[#505824]/30 bg-[#edf2e4] text-[#505824] dark:border-[#d4e19c]/30 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c]"
                                                                                 : darkMode
                                                                                     ? "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.09]"
                                                                                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
@@ -2611,7 +2611,7 @@ export default function ProjectsPage() {
                                                                                     }`}
                                                                                 >
                                                                                     {copiedId === `link-user-${link.id}` ? (
-                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                        <Check className="h-3.5 w-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                                                                     ) : (
                                                                                         <Copy className="h-3.5 w-3.5" />
                                                                                     )}
@@ -2630,7 +2630,7 @@ export default function ProjectsPage() {
                                                                                     <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
                                                                                         Password
                                                                                     </span>
-                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold text-emerald-500">
+                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold text-[#505824] dark:text-[#d4e19c]">
                                                                                         {link.password}
                                                                                     </span>
                                                                                 </div>
@@ -2643,7 +2643,7 @@ export default function ProjectsPage() {
                                                                                     }`}
                                                                                 >
                                                                                     {copiedId === `link-pass-${link.id}` ? (
-                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                        <Check className="h-3.5 w-3.5 text-[#505824] dark:text-[#d4e19c]" />
                                                                                     ) : (
                                                                                         <Copy className="h-3.5 w-3.5" />
                                                                                     )}
@@ -2686,7 +2686,7 @@ export default function ProjectsPage() {
                                     onClick={() => handleCopyProjectPackage(selectedProject, "project-package")}
                                     className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-xs font-bold shadow-xs transition-colors cursor-pointer ${
                                         copiedId === "project-package"
-                                            ? "border border-emerald-500/30 bg-emerald-500/20 text-emerald-500"
+                                            ? "border border-[#505824]/30 bg-[#edf2e4] text-[#505824] dark:border-[#d4e19c]/30 dark:bg-[#d4e19c]/20 dark:text-[#d4e19c]"
                                             : darkMode
                                                 ? "bg-[#d4e19c] text-[#181f10] hover:bg-[#e1ecaf]"
                                                 : "bg-[#505824] text-white hover:bg-[#3f461b]"

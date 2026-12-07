@@ -320,11 +320,11 @@ export default function EmailTemplateManager() {
         }`;
 
     return (
-        <div className={`min-h-screen antialiased p-4 md:p-8 pt-6 transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"}`}>
+        <div className={`antialiased transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"}`}>
             <div className="max-w-7xl mx-auto space-y-6">
 
                 {/* MODULAR COMPONENT HEADER */}
-                <div className={`w-full p-6 rounded-2xl border shadow-xl backdrop-blur-xl transition-all ${darkMode ? "bg-[#2b2652]/10 border-zinc-800/80 shadow-black/20" : "bg-white/80 border-slate-200/60 shadow-slate-200/50"}`}>
+                <div className={`w-full p-6 rounded-2xl border shadow-xl backdrop-blur-xl transition-all ${darkMode ? "bg-[#151916] border-white/[0.08] shadow-black/25" : "bg-white border-slate-200/80 shadow-sm"}`}>
                     <div>
                         <h1 className={`text-2xl font-extrabold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
                             System Email Template Control Center
@@ -518,7 +518,7 @@ export default function EmailTemplateManager() {
                                 {/* 5. BANK DETAILS NOTICE */}
                                 {selectedType === 'bank_details' && (
                                     <div className="animate-in fade-in slide-in-from-top-2 duration-200">
-                                        <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20">
+                                        <p className="text-xs font-semibold text-[#505824] dark:text-[#d4e19c] bg-[#edf2e4] dark:bg-[#d4e19c]/15 p-3 rounded-xl border border-[#505824]/25 dark:border-[#d4e19c]/30">
                                             ✓ Request for Bank Details uses global candidate variables. No specialized inputs required.
                                         </p>
                                     </div>
@@ -615,12 +615,12 @@ export default function EmailTemplateManager() {
                                         type="button"
                                         disabled={isSending || isLoading}
                                         onClick={triggerOutboundEmailDispatch}
-                                        className="w-full font-black text-xs px-4 py-3.5 rounded-xl transition-all duration-200 bg-[#2b2652] hover:bg-[#1e1a3a] text-white shadow-md active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
+                                        className="w-full font-black text-xs px-4 py-3.5 rounded-xl transition-all duration-200 bg-[#505824] hover:bg-[#3f461b] text-white shadow-md active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
                                     >
                                         {isSending ? (
                                             <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                                         ) : (
-                                            <svg className="w-4 h-4 text-[#c4a174]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                            <svg className="w-4 h-4 text-[#505824] dark:text-[#d4e19c]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
                                             </svg>
                                         )}
@@ -633,7 +633,7 @@ export default function EmailTemplateManager() {
                         {/* LIVE HANDSHAKE LOG PANEL */}
                         <div className={`p-5 border rounded-2xl shadow-md space-y-4 transition-all ${darkMode ? "bg-zinc-900/60 border-zinc-800/80" : "bg-white border-slate-200/60"}`}>
                             <div>
-                                <h3 className="text-xs font-black tracking-wider uppercase text-[#c4a174]">
+                                <h3 className="text-xs font-black tracking-wider uppercase text-[#505824] dark:text-[#d4e19c]">
                                     Live Session Handshake Log
                                 </h3>
                                 <p className="text-[11px] text-zinc-400 mt-0.5">Real-time outbound pipeline network results.</p>
@@ -649,7 +649,7 @@ export default function EmailTemplateManager() {
                                                 <p className="font-extrabold text-zinc-300 truncate">{log.recipient}</p>
                                                 <p className="text-[10px] text-zinc-500 font-medium">{log.templateLabel} • {log.timestamp}</p>
                                             </div>
-                                            <span className={`text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded ${log.status === 'SUCCESS' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                                            <span className={`text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded ${log.status === 'SUCCESS' ? 'bg-[#edf2e4] text-[#505824] border border-[#505824]/25 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c] dark:border-[#d4e19c]/30' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
                                                 }`}>
                                                 {log.status}
                                             </span>
@@ -673,7 +673,7 @@ export default function EmailTemplateManager() {
                                         disabled={isEditing}
                                         onClick={() => setSelectedType(tmpl.id)}
                                         className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 border disabled:opacity-40 ${selectedType === tmpl.id
-                                            ? "bg-[#c4a174] text-[#2b2652] border-transparent shadow-sm"
+                                            ? "bg-[#505824] text-white dark:bg-[#d4e19c] dark:text-[#181f10] border-transparent shadow-sm"
                                             : darkMode
                                                 ? "text-zinc-400 hover:text-zinc-200 border-transparent hover:bg-zinc-800"
                                                 : "text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-100"
@@ -688,7 +688,7 @@ export default function EmailTemplateManager() {
                             <div className={`p-6 flex-1 flex flex-col space-y-4 ${darkMode ? "bg-zinc-900/10" : "bg-slate-50/30"}`}>
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-dashed border-slate-200 dark:border-zinc-800">
                                     <div>
-                                        <span className="text-[10px] font-bold tracking-widest text-[#c4a174] uppercase block">Active Template Sandbox</span>
+                                        <span className="text-[10px] font-bold tracking-widest text-[#505824] dark:text-[#d4e19c] uppercase block">Active Template Sandbox</span>
                                         <h3 className={`text-lg font-black ${darkMode ? "text-white" : "text-slate-900"}`}>
                                             {TEMPLATE_TYPES.find(t => t.id === selectedType)?.label}
                                         </h3>
@@ -699,7 +699,7 @@ export default function EmailTemplateManager() {
                                             type="button"
                                             onClick={handleCopy}
                                             className={`text-xs font-bold px-4 py-2 rounded-xl border transition-all duration-200 shadow-sm ${copied
-                                                ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400"
+                                                ? "bg-[#edf2e4] text-[#505824] border-[#505824]/25 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c] dark:border-[#d4e19c]/30"
                                                 : darkMode
                                                     ? "bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border-zinc-700"
                                                     : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"
@@ -726,7 +726,7 @@ export default function EmailTemplateManager() {
                                                     type="button"
                                                     disabled={isSaving}
                                                     onClick={() => executeDatabaseSave(selectedType, templates[selectedType].subject, templates[selectedType].body)}
-                                                    className="text-xs font-bold px-3 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm flex items-center gap-1"
+                                                    className="text-xs font-bold px-3 py-2 rounded-xl bg-[#505824] text-white hover:bg-[#3f461b] shadow-sm flex items-center gap-1"
                                                 >
                                                     <span>Lock & Save</span>
                                                 </button>
@@ -753,7 +753,7 @@ export default function EmailTemplateManager() {
                                     <label className="text-[10px] font-bold tracking-wider uppercase mb-1.5 text-slate-400">Body Output Buffer Content Matrix</label>
                                     {isLoading ? (
                                         <div className="flex-1 w-full border border-dashed rounded-xl flex flex-col items-center justify-center space-y-2 text-zinc-400 bg-slate-100/30 dark:bg-zinc-950/20">
-                                            <div className="h-5 w-5 border-2 border-[#c4a174] border-t-transparent rounded-full animate-spin" />
+                                            <div className="h-5 w-5 border-2 border-[#505824] dark:border-[#d4e19c] border-t-transparent rounded-full animate-spin" />
                                             <span className="text-xs font-bold">Synchronizing Database Blueprint Layers...</span>
                                         </div>
                                     ) : (
@@ -787,7 +787,7 @@ export default function EmailTemplateManager() {
                         }`}>
                         <div className="flex items-center gap-3.5 mb-4">
                             {statusNotification.type === 'success' ? (
-                                <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 shrink-0">
+                                <div className="p-2.5 rounded-xl bg-[#edf2e4] dark:bg-[#d4e19c]/15 border border-[#505824]/25 dark:border-[#d4e19c]/30 text-[#505824] dark:text-[#d4e19c] shrink-0">
                                     <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
@@ -803,7 +803,7 @@ export default function EmailTemplateManager() {
                                 <h3 className="text-base font-black tracking-tight">
                                     {statusNotification.title}
                                 </h3>
-                                <p className={`text-[11px] font-medium tracking-wide uppercase ${statusNotification.type === 'success' ? 'text-emerald-500' : 'text-rose-500'
+                                <p className={`text-[11px] font-medium tracking-wide uppercase ${statusNotification.type === 'success' ? 'text-[#505824] dark:text-[#d4e19c]' : 'text-rose-500'
                                     }`}>
                                     System Broadcast Status Matrix
                                 </p>
@@ -818,7 +818,7 @@ export default function EmailTemplateManager() {
                             type="button"
                             onClick={() => setStatusNotification(null)}
                             className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all duration-200 active:scale-[0.99] border shadow-sm ${statusNotification.type === 'success'
-                                ? "bg-[#2b2652] hover:bg-[#1e1a3a] text-white border-transparent"
+                                ? "bg-[#505824] hover:bg-[#3f461b] text-white border-transparent"
                                 : "bg-rose-600 hover:bg-rose-700 text-white border-transparent"
                                 }`}
                         >

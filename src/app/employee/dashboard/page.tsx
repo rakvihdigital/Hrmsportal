@@ -8,7 +8,6 @@ import {
   CircleDollarSign,
   FileText,
   FolderKanban,
-  TrendingUp,
   UserX,
 } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
@@ -163,7 +162,6 @@ export default function EmployeeDashboard() {
   const greeting =
     hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
-  // ── Admin-matched surfaces & typography tokens ────────────────────────────
   const cardClass = darkMode
     ? "border-white/[0.08] bg-[#151916] text-zinc-100 shadow-[0_8px_30px_rgba(0,0,0,0.28)]"
     : "border-slate-200/80 bg-white text-slate-900 shadow-[0_4px_20px_rgba(15,23,42,0.03)]";
@@ -182,46 +180,24 @@ export default function EmployeeDashboard() {
 
   return (
     <div className="mx-auto max-w-[1520px] space-y-6 antialiased">
-      {/* Hero Banner matching Admin Dashboard */}
-      <section
-        className={`relative overflow-hidden rounded-3xl border p-6 sm:p-8 ${
-          darkMode
-            ? "border-white/[0.08] bg-gradient-to-br from-[#171c17] via-[#141814] to-[#1b2216]"
-            : "border-slate-200/80 bg-gradient-to-br from-white via-[#fafbf7] to-[#f1f4e8]"
-        }`}
-      >
-        <div className="relative z-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      {/* Unified Page Header matching Attendance */}
+      <div className={`rounded-3xl border p-5 md:p-6 shadow-sm transition-colors duration-300 ${cardClass}`}>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div
-              className={`mb-2.5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] ${
-                darkMode
-                  ? "border-[#d4e19c]/20 bg-[#d4e19c]/10 text-[#d4e19c]"
-                  : "border-[#505824]/15 bg-[#505824]/[0.06] text-[#505824]"
-              }`}
-            >
-              <TrendingUp className="h-3 w-3" />
-              Employee Portal
-            </div>
-            <h2
-              className={`text-2xl font-bold tracking-tight sm:text-[32px] sm:leading-tight ${
-                darkMode ? "text-white" : "text-slate-900"
-              }`}
-            >
+            <h2 className={`text-xl md:text-2xl font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
               {greeting},{" "}
               <span className={darkMode ? "text-[#d4e19c]" : "text-[#505824]"}>
                 {employeeName}
               </span>
-              .
             </h2>
-            <p className={`mt-2 max-w-2xl text-sm leading-6 ${mutedTextClass}`}>
+            <p className={`text-xs md:text-sm mt-1 font-normal ${mutedTextClass}`}>
               Welcome to your Rakvih workstation — track your active projects, attendance, documents, and payslips.
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href="/employee/attendance"
-              className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold transition-all ${
+              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-medium transition-all ${
                 darkMode
                   ? "bg-[#d4e19c] text-[#181f10] hover:bg-[#e1ecaf]"
                   : "bg-[#505824] text-white shadow-sm shadow-[#505824]/20 hover:bg-[#3f461b]"
@@ -232,17 +208,17 @@ export default function EmployeeDashboard() {
             </Link>
             <Link
               href="/employee/projects"
-              className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl border px-4 text-xs font-semibold transition-colors ${
+              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border px-4 text-xs font-medium transition-colors ${
                 darkMode
                   ? "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.08]"
-                  : "border-slate-200 bg-white text-slate-700 shadow-2xs hover:bg-slate-50"
+                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
               }`}
             >
               My Projects
             </Link>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Top Stats Row */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -250,7 +226,7 @@ export default function EmployeeDashboard() {
         <article className={`rounded-2xl border p-6 transition-all duration-200 ${cardClass}`}>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className={`text-[11px] font-bold uppercase tracking-wider ${mutedTextClass}`}>
+              <p className={`text-[11px] font-medium uppercase tracking-wider ${mutedTextClass}`}>
                 Active Allocations
               </p>
               {isLoadingData ? (
@@ -258,14 +234,14 @@ export default function EmployeeDashboard() {
               ) : (
                 <>
                   <p
-                    className={`mt-3 text-[28px] font-bold leading-none tracking-tight tabular-nums ${
+                    className={`mt-3 text-[28px] font-semibold leading-none tracking-tight tabular-nums ${
                       darkMode ? "text-[#d4e19c]" : "text-[#505824]"
                     }`}
                   >
                     {activeProjects.length}{" "}
                     {activeProjects.length === 1 ? "Project" : "Projects"}
                   </p>
-                  <p className={`mt-2 truncate text-xs font-medium ${subtleTextClass}`}>
+                  <p className={`mt-2 truncate text-xs font-normal ${subtleTextClass}`}>
                     {activeProjects.length > 0
                       ? activeProjects.map((p) => p.project_name).join(", ")
                       : "No active projects right now"}
@@ -285,7 +261,7 @@ export default function EmployeeDashboard() {
 
         {/* This Month's Attendance */}
         <article className={`rounded-2xl border p-6 transition-all duration-200 ${cardClass}`}>
-          <p className={`text-[11px] font-bold uppercase tracking-wider ${mutedTextClass}`}>
+          <p className={`text-[11px] font-medium uppercase tracking-wider ${mutedTextClass}`}>
             This Month&apos;s Attendance
           </p>
           {isLoadingData ? (
@@ -296,25 +272,25 @@ export default function EmployeeDashboard() {
                 {
                   val: presentDays ?? 0,
                   label: "Present",
-                  cls: darkMode ? "text-emerald-300" : "text-emerald-700",
+                  cls: darkMode ? "text-[#d4e19c]" : "text-[#505824]",
                 },
                 {
                   val: underHoursDays ?? 0,
                   label: "Under 8h",
-                  cls: darkMode ? "text-amber-300" : "text-amber-600",
+                  cls: darkMode ? "text-[#ffcf0f]" : "text-amber-600",
                 },
                 {
                   val: absentDays ?? 0,
                   label: "Absent",
-                  cls: darkMode ? "text-rose-300" : "text-rose-600",
+                  cls: darkMode ? "text-rose-400" : "text-rose-600",
                 },
               ].map((s, i, arr) => (
                 <div key={s.label} className="flex items-end gap-6 sm:gap-8">
                   <div>
-                    <p className={`text-[28px] font-bold leading-none tracking-tight tabular-nums ${s.cls}`}>
+                    <p className={`text-[28px] font-semibold leading-none tracking-tight tabular-nums ${s.cls}`}>
                       {s.val}
                     </p>
-                    <p className={`mt-1.5 text-[10px] font-bold uppercase tracking-wider ${s.cls}`}>
+                    <p className={`mt-1.5 text-[10px] font-medium uppercase tracking-wider ${s.cls}`}>
                       {s.label}
                     </p>
                   </div>
@@ -339,13 +315,13 @@ export default function EmployeeDashboard() {
             darkMode ? "bg-[#d4e19c]" : "bg-[#505824]"
           }`}
         />
-        <h3 className={`text-[10px] font-bold uppercase tracking-[0.18em] ${mutedTextClass}`}>
+        <h3 className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${mutedTextClass}`}>
           Overview
         </h3>
       </div>
 
-      {/* Summary Cards (4-up responsive) */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+      {/* Summary Cards (4 in one row on desktop) */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* 1 — Document Process */}
         <article className={`flex min-h-[156px] flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 ${cardClass}`}>
           <div className="mb-4 flex items-center gap-3">
@@ -353,59 +329,59 @@ export default function EmployeeDashboard() {
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                 docsGreen
                   ? darkMode
-                    ? "bg-emerald-400/15 text-emerald-300"
-                    : "bg-emerald-50 text-emerald-700"
+                    ? "bg-[#d4e19c]/15 text-[#d4e19c]"
+                    : "bg-[#edf2e4] text-[#505824]"
                   : darkMode
-                    ? "bg-amber-300/15 text-amber-200"
-                    : "bg-amber-50 text-amber-700"
+                    ? "bg-[#ffcf0f]/15 text-[#ffcf0f]"
+                    : "bg-[#ffcf0f]/20 text-[#505824]"
               }`}
             >
               <FileText className="h-[18px] w-[18px]" />
             </span>
-            <span className="text-sm font-bold">Document Process</span>
+            <span className="text-sm font-semibold">Document Process</span>
           </div>
           {isLoadingData ? (
             <Skeleton className="h-10 w-full" />
           ) : docsTotal === 0 ? (
             <div>
               <span
-                className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
                   darkMode ? "bg-rose-400/15 text-rose-300" : "bg-rose-50 text-rose-700"
                 }`}
               >
                 Action Required
               </span>
-              <p className={`mt-2 text-xs font-medium ${mutedTextClass}`}>
+              <p className={`mt-2 text-xs font-normal ${mutedTextClass}`}>
                 Complete your onboarding docs.
               </p>
             </div>
           ) : docsPending === 0 ? (
             <div>
               <span
-                className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                  darkMode ? "bg-emerald-400/15 text-emerald-300" : "bg-emerald-50 text-emerald-700"
+                className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
+                  darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]"
                 }`}
               >
                 All Completed
               </span>
-              <p className={`mt-2 text-xs font-medium ${mutedTextClass}`}>
+              <p className={`mt-2 text-xs font-normal ${mutedTextClass}`}>
                 {docsTotal} of {docsTotal} submitted.
               </p>
             </div>
           ) : (
             <div>
-              <p className={`mb-1.5 text-2xl font-bold tabular-nums ${darkMode ? "text-amber-300" : "text-amber-600"}`}>
+              <p className={`mb-1.5 text-2xl font-semibold tabular-nums ${darkMode ? "text-[#ffcf0f]" : "text-amber-600"}`}>
                 {docsPending}{" "}
-                <span className={`text-xs font-semibold ${mutedTextClass}`}>/ {docsTotal}</span>
+                <span className={`text-xs font-normal ${mutedTextClass}`}>/ {docsTotal}</span>
               </p>
               <span
-                className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                  darkMode ? "bg-amber-300/15 text-amber-200" : "bg-amber-50 text-amber-700"
+                className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
+                  darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f]" : "bg-[#ffcf0f]/20 text-[#505824]"
                 }`}
               >
                 Pending
               </span>
-              <p className={`mt-2 text-xs font-medium ${mutedTextClass}`}>
+              <p className={`mt-2 text-xs font-normal ${mutedTextClass}`}>
                 {docsPending} doc{docsPending > 1 ? "s" : ""} outstanding.
               </p>
             </div>
@@ -422,25 +398,25 @@ export default function EmployeeDashboard() {
             >
               <UserX className="h-[18px] w-[18px]" />
             </span>
-            <span className="text-sm font-bold">Recent Absences</span>
+            <span className="text-sm font-semibold">Recent Absences</span>
           </div>
           {isLoadingData ? (
             <Skeleton className="h-10 w-full" />
           ) : absentDays !== null && absentDays > 0 ? (
             <div>
-              <p className={`mb-1 text-2xl font-bold tabular-nums ${darkMode ? "text-rose-300" : "text-rose-600"}`}>
+              <p className={`mb-1 text-2xl font-semibold tabular-nums ${darkMode ? "text-rose-300" : "text-rose-600"}`}>
                 {absentDays} {absentDays === 1 ? "Day" : "Days"}
               </p>
-              <p className={`text-xs font-medium ${mutedTextClass}`}>
+              <p className={`text-xs font-normal ${mutedTextClass}`}>
                 Zero hours logged on these days.
               </p>
             </div>
           ) : (
             <div>
-              <p className={`mb-1 text-2xl font-bold ${darkMode ? "text-white" : "text-slate-900"}`}>
+              <p className={`mb-1 text-2xl font-semibold ${darkMode ? "text-white" : "text-slate-900"}`}>
                 Zero
               </p>
-              <p className={`text-xs font-medium ${mutedTextClass}`}>
+              <p className={`text-xs font-normal ${mutedTextClass}`}>
                 No absences this month. Great work!
               </p>
             </div>
@@ -457,27 +433,27 @@ export default function EmployeeDashboard() {
             >
               <CalendarDays className="h-[18px] w-[18px]" />
             </span>
-            <span className="text-sm font-bold">Upcoming Holiday</span>
+            <span className="text-sm font-semibold">Upcoming Holiday</span>
           </div>
           {isLoadingData ? (
             <Skeleton className="h-10 w-full" />
           ) : upcomingHoliday ? (
             <div className="min-w-0">
               <p
-                className={`truncate text-base font-bold ${
+                className={`truncate text-base font-semibold ${
                   darkMode ? "text-[#d4e19c]" : "text-[#505824]"
                 }`}
                 title={upcomingHoliday.title}
               >
                 {upcomingHoliday.title}
               </p>
-              <p className={`mt-1 text-xs font-medium ${mutedTextClass}`}>
+              <p className={`mt-1 text-xs font-normal ${mutedTextClass}`}>
                 {formatDate(upcomingHoliday.holiday_date)}
               </p>
               {upcomingHoliday.category && (
                 <span
-                  className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                    darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]"
+                  className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
+                    darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f]" : "bg-[#ffcf0f]/20 text-[#505824]"
                   }`}
                 >
                   {upcomingHoliday.category}
@@ -485,7 +461,7 @@ export default function EmployeeDashboard() {
               )}
             </div>
           ) : (
-            <p className={`text-xs font-medium ${mutedTextClass}`}>
+            <p className={`text-xs font-normal ${mutedTextClass}`}>
               No company holidays scheduled nearby.
             </p>
           )}
@@ -496,22 +472,22 @@ export default function EmployeeDashboard() {
           <div className="mb-4 flex items-center gap-3">
             <span
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                darkMode ? "bg-amber-300/15 text-amber-200" : "bg-amber-50 text-amber-700"
+                darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f]" : "bg-[#ffcf0f]/20 text-[#505824]"
               }`}
             >
               <CircleDollarSign className="h-[18px] w-[18px]" />
             </span>
-            <span className="text-sm font-bold">Latest Incentive</span>
+            <span className="text-sm font-semibold">Latest Incentive</span>
           </div>
           {isLoadingData ? (
             <Skeleton className="h-10 w-full" />
           ) : latestIncentive ? (
             <div className="min-w-0">
-              <p className={`text-2xl font-bold tabular-nums ${darkMode ? "text-white" : "text-slate-900"}`}>
+              <p className={`text-2xl font-semibold tabular-nums ${darkMode ? "text-white" : "text-slate-900"}`}>
                 ₹{latestIncentive.amount || 0}
               </p>
               <p
-                className={`mt-1 truncate text-xs font-medium ${mutedTextClass}`}
+                className={`mt-1 truncate text-xs font-normal ${mutedTextClass}`}
                 title={latestIncentive.reason || latestIncentive.description}
               >
                 {latestIncentive.reason ||
@@ -520,11 +496,11 @@ export default function EmployeeDashboard() {
                   "Payroll Reward"}
               </p>
               <span
-                className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
                   latestIncentive.payment_status?.toLowerCase() === "paid"
                     ? darkMode
-                      ? "bg-emerald-400/15 text-emerald-300"
-                      : "bg-emerald-50 text-emerald-700"
+                      ? "bg-[#d4e19c]/15 text-[#d4e19c]"
+                      : "bg-[#edf2e4] text-[#505824]"
                     : darkMode
                       ? "bg-rose-400/15 text-rose-300"
                       : "bg-rose-50 text-rose-700"
@@ -534,7 +510,7 @@ export default function EmployeeDashboard() {
               </span>
             </div>
           ) : (
-            <p className={`text-xs font-medium ${mutedTextClass}`}>
+            <p className={`text-xs font-normal ${mutedTextClass}`}>
               No recent incentives yet.
             </p>
           )}

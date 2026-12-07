@@ -282,7 +282,7 @@ const handleSubmit = async (e: React.FormEvent) => {
   };
 
   return (
-    <div className={`min-h-screen antialiased p-4 md:p-8 pt-6 space-y-6 transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+    <div className={`antialiased space-y-6 transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"
       }`}>
       <div className="max-w-7xl mx-auto space-y-6">
 
@@ -365,7 +365,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   }`}
                 title="Download records as Excel CSV spreadsheet"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[#505824] dark:text-[#d4e19c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 Excel Export
@@ -456,7 +456,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                               type="button"
                               onClick={() => handleCopyEntirePackage(emp.employee_id, emp.name, emp.email, emp.auto_pass, emp.id)}
                               className={`h-8 px-3 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${copiedPackageId === emp.id
-                                ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/30"
+                                ? "bg-[#edf2e4] dark:bg-[#d4e19c]/15 text-[#505824] dark:text-[#d4e19c] border-[#505824]/25 dark:border-[#d4e19c]/30"
                                 : darkMode
                                   ? "bg-zinc-950 hover:bg-zinc-800 border-zinc-800 text-zinc-300"
                                   : "bg-slate-50 hover:bg-[#ffcf0f] hover:text-[#505824] border-slate-200 text-slate-700"
@@ -472,7 +472,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                                   setSelectedEmp(emp);
                                   setIsViewModalOpen(true);
                                 }}
-                                className={`p-2 rounded-lg transition-colors cursor-pointer ${darkMode ? "text-zinc-500 hover:text-blue-400 hover:bg-zinc-950" : "text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                                className={`p-2 rounded-lg transition-colors cursor-pointer ${darkMode ? "text-zinc-500 hover:text-[#ffcf0f] hover:bg-zinc-950" : "text-slate-400 hover:text-[#505824] hover:bg-[#edf2e4]"
                                   }`}
                                 title="Inspect Details"
                               >
@@ -571,7 +571,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                           type="button"
                           onClick={() => handleCopyEntirePackage(emp.employee_id, emp.name, emp.email, emp.auto_pass, emp.id)}
                           className={`flex-1 h-9 rounded-xl text-[11px] font-bold border transition-all cursor-pointer flex items-center justify-center gap-1.5 ${copiedPackageId === emp.id
-                            ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/30"
+                            ? "bg-[#edf2e4] dark:bg-[#d4e19c]/15 text-[#505824] dark:text-[#d4e19c] border-[#505824]/25 dark:border-[#d4e19c]/30"
                             : darkMode
                               ? "bg-zinc-950 hover:bg-zinc-800 border-zinc-800 text-zinc-300"
                               : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
@@ -641,7 +641,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     type="text"
                     placeholder="e.g. Amit Sharma"
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${darkMode
-                      ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500 disabled:text-zinc-600"
+                      ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c] disabled:text-zinc-600"
                       : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824] disabled:text-slate-400"
                       }`}
                     value={formData.name}
@@ -666,7 +666,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                         className={`w-full h-11 border rounded-xl px-4 pr-10 font-mono font-bold text-sm outline-none transition-all ${empIdStatus === "taken"
                             ? "border-red-400 focus:border-red-500"
                             : darkMode
-                              ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+                              ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
                               : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                           } ${darkMode ? "bg-zinc-950" : "bg-slate-50"}`}
                         value={formData.employee_id}
@@ -677,7 +677,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                         {empIdStatus === "checking" && (
                           <Loader2 className={`w-4 h-4 animate-spin ${darkMode ? "text-zinc-500" : "text-slate-400"}`} />
                         )}
-                        {empIdStatus === "available" && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
+                        {empIdStatus === "available" && <CheckCircle2 className="w-4 h-4 text-[#505824] dark:text-[#d4e19c]" />}
                         {empIdStatus === "taken" && <AlertCircle className="w-4 h-4 text-red-500" />}
                       </div>
                     </div>
@@ -687,7 +687,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                       </p>
                     )}
                     {empIdStatus === "available" && (
-                      <p className="text-[10px] font-bold text-emerald-500 mt-1.5 ml-1">
+                      <p className="text-[10px] font-bold text-[#505824] dark:text-[#d4e19c] mt-1.5 ml-1">
                         Employee ID is available.
                       </p>
                     )}
@@ -706,7 +706,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <input
                     type="email"
                     placeholder="name@rakvih.com"
-                    className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${darkMode ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500" : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
+                    className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${darkMode ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]" : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                       }`}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -720,7 +720,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   </label>
                   <input
                     type="date"
-                    className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${darkMode ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500" : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
+                    className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${darkMode ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]" : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                       }`}
                     value={formData.dob}
                     onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
@@ -734,7 +734,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     Designation Role
                   </label>
                   <select
-                    className={`w-full h-11 border rounded-xl px-4 font-bold text-sm outline-none cursor-pointer transition-all ${darkMode ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-indigo-500" : "bg-slate-50 border-slate-200 text-slate-700 focus:border-[#505824]"
+                    className={`w-full h-11 border rounded-xl px-4 font-bold text-sm outline-none cursor-pointer transition-all ${darkMode ? "bg-zinc-950 border-zinc-800 text-zinc-300 focus:border-[#d4e19c]" : "bg-slate-50 border-slate-200 text-slate-700 focus:border-[#505824]"
                       }`}
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
@@ -810,7 +810,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                 <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
                   <span className={`text-[9px] uppercase font-bold block ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Password String</span>
-                  <div className="font-mono text-xs text-emerald-500 font-black tracking-wide">{selectedEmp.auto_pass}</div>
+                  <div className="font-mono text-xs text-[#505824] dark:text-[#d4e19c] font-black tracking-wide">{selectedEmp.auto_pass}</div>
                 </div>
               </div>
 
@@ -819,7 +819,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   type="button"
                   onClick={() => handleCopyEntirePackage(selectedEmp.employee_id, selectedEmp.name, selectedEmp.email, selectedEmp.auto_pass, "view-modal")}
                   className={`flex-1 h-11 text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2 ${copiedPackageId === "view-modal"
-                    ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                    ? "bg-[#505824]/15 text-[#505824] dark:bg-[#d4e19c]/20 dark:text-[#d4e19c] border border-[#505824]/30 dark:border-[#d4e19c]/30"
                     : darkMode
                       ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
                       : "bg-[#505824] text-white hover:bg-[#3e441c]"

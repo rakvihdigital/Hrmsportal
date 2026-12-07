@@ -14,21 +14,21 @@ const supabase = createClient(
 // Dark mode: deep navy slate base with coral-amber accent
 // Light mode: clean cool-white with the same accent
 const DT = {
-  // Accent — the ONE bold color, used sparingly
-  accent: "#f97316",   // coral-amber
-  accentSoft: "#f9731618",
-  accentBorder: "#f9731630",
+  // Brand olive, vibrant yellow/gold, and red alert palette
+  accent: "#505824",
+  accentSoft: "#50582418",
+  accentBorder: "#50582430",
 
   // Status palette
-  green: "#22c55e",
-  amber: "#f59e0b",
-  orange: "#f97316",
-  blue: "#3b82f6",
-  purple: "#a855f7",
-  red: "#ef4444",
-  indigo: "#6366f1",
-  cyan: "#06b6d4",
-  rose: "#f43f5e",
+  green: "#505824",
+  amber: "#ca8a04",
+  orange: "#ca8a04",
+  blue: "#505824",
+  purple: "#505824",
+  red: "#e11d48",
+  indigo: "#505824",
+  cyan: "#ca8a04",
+  rose: "#e11d48",
   zinc: "#71717a",
 };
 
@@ -141,14 +141,14 @@ function EmployeeDrawer({ employeeBase, onClose, darkMode }: {
   const [monthLoading, setMonthLoading] = useState(false);
 
   const dm = darkMode;
-  // Navy-dark drawer tokens
-  const bg = dm ? "#0d1520" : "#ffffff";
-  const surface = dm ? "#141e2e" : "#f8fafc";
-  const surface2 = dm ? "#1a2640" : "#f1f5f9";
-  const border = dm ? "#1e2d42" : "#e2e8f0";
-  const text = dm ? "#e8edf5" : "#0f172a";
-  const textSoft = dm ? "#7a8fa8" : "#64748b";
-  const textFaint = dm ? "#3d5068" : "#94a3b8";
+  // Brand dark/light drawer tokens
+  const bg = dm ? "#131811" : "#ffffff";
+  const surface = dm ? "#192017" : "#f6f8f1";
+  const surface2 = dm ? "#222b1f" : "#eef2e5";
+  const border = dm ? "rgba(212,225,156,0.14)" : "#e2e8f0";
+  const text = dm ? "#f4f6f0" : "#0f172a";
+  const textSoft = dm ? "#a1b096" : "#64748b";
+  const textFaint = dm ? "#6f7d66" : "#94a3b8";
 
   useEffect(() => {
     if (!employeeBase) return;
@@ -805,16 +805,16 @@ export default function EmployeeListPage() {
   const { darkMode } = useTheme();
   const dm = darkMode;
 
-  // Page-level design tokens — deep navy in dark, cool slate-white in light
-  const bg = dm ? "#080e18" : "#f0f4f9";
-  const panel = dm ? "#0d1520" : "#ffffff";
-  const surface = dm ? "#111d2e" : "#f8fafc";
-  const surface2 = dm ? "#16243a" : "#f1f5f9";
-  const border = dm ? "#1a2d44" : "#e2e8f0";
-  const text = dm ? "#dde5f0" : "#0f172a";
-  const textSoft = dm ? "#6e85a0" : "#64748b";
-  const textFaint = dm ? "#354d63" : "#94a3b8";
-  const inputBg = dm ? "#0d1828" : "#f8fafc";
+  // Page-level design tokens — olive-charcoal in dark, clean white in light
+  const bg = dm ? "#0b0f0a" : "#e9eee0";
+  const panel = dm ? "#151916" : "#ffffff";
+  const surface = dm ? "#1a2019" : "#f6f8f1";
+  const surface2 = dm ? "#222a20" : "#eef2e5";
+  const border = dm ? "rgba(212,225,156,0.12)" : "#e2e8f0";
+  const text = dm ? "#f4f6f0" : "#0f172a";
+  const textSoft = dm ? "#a1b096" : "#64748b";
+  const textFaint = dm ? "#6f7d66" : "#94a3b8";
+  const inputBg = dm ? "#111610" : "#f6f8f1";
 
   const [employees, setEmployees] = useState<any[]>([]);
   const [roles, setRoles] = useState<any[]>([]);
@@ -875,7 +875,7 @@ export default function EmployeeListPage() {
   );
 
   return (
-    <div className={`min-h-screen p-4 md:p-10 antialiased transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"}`}>
+    <div className={`antialiased transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"}`}>
 
       {/* ── HEADER ACTION BANNER ── */}
       <div style={{
@@ -894,7 +894,7 @@ export default function EmployeeListPage() {
           <div style={{
             fontSize: 10,
             fontWeight: 800,
-         color: DT.accent,
+         color: dm ? "#d4e19c" : "#505824",
             textTransform: "uppercase",
             letterSpacing: "1.5px",
             marginBottom: 4
@@ -945,11 +945,11 @@ export default function EmployeeListPage() {
               const arr = Array.isArray(e.sent_emails) ? e.sent_emails : (typeof e.sent_emails === "string" ? JSON.parse(e.sent_emails || "[]") : []);
               return sum + arr.length;
             }, 0),
-            color: DT.green,
+            color: dm ? "#d4e19c" : "#505824",
             sub: `across ${sentCount} employee${sentCount !== 1 ? "s" : ""}`,
             isFeatured: false
           },
-          { label: "Pending Delivery", value: pendingCount, color: DT.amber, sub: "no emails sent yet", isFeatured: false }
+          { label: "Pending Delivery", value: pendingCount, color: dm ? "#ffcf0f" : "#ca8a04", sub: "no emails sent yet", isFeatured: false }
         ].map((s, idx) => (
           <div
             key={s.label}
@@ -1196,9 +1196,15 @@ export default function EmployeeListPage() {
                           letterSpacing: "0.5px",
                           padding: "3px 8px",
                           borderRadius: 6,
-                          border: emp.has_received_email ? "1px solid rgba(16,185,129,0.2)" : "1px solid rgba(245,158,11,0.2)",
-                          background: emp.has_received_email ? "rgba(16,185,129,0.1)" : "rgba(245,158,11,0.1)",
-                          color: emp.has_received_email ? DT.green : DT.amber,
+                          border: emp.has_received_email
+                            ? (dm ? "1px solid rgba(212,225,156,0.3)" : "1px solid rgba(80,88,36,0.25)")
+                            : (dm ? "1px solid rgba(255,207,15,0.35)" : "1px solid rgba(255,207,15,0.5)"),
+                          background: emp.has_received_email
+                            ? (dm ? "rgba(212,225,156,0.14)" : "#edf2e4")
+                            : (dm ? "rgba(255,207,15,0.14)" : "rgba(255,207,15,0.2)"),
+                          color: emp.has_received_email
+                            ? (dm ? "#d4e19c" : "#505824")
+                            : (dm ? "#ffcf0f" : "#505824"),
                         }}
                       >
                         {emp.has_received_email
@@ -1208,7 +1214,7 @@ export default function EmployeeListPage() {
 
                       {emp.has_received_email && (
                         <span
-                          style={{ fontSize: 11, fontWeight: 600, color: DT.accent || "#c4a174" }}
+                          style={{ fontSize: 11, fontWeight: 600, color: dm ? "#d4e19c" : "#505824" }}
                           className="hidden sm:inline group-hover:underline"
                         >
                           View logs →

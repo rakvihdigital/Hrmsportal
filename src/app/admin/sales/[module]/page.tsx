@@ -76,7 +76,7 @@ const blankRecord = (salesModule: SalesModule) =>
 function badgeTone(value: string, darkMode: boolean) {
   const v = value.toLowerCase();
   if (["closed won", "paid", "qualified", "approved", "received", "converted", "active"].includes(v)) {
-    return darkMode ? "bg-emerald-400/15 text-emerald-300" : "bg-emerald-50 text-emerald-700";
+    return darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c]" : "bg-[#edf2e4] text-[#505824]";
   }
   if (["negotiation", "proposal", "sent", "contacted", "partially paid", "partially received", "needs analysis", "value proposition"].includes(v)) {
     return darkMode ? "bg-amber-300/15 text-amber-200" : "bg-amber-50 text-amber-700";
@@ -712,7 +712,7 @@ export default function SalesModulePage() {
       )}
 
       {notice && (
-        <p className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-semibold text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300">
+        <p className="rounded-2xl border border-[#505824]/25 bg-[#edf2e4] p-3.5 text-sm font-semibold text-[#505824] dark:border-[#d4e19c]/30 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c]">
           {notice}
         </p>
       )}
@@ -812,7 +812,7 @@ export default function SalesModulePage() {
                         disabled={busyId === record.id}
                         onClick={() => void convertLead(record)}
                         className={`mr-3 inline-flex items-center gap-1 font-semibold disabled:opacity-50 ${
-                          darkMode ? "text-emerald-300 hover:text-emerald-200" : "text-emerald-700 hover:text-emerald-900"
+                          darkMode ? "text-[#d4e19c] hover:text-[#ffcf0f]" : "text-[#505824] hover:text-[#3f461b]"
                         }`}
                       >
                         <RefreshCw className={`h-3 w-3 ${busyId === record.id ? "animate-spin" : ""}`} />
@@ -825,7 +825,7 @@ export default function SalesModulePage() {
                         disabled={busyId === record.id}
                         onClick={() => void markInvoicePaid(record)}
                         className={`mr-3 inline-flex items-center gap-1 font-semibold disabled:opacity-50 ${
-                          darkMode ? "text-emerald-300 hover:text-emerald-200" : "text-emerald-700 hover:text-emerald-900"
+                          darkMode ? "text-[#d4e19c] hover:text-[#ffcf0f]" : "text-[#505824] hover:text-[#3f461b]"
                         }`}
                       >
                         <CheckCircle2 className="h-3 w-3" />
@@ -837,7 +837,7 @@ export default function SalesModulePage() {
                         type="button"
                         onClick={() => setPreviewDoc(record)}
                         className={`mr-3 inline-flex items-center gap-1 font-semibold ${
-                          darkMode ? "text-sky-300 hover:text-sky-200" : "text-sky-700 hover:text-sky-900"
+                          darkMode ? "text-[#ffcf0f] hover:text-[#ffe066]" : "text-amber-700 hover:text-amber-900"
                         }`}
                       >
                         <Printer className="h-3 w-3" />

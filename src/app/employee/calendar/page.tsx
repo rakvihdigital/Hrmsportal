@@ -87,31 +87,35 @@ export default function EmployeeCalendarPage() {
     switch (category.toLowerCase()) {
       case "restricted":
         return darkMode 
-          ? "bg-amber-950/40 text-amber-400 border-amber-900/50" 
-          : "bg-amber-50 text-amber-700 border-amber-100";
+          ? "bg-rose-950/30 text-rose-400 border-rose-900/40" 
+          : "bg-rose-50 text-rose-700 border-rose-100";
       case "corporate":
         return darkMode 
-          ? "bg-blue-950/40 text-blue-400 border-blue-900/50" 
-          : "bg-blue-50 text-blue-700 border-blue-100";
+          ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" 
+          : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40";
       default:
         return darkMode 
-          ? "bg-emerald-950/40 text-emerald-400 border-emerald-900/50" 
-          : "bg-emerald-50 text-emerald-700 border-emerald-100";
+          ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" 
+          : "bg-[#edf2e4] text-[#505824] border-[#505824]/20";
     }
   };
 
   return (
-    <div className={`mx-auto max-w-[1520px] transition-colors duration-300 ${
+    <div className={`mx-auto max-w-[1520px] space-y-6 transition-colors duration-300 ${
       darkMode ? "text-zinc-100" : "text-slate-900"
     }`}>
-      {/* Page Title Header */}
-      <div className={`border-b pb-5 mb-6 md:mb-8 ${darkMode ? "border-white/[0.08]" : "border-slate-200/80"}`}>
-        <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
-          Workspace Calendar
-        </h1>
-        <p className={`text-xs md:text-sm mt-1 font-medium ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
-          Observe upcoming public, restricted, and corporate holidays.
-        </p>
+      {/* Unified Page Header matching Attendance */}
+      <div className={`rounded-3xl border p-5 md:p-6 shadow-sm transition-colors duration-300 ${
+        darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
+      }`}>
+        <div>
+          <h2 className={`text-xl md:text-2xl font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+            Holidays &amp; Calendar
+          </h2>
+          <p className={`text-xs md:text-sm mt-1 font-normal ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+            Observe upcoming public, restricted, and corporate holidays.
+          </p>
+        </div>
       </div>
 
       {loading ? (
@@ -132,8 +136,8 @@ export default function EmployeeCalendarPage() {
             <div className={`flex items-center justify-between border-b pb-4 mb-4 md:pb-5 md:mb-6 ${
               darkMode ? "border-white/[0.08]" : "border-slate-100"
             }`}>
-              <h2 className={`text-base md:text-lg font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
-                {months[currentMonth]} <span className={darkMode ? "text-zinc-500 font-bold" : "text-slate-400 font-bold"}>{currentYear}</span>
+              <h2 className={`text-base md:text-lg font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+                {months[currentMonth]} <span className={darkMode ? "text-zinc-500 font-normal" : "text-slate-400 font-normal"}>{currentYear}</span>
               </h2>
               <div className="flex items-center gap-2">
                 <button 
@@ -285,7 +289,7 @@ export default function EmployeeCalendarPage() {
             <div className={`border rounded-3xl p-5 md:p-6 shadow-sm ${
               darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
             }`}>
-              <h3 className={`text-xs md:text-sm font-black border-b pb-3 mb-4 ${
+              <h3 className={`text-xs md:text-sm font-semibold border-b pb-3 mb-4 ${
                 darkMode ? "text-white border-white/[0.08]" : "text-slate-900 border-slate-100"
               }`}>
                 Upcoming Master Holidays

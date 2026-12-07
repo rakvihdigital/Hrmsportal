@@ -288,7 +288,7 @@ export default function AdminPayrollDashboard() {
                       {inc.date}
                     </span>
                   </div>
-                  <span className={`font-mono font-bold text-sm ${inc.type === "deduction" ? "text-rose-500" : "text-emerald-500"}`}>
+                  <span className={`font-mono font-bold text-sm ${inc.type === "deduction" ? "text-rose-500" : "text-[#505824] dark:text-[#d4e19c]"}`}>
                     {inc.type === "deduction" ? "-" : "+"}₹{inc.amount.toFixed(2)}
                   </span>
                 </div>
@@ -311,8 +311,8 @@ export default function AdminPayrollDashboard() {
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-md border outline-none cursor-pointer transition-opacity ${updatingIncidentId === inc.id ? "opacity-50" : ""
                       } ${inc.payment_status === "Paid"
                         ? darkMode
-                          ? "bg-emerald-950/40 text-emerald-400 border-emerald-900/60"
-                          : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30"
+                          : "bg-[#edf2e4] text-[#505824] border-[#505824]/25"
                         : darkMode
                           ? "bg-amber-950/40 text-amber-400 border-amber-900/60"
                           : "bg-amber-50 text-amber-700 border-amber-200"
@@ -331,7 +331,7 @@ export default function AdminPayrollDashboard() {
               <span className={`font-bold uppercase tracking-wide text-[10px] ${darkMode ? "text-zinc-500" : "text-slate-500"}`}>
                 Total Paid:
               </span>
-              <span className={`font-mono font-black text-base ${calculateTotalAdjustments(profile.incidents) >= 0 ? "text-emerald-500" : "text-rose-500"}`}>
+              <span className={`font-mono font-black text-base ${calculateTotalAdjustments(profile.incidents) >= 0 ? "text-[#505824] dark:text-[#d4e19c]" : "text-rose-500"}`}>
                 ₹{calculateTotalAdjustments(profile.incidents).toFixed(2)}
               </span>
             </div>
@@ -355,7 +355,7 @@ export default function AdminPayrollDashboard() {
   );
 
   return (
-    <div className={`min-h-screen antialiased transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50/50 text-slate-800"}`}>
+    <div className={`antialiased transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"}`}>
 
       {/* ── HEADER ── */}
       <div
@@ -663,7 +663,7 @@ export default function AdminPayrollDashboard() {
                     value={incidentType}
                     onChange={(e) => setIncidentType(e.target.value as any)}
                     className={`w-full text-xs font-semibold px-3 py-2 rounded-xl border outline-none cursor-pointer transition-all ${darkMode
-                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-indigo-500"
+                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
                       : "bg-slate-50 border-slate-200 text-slate-700 focus:bg-white"
                       }`}
                   >
@@ -681,7 +681,7 @@ export default function AdminPayrollDashboard() {
                     value={selectedProjectId}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
                     className={`w-full text-xs font-semibold px-3 py-2 rounded-xl border outline-none cursor-pointer transition-all ${darkMode
-                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-indigo-500"
+                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
                       : "bg-slate-50 border-slate-200 text-slate-700 focus:bg-white"
                       }`}
                   >
@@ -705,7 +705,7 @@ export default function AdminPayrollDashboard() {
                     value={incidentAmount}
                     onChange={(e) => setIncidentAmount(e.target.value)}
                     className={`w-full text-xs font-mono px-3 py-2 rounded-xl border outline-none transition-all ${darkMode
-                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-indigo-500"
+                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
                       : "bg-slate-50 border-slate-200 text-slate-700 focus:bg-white"
                       }`}
                   />
@@ -721,7 +721,7 @@ export default function AdminPayrollDashboard() {
                     value={incidentDesc}
                     onChange={(e) => setIncidentDesc(e.target.value)}
                     className={`w-full text-xs font-medium px-3 py-2 rounded-xl border outline-none transition-all ${darkMode
-                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-indigo-500"
+                      ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
                       : "bg-slate-50 border-slate-200 text-slate-700 focus:bg-white"
                       }`}
                   />

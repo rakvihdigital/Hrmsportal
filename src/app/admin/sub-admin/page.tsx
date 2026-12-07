@@ -238,8 +238,8 @@ export default function SubAdminPage() {
 
   return (
     <div
-      className={`min-h-screen antialiased p-4 md:p-8 pt-6 space-y-6 transition-colors duration-300 ${
-        darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+      className={`antialiased space-y-6 transition-colors duration-300 ${
+        darkMode ? "text-zinc-100" : "text-slate-800"
       }`}
     >
       <div className="max-w-7xl mx-auto space-y-6">
@@ -345,7 +345,7 @@ export default function SubAdminPage() {
                             <button
                               type="button"
                               onClick={() => setRevealPassId(revealPassId === sa.id ? null : sa.id)}
-                              className="cursor-pointer text-sm transition-all text-slate-500 hover:text-indigo-500"
+                              className="cursor-pointer text-sm transition-all text-slate-500 hover:text-[#505824]"
                             >
                               {revealPassId === sa.id ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
@@ -356,7 +356,7 @@ export default function SubAdminPage() {
                             onClick={() => handleToggleActive(sa.id, sa.is_active)}
                             className={`text-[10px] font-black px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
                               sa.is_active
-                                ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/30"
+                                ? "bg-[#edf2e4] dark:bg-[#d4e19c]/15 text-[#505824] dark:text-[#d4e19c] border-[#505824]/25 dark:border-[#d4e19c]/30"
                                 : "bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-900/30"
                             }`}
                           >
@@ -369,7 +369,7 @@ export default function SubAdminPage() {
                             onClick={() => handleCopyCredentials(sa)}
                             className={`h-8 px-3 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
                               copiedId === sa.id
-                                ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/30"
+                                ? "bg-[#edf2e4] dark:bg-[#d4e19c]/15 text-[#505824] dark:text-[#d4e19c] border-[#505824]/25 dark:border-[#d4e19c]/30"
                                 : darkMode
                                 ? "bg-zinc-950 hover:bg-zinc-800 border-zinc-800 text-zinc-300"
                                 : "bg-slate-50 hover:bg-[#ffcf0f] hover:text-[#505824] border-slate-200 text-slate-700"
@@ -386,7 +386,7 @@ export default function SubAdminPage() {
                                 setIsViewModalOpen(true);
                               }}
                               className={`p-2 rounded-lg transition-colors cursor-pointer ${
-                                darkMode ? "text-zinc-500 hover:text-blue-400 hover:bg-zinc-950" : "text-slate-400 hover:text-blue-600 hover:bg-blue-50"
+                                darkMode ? "text-zinc-500 hover:text-[#ffcf0f] hover:bg-zinc-950" : "text-slate-400 hover:text-[#505824] hover:bg-[#edf2e4]"
                               }`}
                               title="View Access"
                             >
@@ -398,7 +398,7 @@ export default function SubAdminPage() {
                             <button
                               onClick={() => openEditModal(sa)}
                               className={`p-2 rounded-lg transition-colors cursor-pointer ${
-                                darkMode ? "text-zinc-500 hover:text-indigo-400 hover:bg-zinc-950" : "text-slate-400 hover:text-indigo-600 hover:bg-indigo-50"
+                                darkMode ? "text-zinc-500 hover:text-[#d4e19c] hover:bg-zinc-950" : "text-slate-400 hover:text-[#505824] hover:bg-[#edf2e4]"
                               }`}
                               title="Edit Access"
                             >
@@ -449,7 +449,7 @@ export default function SubAdminPage() {
                     placeholder="e.g. Priya Nair"
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                     }`}
                     value={formData.name}
@@ -467,7 +467,7 @@ export default function SubAdminPage() {
                     placeholder="name@rakvih.com"
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                     }`}
                     value={formData.email}
@@ -485,7 +485,7 @@ export default function SubAdminPage() {
                     placeholder="e.g. Human Resources, Finance, Operations"
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                     }`}
                     value={formData.department}
@@ -590,7 +590,7 @@ export default function SubAdminPage() {
                     type="text"
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                     }`}
                     value={editFormData.name}
@@ -607,7 +607,7 @@ export default function SubAdminPage() {
                     type="text"
                     className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-800 text-white focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                     }`}
                     value={editFormData.department}
@@ -734,7 +734,7 @@ export default function SubAdminPage() {
 
                 <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
                   <span className={`text-[9px] uppercase font-bold block ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Password</span>
-                  <div className="font-mono text-xs text-emerald-500 font-black tracking-wide">{selectedSubAdmin.auto_pass}</div>
+                  <div className="font-mono text-xs text-[#505824] dark:text-[#d4e19c] font-black tracking-wide">{selectedSubAdmin.auto_pass}</div>
                 </div>
               </div>
 
@@ -744,7 +744,7 @@ export default function SubAdminPage() {
                   onClick={() => handleCopyCredentials(selectedSubAdmin)}
                   className={`flex-1 h-11 text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     copiedId === selectedSubAdmin.id
-                      ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                      ? "bg-[#505824]/15 text-[#505824] dark:bg-[#d4e19c]/20 dark:text-[#d4e19c] border border-[#505824]/30 dark:border-[#d4e19c]/30"
                       : darkMode
                       ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
                       : "bg-[#505824] text-white hover:bg-[#3e441c]"

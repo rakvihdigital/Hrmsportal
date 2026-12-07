@@ -91,38 +91,38 @@ const fetchProjects = async () => {
     switch (status.toLowerCase()) {
       case "completed":
         return darkMode 
-          ? "bg-emerald-950/30 text-emerald-400 border-emerald-900/30" 
-          : "bg-emerald-50 text-emerald-700 border-emerald-100";
+          ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" 
+          : "bg-[#edf2e4] text-[#505824] border-[#505824]/20";
       case "in progress":
         return darkMode 
-          ? "bg-blue-950/30 text-blue-400 border-blue-900/30" 
-          : "bg-blue-50 text-blue-700 border-blue-100";
+          ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" 
+          : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40";
       case "on hold":
         return darkMode 
           ? "bg-rose-950/30 text-rose-400 border-rose-900/30" 
           : "bg-rose-50 text-rose-700 border-rose-100";
       default:
         return darkMode 
-          ? "bg-amber-950/30 text-amber-400 border-amber-900/30" 
-          : "bg-amber-50 text-amber-700 border-amber-100";
+          ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" 
+          : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40";
     }
   };
 
   return (
-    <div className={`mx-auto max-w-[1520px] transition-colors duration-300 ${
+    <div className={`mx-auto max-w-[1520px] space-y-6 transition-colors duration-300 ${
       darkMode ? "text-zinc-100" : "text-slate-900"
     }`}>
       
-      {/* Page Layout Header */}
-      <div className={`border-b pb-5 mb-6 md:mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 ${
-        darkMode ? "border-white/[0.08]" : "border-slate-200/80"
+      {/* Unified Page Header matching Attendance */}
+      <div className={`rounded-3xl border p-5 md:p-6 shadow-sm transition-colors duration-300 ${
+        darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
       }`}>
         <div>
-          <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
-            Company Master Registry
-          </h1>
-          <p className={`text-xs md:text-sm mt-1 font-medium ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
-            Browse operational projects, balance metrics, and client deliverables.
+          <h2 className={`text-xl md:text-2xl font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+            My Projects
+          </h2>
+          <p className={`text-xs md:text-sm mt-1 font-normal ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+            Browse your assigned operational projects, timelines, and client deliverables.
           </p>
         </div>
       </div>
@@ -199,30 +199,30 @@ const fetchProjects = async () => {
                 >
                   <div className="space-y-1.5 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className={`text-base md:text-base font-black tracking-tight ${darkMode ? "text-white" : "text-slate-800"}`}>
+                      <h3 className={`text-base font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-800"}`}>
                         {project.project_name}
                       </h3>
-                      <span className={`px-2 py-0.5 border text-[10px] font-black uppercase tracking-wider rounded-md ${getStatusStyles(project.status)}`}>
+                      <span className={`px-2 py-0.5 border text-[10px] font-medium uppercase tracking-wider rounded-md ${getStatusStyles(project.status)}`}>
                         {project.status}
                       </span>
                     </div>
-                    <div className={`text-xs font-semibold flex flex-wrap gap-x-3 gap-y-1 ${darkMode ? "text-zinc-500" : "text-slate-500"}`}>
-                      <span>Client: <strong className={darkMode ? "text-zinc-300" : "text-slate-700"}>{project.client_name || "Internal Portfolio"}</strong></span>
-                      <span>Sector: <strong className={darkMode ? "text-zinc-300" : "text-slate-700"}>{project.sector}</strong></span>
+                    <div className={`text-xs font-normal flex flex-wrap gap-x-3 gap-y-1 ${darkMode ? "text-zinc-500" : "text-slate-500"}`}>
+                      <span>Client: <strong className={`font-medium ${darkMode ? "text-zinc-300" : "text-slate-700"}`}>{project.client_name || "Internal Portfolio"}</strong></span>
+                      <span>Sector: <strong className={`font-medium ${darkMode ? "text-zinc-300" : "text-slate-700"}`}>{project.sector}</strong></span>
                     </div>
                   </div>
 
                   {/* High-Level Date Metrics */}
               <div className={`grid grid-cols-2 gap-4 sm:gap-6 text-left lg:text-right shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 ${
-                darkMode ? "border-zinc-700" : "border-slate-100"
+                darkMode ? "border-white/[0.08]" : "border-slate-100"
               }`}>
                     <div>
-                      <span className={`block text-[10px] font-extrabold uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Start Date</span>
-                      <span className={`text-xs font-black ${darkMode ? "text-white" : "text-slate-800"}`}>{project.start_date}</span>
+                      <span className={`block text-[10px] font-medium uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Start Date</span>
+                      <span className={`text-xs font-semibold ${darkMode ? "text-white" : "text-slate-800"}`}>{project.start_date}</span>
                     </div>
                     <div>
-                      <span className={`block text-[10px] font-extrabold uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>End Date</span>
-                      <span className={`text-xs font-black ${darkMode ? "text-white" : "text-slate-800"}`}>{project.end_date || "Continuous"}</span>
+                      <span className={`block text-[10px] font-medium uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>End Date</span>
+                      <span className={`text-xs font-semibold ${darkMode ? "text-white" : "text-slate-800"}`}>{project.end_date || "Continuous"}</span>
                     </div>
                   </div>
 

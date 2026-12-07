@@ -92,10 +92,10 @@ function getAttendanceStatus(record: AttendanceRecord | undefined): StatusKey {
 }
 
 const STATUS_CONFIG: Record<StatusKey, { label: string; light: string; dark: string; dot: string }> = {
-  present: { label: "Present",    light: "bg-emerald-50 text-emerald-700 border-emerald-200",   dark: "bg-emerald-950/40 text-emerald-400 border-emerald-900/40",   dot: "bg-emerald-500" },
+  present: { label: "Present",    light: "bg-[#edf2e4] text-[#505824] border-[#505824]/25",   dark: "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30",   dot: "bg-[#505824]" },
   below8h: { label: "< 8 hrs",   light: "bg-amber-50 text-amber-700 border-amber-200",         dark: "bg-amber-950/40 text-amber-400 border-amber-900/40",         dot: "bg-amber-500" },
   below6h: { label: "< 6 hrs",   light: "bg-orange-50 text-orange-700 border-orange-200",      dark: "bg-orange-950/40 text-orange-400 border-orange-900/40",      dot: "bg-orange-500" },
-  ongoing: { label: "Ongoing",   light: "bg-blue-50 text-blue-700 border-blue-200",            dark: "bg-blue-950/40 text-blue-400 border-blue-900/40",            dot: "bg-blue-500" },
+  ongoing: { label: "Ongoing",   light: "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/50",   dark: "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/35",   dot: "bg-[#ffcf0f]" },
   absent:  { label: "Absent",    light: "bg-red-50 text-red-700 border-red-200",               dark: "bg-red-950/40 text-red-400 border-red-900/40",               dot: "bg-red-500" },
 };
 
@@ -299,7 +299,7 @@ setLoading(false);
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                 {[
                   { label: "Working days", value: s.workingDays, color: darkMode ? "text-white" : "text-slate-900" },
-                  { label: "Present", value: s.present, color: "text-emerald-500" },
+                  { label: "Present", value: s.present, color: darkMode ? "text-[#d4e19c]" : "text-[#505824]" },
                   { label: "< 8 hrs", value: s.below8h, color: "text-amber-500" },
                   { label: "< 6 hrs", value: s.below6h, color: "text-orange-500" },
                   { label: "Absent", value: s.absent, color: "text-red-500" },
@@ -366,7 +366,7 @@ setLoading(false);
         rows.push(
           <tr key={dateStr} className={`h-12 ${darkMode ? "opacity-40" : "opacity-50"}`}>
             <td className="px-4 whitespace-nowrap">{fmtDate(dateStr)}</td>
-            <td className="px-4"><span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${darkMode ? "bg-violet-950/40 text-violet-400 border-violet-900/40" : "bg-violet-50 text-violet-600 border-violet-200"}`}>🎉 Holiday</span></td>
+            <td className="px-4"><span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45"}`}>🎉 Holiday</span></td>
             <td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td><td className="px-4">—</td>
             <td className={`px-4 ${darkMode ? "text-zinc-600" : "text-slate-300"}`}>Company holiday</td>
           </tr>
@@ -602,7 +602,7 @@ async function loadDaily() {
   const modalYear = viewMode === "monthly" ? selYear : new Date(selectedDate).getFullYear();
 
   return (
-    <div className={`min-h-screen antialiased p-4 md:p-8 pt-6 space-y-6 transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"}`}>
+    <div className={`antialiased space-y-6 transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"}`}>
       <div className="max-w-7xl mx-auto space-y-6">
 
         {/* ── TOP BAR ─────────────────────────────────────────────────────── */}
@@ -850,7 +850,7 @@ async function loadDaily() {
                               </div>
                             </div>
                           </td>
-                          <td className="px-6"><span className="text-emerald-500 font-black">{s.present}</span></td>
+                          <td className="px-6"><span className={`font-black ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`}>{s.present}</span></td>
                           <td className="px-6"><span className="text-amber-500 font-black">{s.below8h}</span></td>
                           <td className="px-6"><span className="text-orange-500 font-black">{s.below6h}</span></td>
                           <td className="px-6"><span className="text-red-500 font-black">{s.absent}</span></td>
@@ -899,7 +899,7 @@ async function loadDaily() {
                       </div>
                       <div className={`rounded-xl border p-3 grid grid-cols-4 gap-2 text-center ${darkMode ? "bg-zinc-950/40 border-zinc-800" : "bg-slate-50 border-slate-100"}`}>
                         {[
-                          { label: "Present", value: s.present, color: "text-emerald-500" },
+                          { label: "Present", value: s.present, color: darkMode ? "text-[#d4e19c]" : "text-[#505824]" },
                           { label: "< 8hrs", value: s.below8h, color: "text-amber-500" },
                           { label: "< 6hrs", value: s.below6h, color: "text-orange-500" },
                           { label: "Absent", value: s.absent, color: "text-red-500" },

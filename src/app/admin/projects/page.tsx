@@ -253,16 +253,16 @@ export default function ProjectsPage() {
   const getStatusStyles = (status: string) => {
     if (status === "Completed")
       return darkMode
-        ? "bg-emerald-950/40 text-emerald-400 border-emerald-900/60"
-        : "bg-emerald-50 text-emerald-700 border-emerald-200";
+        ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30"
+        : "bg-[#edf2e4] text-[#505824] border-[#505824]/25";
     if (status === "Review")
       return darkMode
         ? "bg-amber-950/40 text-amber-400 border-amber-900/60"
         : "bg-amber-50 text-amber-700 border-amber-200";
     if (status === "In Progress")
       return darkMode
-        ? "bg-blue-950/40 text-blue-400 border-blue-900/60"
-        : "bg-blue-50 text-blue-700 border-blue-200";
+        ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30"
+        : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45";
     return darkMode
       ? "bg-zinc-800 text-zinc-400 border-zinc-700"
       : "bg-slate-100 text-slate-600 border-slate-200";
@@ -270,8 +270,8 @@ export default function ProjectsPage() {
 
   return (
     <div
-      className={`min-h-screen antialiased p-4 md:p-8 pt-2 space-y-6 transition-colors duration-300 ${
-        darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+      className={`antialiased space-y-6 transition-colors duration-300 ${
+        darkMode ? "text-zinc-100" : "text-slate-800"
       }`}
     >
       <div className="max-w-7xl mx-auto space-y-6">
@@ -413,7 +413,7 @@ export default function ProjectsPage() {
                                   ₹{(proj.budget || 0).toLocaleString()}
                                 </span>
                               </div>
-                              <div className="flex justify-between gap-4 text-emerald-500">
+                              <div className="flex justify-between gap-4 text-[#505824] dark:text-[#d4e19c]">
                                 <span>Paid:</span>
                                 <span className="font-mono font-bold">₹{(proj.amount_paid || 0).toLocaleString()}</span>
                               </div>
@@ -437,16 +437,16 @@ export default function ProjectsPage() {
                             <div className="flex flex-wrap gap-1">
                               {proj.sector === "IT & Development" &&
                                 proj.meta_details?.platforms?.map((p, i) => (
-                                  <span key={i} className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${darkMode ? "bg-blue-950/40 text-blue-400 border-blue-900/50" : "bg-blue-50 text-blue-700 border-blue-200/40"}`}>
+                                  <span key={i} className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45"}`}>
                                      {p}
                                   </span>
                                 ))}
                               {proj.sector === "Calling & Support" && (
                                 <>
-                                  <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${darkMode ? "bg-purple-950/40 text-purple-400 border-purple-900/50" : "bg-purple-50 text-purple-700 border-purple-200/40"}`}>
+                                  <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30" : "bg-[#edf2e4] text-[#505824] border-[#505824]/25"}`}>
                                      {proj.meta_details?.agent_seats} Seats
                                   </span>
-                                  <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${darkMode ? "bg-indigo-950/40 text-indigo-400 border-indigo-900/50" : "bg-indigo-50 text-indigo-700 border-indigo-200/40"}`}>
+                                  <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45"}`}>
                                     ⏱️ {proj.meta_details?.shift_type}
                                   </span>
                                 </>
@@ -486,8 +486,8 @@ export default function ProjectsPage() {
                                 rel="noreferrer"
                                 className={`inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md font-bold transition-all border ${
                                   darkMode
-                                    ? "bg-blue-950/40 text-blue-400 border-blue-900/50 hover:bg-blue-900/40"
-                                    : "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
+                                    ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30 hover:bg-[#d4e19c]/25"
+                                    : "bg-[#edf2e4] text-[#505824] border-[#505824]/25 hover:bg-[#dfe8ce]"
                                 }`}
                               >
                                 🌐 Live URL
@@ -611,7 +611,7 @@ export default function ProjectsPage() {
                           <span className={darkMode ? "text-zinc-500" : "text-slate-400"}>Budget</span>
                           <span className={`font-mono font-bold ${darkMode ? "text-zinc-200" : "text-slate-800"}`}>₹{(proj.budget || 0).toLocaleString()}</span>
                         </div>
-                        <div className="flex justify-between text-emerald-500">
+                        <div className="flex justify-between text-[#505824] dark:text-[#d4e19c]">
                           <span>Paid</span>
                           <span className="font-mono font-bold">₹{(proj.amount_paid || 0).toLocaleString()}</span>
                         </div>
@@ -627,16 +627,16 @@ export default function ProjectsPage() {
                       <div className="flex flex-wrap gap-1">
                         {proj.sector === "IT & Development" &&
                           proj.meta_details?.platforms?.map((p, i) => (
-                            <span key={i} className={`text-[10px] font-bold px-2 py-0.5 rounded border ${darkMode ? "bg-blue-950/40 text-blue-400 border-blue-900/50" : "bg-blue-50 text-blue-700 border-blue-200/40"}`}>
+                            <span key={i} className={`text-[10px] font-bold px-2 py-0.5 rounded border ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45"}`}>
                               🚀 {p}
                             </span>
                           ))}
                         {proj.sector === "Calling & Support" && (
                           <>
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${darkMode ? "bg-purple-950/40 text-purple-400 border-purple-900/50" : "bg-purple-50 text-purple-700 border-purple-200/40"}`}>
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/30" : "bg-[#edf2e4] text-[#505824] border-[#505824]/25"}`}>
                               👥 {proj.meta_details?.agent_seats} Seats
                             </span>
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${darkMode ? "bg-indigo-950/40 text-indigo-400 border-indigo-900/50" : "bg-indigo-50 text-indigo-700 border-indigo-200/40"}`}>
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45"}`}>
                               ⏱️ {proj.meta_details?.shift_type}
                             </span>
                           </>
@@ -665,7 +665,7 @@ export default function ProjectsPage() {
                               href={proj.live_site_url}
                               target="_blank"
                               rel="noreferrer"
-                              className={`text-[11px] font-bold px-2 py-1 rounded-lg border ${darkMode ? "bg-blue-950/40 text-blue-400 border-blue-900/50" : "bg-blue-50 text-blue-700 border-blue-200"}`}
+                              className={`text-[11px] font-bold px-2 py-1 rounded-lg border ${darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/30" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/45"}`}
                             >
                               🌐 Live URL
                             </a>
@@ -786,7 +786,7 @@ export default function ProjectsPage() {
                         placeholder={placeholder}
                         className={`w-full h-11 border rounded-xl px-4 font-semibold text-sm outline-none transition-all ${
                           darkMode
-                            ? "bg-zinc-950 border-zinc-700 text-white focus:border-indigo-500"
+                            ? "bg-zinc-950 border-zinc-700 text-white focus:border-[#d4e19c]"
                             : "bg-slate-50 border-slate-200 text-slate-800 focus:border-[#505824]"
                         }`}
                         value={(formData as any)[key]}
@@ -809,7 +809,7 @@ export default function ProjectsPage() {
                         type="number"
                         className={`w-full h-10 border rounded-xl px-3 font-mono font-bold text-sm outline-none transition-all ${
                           darkMode
-                            ? "bg-zinc-900 border-zinc-700 text-white focus:border-indigo-500"
+                            ? "bg-zinc-900 border-zinc-700 text-white focus:border-[#d4e19c]"
                             : "bg-white border-slate-200 text-slate-800 focus:border-[#505824] shadow-sm"
                         }`}
                         value={(formData as any)[key]}
@@ -832,7 +832,7 @@ export default function ProjectsPage() {
                         type="date"
                         className={`w-full h-11 border rounded-xl px-3 font-semibold text-xs outline-none transition-all ${
                           darkMode
-                            ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-indigo-500"
+                            ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
                             : "bg-slate-50 border-slate-200 text-slate-700 focus:border-[#505824]"
                         }`}
                         value={(formData as any)[key]}
@@ -868,8 +868,8 @@ export default function ProjectsPage() {
 
                 {/* Sector Conditional */}
                 {formData.sector === "IT & Development" ? (
-                  <div className={`p-4 rounded-2xl border space-y-2 ${darkMode ? "bg-blue-950/20 border-blue-900/40" : "bg-blue-50/60 border-blue-100"}`}>
-                    <span className={`text-xs font-black uppercase block tracking-wider ${darkMode ? "text-blue-300" : "text-blue-800"}`}>
+                  <div className={`p-4 rounded-2xl border space-y-2 ${darkMode ? "bg-[#ffcf0f]/[0.06] border-[#ffcf0f]/25" : "bg-[#ffcf0f]/10 border-[#ffcf0f]/35"}`}>
+                    <span className={`text-xs font-black uppercase block tracking-wider ${darkMode ? "text-[#ffcf0f]" : "text-[#505824]"}`}>
                       Target Digital Platforms
                     </span>
                     <div className="grid grid-cols-3 gap-2">
@@ -882,7 +882,7 @@ export default function ProjectsPage() {
                           key={key}
                           className={`flex items-center justify-center gap-1.5 h-10 border rounded-xl cursor-pointer text-xs font-bold transition-all ${
                             (formData as any)[key]
-                              ? "bg-blue-600 text-white border-blue-600"
+                              ? "bg-[#505824] text-white border-[#505824]"
                               : darkMode
                               ? "bg-zinc-800 text-zinc-300 border-zinc-700"
                               : "bg-white text-slate-700 border-slate-200"
@@ -900,27 +900,27 @@ export default function ProjectsPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className={`p-4 rounded-2xl border grid grid-cols-2 gap-3 ${darkMode ? "bg-purple-950/20 border-purple-900/40" : "bg-purple-50/60 border-purple-100"}`}>
+                  <div className={`p-4 rounded-2xl border grid grid-cols-2 gap-3 ${darkMode ? "bg-[#d4e19c]/[0.06] border-[#d4e19c]/25" : "bg-[#edf2e4]/70 border-[#505824]/20"}`}>
                     <div>
-                      <label className={`text-xs font-black uppercase block mb-1 ${darkMode ? "text-purple-300" : "text-purple-800"}`}>Agent Seats</label>
+                      <label className={`text-xs font-black uppercase block mb-1 ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`}>Agent Seats</label>
                       <input
                         type="number"
                         className={`w-full h-11 border rounded-xl px-4 font-bold text-sm outline-none transition-all ${
                           darkMode
-                            ? "bg-zinc-900 border-zinc-700 text-white focus:border-purple-500"
-                            : "bg-white border-slate-200 text-slate-800 focus:border-purple-600"
+                            ? "bg-zinc-900 border-zinc-700 text-white focus:border-[#d4e19c]"
+                            : "bg-white border-slate-200 text-slate-800 focus:border-[#505824]"
                         }`}
                         value={formData.agent_seats}
                         onChange={(e) => setFormData({ ...formData, agent_seats: e.target.value })}
                       />
                     </div>
                     <div>
-                      <label className={`text-xs font-black uppercase block mb-1 ${darkMode ? "text-purple-300" : "text-purple-800"}`}>Shift Model</label>
+                      <label className={`text-xs font-black uppercase block mb-1 ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`}>Shift Model</label>
                       <select
                         className={`w-full h-11 border rounded-xl px-3 font-bold text-sm outline-none cursor-pointer transition-all ${
                           darkMode
-                            ? "bg-zinc-900 border-zinc-700 text-zinc-300 focus:border-purple-500"
-                            : "bg-white border-slate-200 text-slate-700 focus:border-purple-600"
+                            ? "bg-zinc-900 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
+                            : "bg-white border-slate-200 text-slate-700 focus:border-[#505824]"
                         }`}
                         value={formData.shift_type}
                         onChange={(e) => setFormData({ ...formData, shift_type: e.target.value })}
@@ -951,7 +951,7 @@ export default function ProjectsPage() {
                           onClick={() => handleToggleEmployee(member.id)}
                           className={`p-2 rounded-lg border text-xs font-semibold cursor-pointer select-none transition-all flex items-center justify-between ${
                             isChecked
-                              ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                              ? "bg-[#505824] text-white border-[#505824] shadow-sm"
                               : darkMode
                               ? "bg-zinc-800 text-zinc-300 border-zinc-700 hover:bg-zinc-700"
                               : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
@@ -959,7 +959,7 @@ export default function ProjectsPage() {
                         >
                           <div className="truncate">
                             <p className="font-bold truncate">{member.name}</p>
-                            <p className={`text-[10px] truncate ${isChecked ? "text-emerald-100" : darkMode ? "text-zinc-500" : "text-slate-400"}`}>
+                            <p className={`text-[10px] truncate ${isChecked ? "text-[#edf2e4]" : darkMode ? "text-zinc-500" : "text-slate-400"}`}>
                               {member.role}
                             </p>
                           </div>
@@ -979,7 +979,7 @@ export default function ProjectsPage() {
                       placeholder="https://live-deployment-portal.com"
                       className={`w-full h-10 border rounded-xl px-4 text-xs font-mono font-semibold outline-none transition-all ${
                         darkMode
-                          ? "bg-zinc-900 border-zinc-700 text-zinc-300 focus:border-indigo-500"
+                          ? "bg-zinc-900 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
                           : "bg-white border-slate-200 text-slate-700 focus:border-[#505824] shadow-sm"
                       }`}
                       value={formData.live_site_url}
@@ -1018,7 +1018,7 @@ export default function ProjectsPage() {
                       <div className={`mt-2 p-2 border border-dashed rounded-xl space-y-1 ${darkMode ? "bg-zinc-900 border-zinc-700" : "bg-white border-slate-200"}`}>
                         {formData.document_urls.map((url, idx) => (
                           <div key={idx} className={`flex items-center justify-between px-3 py-1.5 rounded-lg border text-xs ${darkMode ? "bg-zinc-800 border-zinc-700" : "bg-slate-50 border-slate-200"}`}>
-                            <span className={`truncate max-w-[240px] font-mono text-[11px] ${darkMode ? "text-blue-400" : "text-blue-600"}`}>{url}</span>
+                            <span className={`truncate max-w-[240px] font-mono text-[11px] ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`}>{url}</span>
                             <button
                               type="button"
                               onClick={() => handleRemoveDocument(idx)}
@@ -1042,7 +1042,7 @@ export default function ProjectsPage() {
                     rows={2}
                     className={`w-full border rounded-xl p-3 font-semibold text-xs outline-none leading-relaxed transition-all ${
                       darkMode
-                        ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-indigo-500"
+                        ? "bg-zinc-950 border-zinc-700 text-zinc-300 focus:border-[#d4e19c]"
                         : "bg-slate-50 border-slate-200 text-slate-600 focus:border-[#505824]"
                     }`}
                     value={formData.description}

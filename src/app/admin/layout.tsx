@@ -52,16 +52,16 @@ export default function AdminLayout({
   return (
     <div
       className={`relative min-h-screen transition-colors duration-300 ${
-        darkMode ? "bg-[#0c0f0d] text-zinc-100" : "bg-[#f6f7f2] text-slate-900"
+        darkMode ? "bg-[#0b0f0a] text-zinc-100" : "bg-[#e9eee0] text-slate-900"
       }`}
     >
-      {/* Subtle top ambient radial accent */}
+      {/* Vibrant top ambient radial glow */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-x-0 top-0 h-80 ${
+        className={`pointer-events-none fixed inset-x-0 top-0 h-96 ${
           darkMode
-            ? "bg-[radial-gradient(ellipse_at_top,_rgba(163,190,94,0.08),_transparent_70%)]"
-            : "bg-[radial-gradient(ellipse_at_top,_rgba(80,88,36,0.06),_transparent_70%)]"
+            ? "bg-[radial-gradient(ellipse_at_top_right,_rgba(255,207,15,0.08),_transparent_48%),radial-gradient(ellipse_at_top_left,_rgba(163,190,94,0.12),_transparent_55%)]"
+            : "bg-[radial-gradient(ellipse_at_top_right,_rgba(255,207,15,0.18),_transparent_48%),radial-gradient(ellipse_at_top_left,_rgba(80,88,36,0.13),_transparent_55%)]"
         }`}
       />
 
@@ -71,25 +71,31 @@ export default function AdminLayout({
         <header
           className={`sticky top-0 z-20 flex min-h-[80px] items-center justify-between gap-4 border-b px-5 backdrop-blur-xl sm:px-8 ${
             darkMode
-              ? "border-white/[0.07] bg-[#0c0f0d]/85"
-              : "border-slate-200/80 bg-[#f6f7f2]/85"
+              ? "border-[#d4e19c]/12 bg-[#121710]/90 shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
+              : "border-[#505824]/15 bg-white/90 shadow-[0_4px_20px_rgba(35,42,20,0.05)]"
           }`}
         >
+          {/* Sleek top brand hairline */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#505824] via-[#ffcf0f] to-[#505824]"
+          />
+
           <div className="min-w-0">
             <div
               className={`mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                darkMode ? "text-zinc-500" : "text-slate-400"
+                darkMode ? "text-[#9fb06b]" : "text-[#636e2d]"
               }`}
             >
               <Link
                 href="/admin/dashboard"
                 className={`transition-colors ${
-                  darkMode ? "hover:text-[#c5d687]" : "hover:text-[#505824]"
+                  darkMode ? "hover:text-[#ffcf0f]" : "hover:text-[#505824]"
                 }`}
               >
                 Workspace
               </Link>
-              <span className={darkMode ? "text-zinc-700" : "text-slate-300"}>/</span>
+              <span className={darkMode ? "text-zinc-600" : "text-[#505824]/35"}>/</span>
               <span className={darkMode ? "text-zinc-300" : "text-slate-600"}>{pageTitle}</span>
             </div>
             <h1
@@ -103,22 +109,22 @@ export default function AdminLayout({
 
           <div className="hidden items-center gap-2.5 sm:flex">
             <span
-              className={`rounded-full border px-3 py-1.5 text-[11px] font-medium ${
+              className={`rounded-full border px-3.5 py-1.5 text-[11px] font-medium ${
                 darkMode
-                  ? "border-white/[0.08] bg-white/[0.03] text-zinc-400"
-                  : "border-slate-200/80 bg-white/80 text-slate-500 shadow-2xs"
+                  ? "border-[#d4e19c]/15 bg-white/[0.04] text-zinc-300"
+                  : "border-[#505824]/15 bg-[#f2f5ea] text-[#3d441b]"
               }`}
             >
               {todayLabel}
             </span>
             <div
-              className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-semibold ${
+              className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold ${
                 darkMode
-                  ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
-                  : "border-emerald-200 bg-emerald-50/80 text-emerald-700"
+                  ? "border-[#d4e19c]/25 bg-[#d4e19c]/12 text-[#d4e19c]"
+                  : "border-[#505824]/25 bg-gradient-to-r from-[#505824] to-[#636e2d] text-white shadow-sm shadow-[#505824]/20"
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)]" />
+              <span className="h-2 w-2 rounded-full bg-[#ffcf0f] shadow-[0_0_8px_rgba(255,207,15,0.85)]" />
               Admin workspace
             </div>
           </div>

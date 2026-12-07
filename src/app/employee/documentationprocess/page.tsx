@@ -202,40 +202,35 @@ export default function DocumentationProcess() {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className="mx-auto max-w-[1520px] transition-colors duration-300">
-      {/* ── Page Content ── */}
-      <div>
-        <div className="max-w-7xl mx-auto">
-
-          {/* Updated Profile Card */}
-          <div className={`flex items-center gap-4 rounded-2xl px-5 py-4 mb-7 border-l-4 shadow-sm transition-colors duration-300
-  ${darkMode ? 'bg-[#151916] border border-white/[0.08] border-l-[#d4e19c]' : 'bg-white border border-slate-200/80 border-l-[#505824]'}`}>
-
-            <div className={`w-11 h-11 rounded-xl flex items-center justify-center text-lg font-bold shrink-0 ${darkMode ? 'bg-gradient-to-br from-[#d4e19c] to-[#9fb65f] text-[#181f10]' : 'bg-gradient-to-br from-[#505824] to-[#727e35] text-white'}`}>
+    <div className="mx-auto max-w-[1520px] space-y-6 transition-colors duration-300">
+      {/* Unified Page Header matching Attendance */}
+      <div className={`rounded-3xl border p-5 md:p-6 shadow-sm transition-colors duration-300 ${darkMode ? 'bg-[#151916] border-white/[0.08]' : 'bg-white border-slate-200/80'}`}>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className={`text-xl md:text-2xl font-semibold tracking-tight ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+              Documentation Process
+            </h2>
+            <p className={`text-xs md:text-sm mt-1 font-normal ${darkMode ? 'text-zinc-400' : 'text-slate-500'}`}>
+              Complete each section below.{' '}
+              <span className={darkMode ? 'text-[#ffcf0f] font-medium' : 'text-amber-600 font-medium'}>
+                ⚠ Entries cannot be changed after submission.
+              </span>
+            </p>
+          </div>
+          <div className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2 shrink-0 self-start sm:self-auto ${darkMode ? 'bg-[#0c0f0d] border-white/[0.08]' : 'bg-[#f6f7f2] border-slate-200/80'}`}>
+            <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold shrink-0 ${darkMode ? 'bg-gradient-to-br from-[#d4e19c] to-[#9fb65f] text-[#181f10]' : 'bg-gradient-to-br from-[#505824] to-[#727e35] text-white'}`}>
               {employeeData.name?.charAt(0).toUpperCase()}
             </div>
-
-            <div className="flex-1 min-w-0">
-              <p className={`text-[10px] uppercase tracking-widest font-semibold ${darkMode ? 'text-zinc-500' : 'text-slate-400'}`}>Employee</p>
-              <p className={`text-base font-bold truncate ${darkMode ? 'text-white' : 'text-slate-900'}`}>{employeeData.name}</p>
-            </div>
-
-            <div className={`rounded-xl px-3 py-1.5 text-center shrink-0 border
-    ${darkMode ? 'bg-[#d4e19c]/10 border-[#d4e19c]/25' : 'bg-[#edf2e4] border-[#505824]/20'}`}>
-              <p className={`text-[10px] uppercase tracking-widest font-semibold ${darkMode ? 'text-zinc-400' : 'text-slate-500'}`}>ID</p>
-              <p className={`text-sm font-bold font-mono ${darkMode ? 'text-[#d4e19c]' : 'text-[#505824]'}`}>{employeeData.employee_id}</p>
+            <div className="min-w-0">
+              <p className={`text-xs font-semibold truncate ${darkMode ? 'text-white' : 'text-slate-900'}`}>{employeeData.name}</p>
+              <p className={`text-[11px] font-mono font-medium ${darkMode ? 'text-[#d4e19c]' : 'text-[#505824]'}`}>{employeeData.employee_id}</p>
             </div>
           </div>
-          {/* Page Heading */}
-          <h1 className={`text-xl sm:text-2xl font-extrabold mb-1 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-            Documentation Process
-          </h1>
-          <p className={`text-sm mb-6 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-            Complete each section below.{' '}
-            <span className="text-amber-500 font-medium">
-              ⚠ Entries cannot be changed after submission.
-            </span>
-          </p>
+        </div>
+      </div>
+
+      <div>
+        <div>
 
           {/* Documents Section */}
           {showDocs && (
@@ -336,16 +331,16 @@ function SectionCard({ step, title, subtitle, submitted, submittedNote, darkMode
       ${darkMode ? 'bg-[#151916] border-white/[0.08]' : 'bg-white border-slate-200/80'}
       ${submitted ? 'opacity-90' : ''}`}>
       <div className="flex items-start gap-3">
-        <span className={`text-xs font-extrabold tracking-wider px-2.5 py-1 rounded-lg shrink-0 mt-0.5
+        <span className={`text-xs font-semibold tracking-wider px-2.5 py-1 rounded-lg shrink-0 mt-0.5
           ${darkMode ? 'bg-[#d4e19c]/15 text-[#d4e19c]' : 'bg-[#edf2e4] text-[#505824]'}`}>
           {step}
         </span>
         <div className="flex-1">
-          <h2 className={`text-sm sm:text-base font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
+          <h2 className={`text-sm sm:text-base font-semibold ${darkMode ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
           <p className={`text-xs mt-0.5 ${darkMode ? 'text-zinc-400' : 'text-slate-500'}`}>{subtitle}</p>
         </div>
         {submitted && (
-          <span className={`shrink-0 border text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap ${darkMode ? 'bg-emerald-400/15 text-emerald-300 border-emerald-400/25' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}`}>
+          <span className={`shrink-0 border text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap ${darkMode ? 'bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25' : 'bg-[#edf2e4] text-[#505824] border-[#505824]/20'}`}>
             ✓ Submitted
           </span>
         )}

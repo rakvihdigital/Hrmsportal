@@ -46,7 +46,7 @@ export default function AdminEmployeeDirectory() {
   };
 
   return (
-    <div className="p-6 bg-slate-50 min-h-screen text-xs text-slate-800 font-medium">
+    <div className="text-xs text-slate-800 font-medium">
       <div className="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
         <div className="p-5 border-b border-slate-100 bg-slate-900 text-white font-bold text-sm">
           Management Console — Employee Withdrawal Frequency Overviews

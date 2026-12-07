@@ -225,7 +225,7 @@ Disclaimer: This email and any attachments may contain confidential and privileg
       <button
         onClick={() => handleCopy(tab)}
         className={`text-xs font-bold px-4 py-2 rounded-lg border transition-all shadow-sm flex items-center gap-1.5 ${copiedTab === tab
-          ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-900/40"
+          ? "bg-[#edf2e4] text-[#505824] border-[#505824]/25 dark:bg-[#d4e19c]/15 dark:text-[#d4e19c] dark:border-[#d4e19c]/30"
           : darkMode
             ? "bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border-zinc-700"
             : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300"
@@ -269,7 +269,7 @@ Disclaimer: This email and any attachments may contain confidential and privileg
           </button>
           <button
             onClick={saveInlineChanges}
-            className="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-lg transition-colors shadow-sm"
+            className="text-xs bg-[#505824] hover:bg-[#3f461b] text-white font-bold px-3 py-2 rounded-lg transition-colors shadow-sm"
           >
             Update Changes
           </button>
@@ -285,7 +285,7 @@ Disclaimer: This email and any attachments may contain confidential and privileg
     }`;
 
   return (
-    <div className={`min-h-screen antialiased p-4 md:p-8 pt-6 space-y-6 transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+    <div className={`antialiased space-y-6 transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-800"
       }`}>
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}

@@ -126,44 +126,48 @@ export default function EmployeeLeavesPage() {
   });
 
   return (
-    <div className={`mx-auto max-w-[1520px] transition-colors duration-300 ${
+    <div className={`mx-auto max-w-[1520px] space-y-6 transition-colors duration-300 ${
       darkMode ? "text-zinc-100" : "text-slate-900"
     }`}>
-      {/* Page Title Header */}
-      <div className={`border-b pb-5 mb-6 md:mb-8 ${darkMode ? "border-white/[0.08]" : "border-slate-200/80"}`}>
-        <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
-          Personal Leaves Dashboard
-        </h1>
-        <p className={`text-xs md:text-sm mt-1 font-medium ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
-          Request formal absences and trace validation workflows.
-        </p>
+      {/* Unified Page Header matching Attendance */}
+      <div className={`rounded-3xl border p-5 md:p-6 shadow-sm transition-colors duration-300 ${
+        darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
+      }`}>
+        <div>
+          <h2 className={`text-xl md:text-2xl font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+            Apply Leaves
+          </h2>
+          <p className={`text-xs md:text-sm mt-1 font-normal ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+            Request formal absences and trace validation workflows.
+          </p>
+        </div>
       </div>
 
       {/* Analytics Counter Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-10">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
-          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-emerald-400" : "text-emerald-600"}`}>Approved Sick</span>
-          <div className={`text-xl md:text-2xl font-black mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
-            {approvedSick} <span className={`text-xs font-bold ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
+          <span className={`text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`}>Approved Sick</span>
+          <div className={`text-xl md:text-2xl font-semibold mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
+            {approvedSick} <span className={`text-xs font-normal ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
           </div>
         </div>
         <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
-          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-sky-300" : "text-sky-700"}`}>Approved Casual</span>
-          <div className={`text-xl md:text-2xl font-black mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
-            {approvedCasual} <span className={`text-xs font-bold ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
+          <span className={`text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${darkMode ? "text-[#ffcf0f]" : "text-amber-600"}`}>Approved Casual</span>
+          <div className={`text-xl md:text-2xl font-semibold mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
+            {approvedCasual} <span className={`text-xs font-normal ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
           </div>
         </div>
         <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
-          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-rose-400" : "text-rose-500"}`}>Rejected Total</span>
-          <div className={`text-xl md:text-2xl font-black mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
-            {totalRejected} <span className={`text-xs font-bold ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
+          <span className={`text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${darkMode ? "text-rose-400" : "text-rose-600"}`}>Rejected Total</span>
+          <div className={`text-xl md:text-2xl font-semibold mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
+            {totalRejected} <span className={`text-xs font-normal ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
           </div>
         </div>
         <div className={`col-span-2 sm:col-span-2 lg:col-span-1 p-4 md:p-5 rounded-2xl shadow-md border ${
           darkMode ? "bg-gradient-to-br from-[#d4e19c] to-[#c2d47e] border-[#d4e19c]/40 text-[#181f10]" : "bg-gradient-to-br from-[#505824] to-[#636e2d] border-transparent text-white"
         }`}>
-          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-[#181f10]/70" : "text-[#ffcf0f]"}`}>Net Approved Absences</span>
-          <div className="text-xl md:text-2xl font-black mt-2">
+          <span className={`text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${darkMode ? "text-[#181f10]/70" : "text-[#ffcf0f]"}`}>Net Approved Absences</span>
+          <div className="text-xl md:text-2xl font-semibold mt-2">
             {grandTotalApproved} <span className={`text-xs font-normal ${darkMode ? "text-[#181f10]/75" : "text-white/80"}`}>Total Days</span>
           </div>
         </div>
@@ -175,7 +179,7 @@ export default function EmployeeLeavesPage() {
         <div className={`border rounded-3xl p-5 md:p-6 shadow-sm lg:col-span-1 ${
           darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
         }`}>
-          <h2 className={`text-sm md:text-base font-black tracking-tight mb-5 ${darkMode ? "text-white" : "text-slate-900"}`}>File New Request</h2>
+          <h2 className={`text-sm md:text-base font-semibold tracking-tight mb-5 ${darkMode ? "text-white" : "text-slate-900"}`}>File New Request</h2>
           <form onSubmit={handleApplyLeave} className="space-y-4">
             <div>
               <label className={`block text-xs font-bold uppercase tracking-wider mb-1.5 ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>Leave Category</label>
@@ -259,7 +263,7 @@ export default function EmployeeLeavesPage() {
           <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4 mb-5 gap-3 ${
             darkMode ? "border-white/[0.08]" : "border-slate-100"
           }`}>
-            <h2 className={`text-sm md:text-base font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>Historical Tracking Log</h2>
+            <h2 className={`text-sm md:text-base font-semibold tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>Historical Tracking Log</h2>
             
             {/* Status Segment Filter Controls */}
             <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl self-start max-w-full ${
@@ -310,10 +314,10 @@ export default function EmployeeLeavesPage() {
                           {item.start_date} to {item.end_date}
                         </div>
                       </div>
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${
-                        item.status === "Approved" ? (darkMode ? "bg-emerald-950/30 text-emerald-400 border-emerald-900/50" : "bg-emerald-50 text-emerald-700 border-emerald-100") :
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium uppercase tracking-wider border ${
+                        item.status === "Approved" ? (darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" : "bg-[#edf2e4] text-[#505824] border-[#505824]/20") :
                         item.status === "Rejected" ? (darkMode ? "bg-rose-950/30 text-rose-400 border-rose-900/50" : "bg-rose-50 text-rose-700 border-rose-100") :
-                        (darkMode ? "bg-amber-950/30 text-amber-400 border-amber-900/50 animate-pulse" : "bg-amber-50 text-amber-700 border-amber-100 animate-pulse")
+                        (darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40")
                       }`}>
                         {item.status}
                       </span>
@@ -371,14 +375,14 @@ export default function EmployeeLeavesPage() {
                           <div>{item.start_date}</div>
                           <div className={`text-xs mt-0.5 ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>to {item.end_date}</div>
                         </td>
-                        <td className={`py-4 text-sm font-black text-center align-top ${darkMode ? "text-zinc-200" : "text-slate-800"}`}>
+                        <td className={`py-4 text-sm font-semibold text-center align-top ${darkMode ? "text-zinc-200" : "text-slate-800"}`}>
                           {item.days}
                         </td>
                         <td className="py-4 text-right align-top">
-                          <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider border ${
-                            item.status === "Approved" ? (darkMode ? "bg-emerald-950/30 text-emerald-400 border-emerald-900/50" : "bg-emerald-50 text-emerald-700 border-emerald-100") :
+                          <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium uppercase tracking-wider border ${
+                            item.status === "Approved" ? (darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" : "bg-[#edf2e4] text-[#505824] border-[#505824]/20") :
                             item.status === "Rejected" ? (darkMode ? "bg-rose-950/30 text-rose-400 border-rose-900/50" : "bg-rose-50 text-rose-700 border-rose-100") :
-                            (darkMode ? "bg-amber-950/30 text-amber-400 border-amber-900/50 animate-pulse" : "bg-amber-50 text-amber-700 border-amber-100 animate-pulse")
+                            (darkMode ? "bg-[#ffcf0f]/15 text-[#ffcf0f] border-[#ffcf0f]/25" : "bg-[#ffcf0f]/20 text-[#505824] border-[#ffcf0f]/40")
                           }`}>
                             {item.status}
                           </span>
