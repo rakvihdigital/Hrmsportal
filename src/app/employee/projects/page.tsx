@@ -109,13 +109,13 @@ const fetchProjects = async () => {
   };
 
   return (
-    <main className={`p-4 md:p-6 lg:p-10 min-h-screen transition-colors duration-300 ${
-      darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+    <div className={`mx-auto max-w-[1520px] transition-colors duration-300 ${
+      darkMode ? "text-zinc-100" : "text-slate-900"
     }`}>
       
       {/* Page Layout Header */}
       <div className={`border-b pb-5 mb-6 md:mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 ${
-        darkMode ? "border-zinc-800" : "border-slate-200"
+        darkMode ? "border-white/[0.08]" : "border-slate-200/80"
       }`}>
         <div>
           <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
@@ -137,8 +137,8 @@ const fetchProjects = async () => {
             onChange={(e) => setSearchTerm(e.target.value)}
             className={`w-full h-10 md:h-11 pl-10 pr-4 border rounded-xl text-sm font-medium outline-none transition-colors shadow-sm ${
               darkMode 
-                ? "bg-zinc-900 border-zinc-800 text-zinc-100 focus:border-zinc-700 placeholder-zinc-500" 
-                : "bg-white border-slate-200 text-slate-800 focus:border-slate-400 placeholder-slate-400"
+                ? "bg-[#151916] border-white/[0.08] text-zinc-100 focus:border-[#d4e19c]/50 placeholder-zinc-500" 
+                : "bg-white border-slate-200/80 text-slate-800 focus:border-[#505824] placeholder-slate-400"
             }`}
           />
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={`w-4 h-4 absolute left-3.5 top-3.5 ${
@@ -154,8 +154,8 @@ const fetchProjects = async () => {
             onChange={(e) => setFilterSector(e.target.value)}
             className={`w-full h-10 md:h-11 px-3 border rounded-xl text-sm font-bold outline-none transition-colors shadow-sm ${
               darkMode 
-                ? "bg-zinc-900 border-zinc-800 text-zinc-300 focus:border-zinc-700" 
-                : "bg-white border-slate-200 text-slate-700 focus:border-slate-400"
+                ? "bg-[#151916] border-white/[0.08] text-zinc-200 focus:border-[#d4e19c]/50" 
+                : "bg-white border-slate-200/80 text-slate-700 focus:border-[#505824]"
             }`}
           >
             {uniqueSectors.map((sector) => (
@@ -169,15 +169,15 @@ const fetchProjects = async () => {
 
       {/* Primary Project Tracker Ledger Section */}
       {loading ? (
-        <div className={`h-64 flex flex-col items-center justify-center gap-2 text-sm bg-border rounded-3xl shadow-sm ${
-          darkMode ? "bg-zinc-900 border-zinc-800 text-zinc-400" : "bg-white border-slate-200 text-slate-400"
+        <div className={`h-64 flex flex-col items-center justify-center gap-2 text-sm border rounded-3xl shadow-sm ${
+          darkMode ? "bg-[#151916] border-white/[0.08] text-zinc-400" : "bg-white border-slate-200/80 text-slate-400"
         }`}>
           <div className="w-6 h-6 border-2 border-current border-t-transparent rounded-full animate-spin" />
           <span className="font-medium">Syncing live system layers...</span>
         </div>
       ) : filteredProjects.length === 0 ? (
-        <div className={`border border-dashed bg-border rounded-3xl h-64 flex items-center justify-center text-sm font-medium ${
-          darkMode ? "border-zinc-700 bg-zinc-900 text-zinc-400" : "border-slate-200 bg-white text-slate-400"
+        <div className={`border border-dashed rounded-3xl h-64 flex items-center justify-center text-sm font-medium ${
+          darkMode ? "border-white/[0.12] bg-[#151916] text-zinc-400" : "border-slate-200 bg-white text-slate-400"
         }`}>
           No active client properties matched your filters.
         </div>
@@ -189,7 +189,7 @@ const fetchProjects = async () => {
               <div 
                 key={project.id} 
                 className={`border rounded-2xl shadow-sm overflow-hidden transition-all duration-200 ${
-                  darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200/80"
+                  darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
                 }`}
               >
                 {/* Visible Card Summary Header Block */}
@@ -239,7 +239,7 @@ const fetchProjects = async () => {
                 {/* Hidden Extended Details Block (Accordion Panel) */}
                 {isExpanded && (
                   <div className={`border-t p-4 md:p-6 space-y-4 md:space-y-6 ${
-                    darkMode ? "bg-zinc-950/50 border-zinc-800" : "bg-slate-50/50 border-slate-100"
+                    darkMode ? "bg-white/[0.02] border-white/[0.08]" : "bg-[#f6f7f2]/70 border-slate-100"
                   }`}>
                     
                     {/* Live Environment Deployment Block Anchor */}
@@ -250,7 +250,9 @@ const fetchProjects = async () => {
                           href={project.live_site_url} 
                           target="_blank" 
                           rel="noreferrer" 
-                          className="text-sm font-bold text-blue-500 hover:text-blue-400 hover:underline inline-flex items-center gap-1"
+                          className={`text-sm font-bold hover:underline inline-flex items-center gap-1 ${
+                            darkMode ? "text-[#d4e19c] hover:text-[#e1ecaf]" : "text-[#505824] hover:text-[#3f461b]"
+                          }`}
                         >
                           🚀 Launch Live Interface
                         </a>
@@ -272,8 +274,8 @@ const fetchProjects = async () => {
                               rel="noreferrer"
                               className={`text-xs font-bold px-3 py-1.5 border rounded-lg shadow-sm inline-flex items-center gap-1.5 transition-colors ${
                                 darkMode 
-                                  ? "bg-zinc-900 border-zinc-700 text-zinc-400 hover:text-zinc-200" 
-                                  : "bg-white border-slate-200 text-slate-600 hover:text-slate-900"
+                                  ? "bg-[#151916] border-white/[0.1] text-zinc-300 hover:border-[#d4e19c]/40 hover:text-[#d4e19c]" 
+                                  : "bg-white border-slate-200 text-slate-600 hover:border-[#505824]/40 hover:text-[#505824]"
                               }`}
                             >
                               📄 File Asset Record #{index + 1}
@@ -288,11 +290,11 @@ const fetchProjects = async () => {
                       <div className="space-y-2">
                         <h4 className={`text-xs font-extrabold uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Contextual Meta Details Dictionary</h4>
                         <div className={`border rounded-xl p-3 md:p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 ${
-                          darkMode ? "bg-zinc-900 border-zinc-800/60" : "bg-white border-slate-200/60"
+                          darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
                         }`}>
                           {Object.entries(project.meta_details).map(([key, val]) => (
                             <div key={key} className={`text-xs border-b sm:border-b-0 pb-2 sm:pb-0 ${
-                              darkMode ? "border-zinc-700" : "border-slate-50"
+                              darkMode ? "border-white/[0.06]" : "border-slate-100"
                             }`}>
                               <span className={`block font-semibold lowercase tracking-tight ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>{key}:</span>
                               <span className={`font-bold ${darkMode ? "text-zinc-300" : "text-slate-700"}`}>{String(val)}</span>
@@ -309,6 +311,6 @@ const fetchProjects = async () => {
           })}
         </div>
       )}
-    </main>
+    </div>
   );
 }

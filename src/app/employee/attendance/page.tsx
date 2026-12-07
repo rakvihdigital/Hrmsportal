@@ -722,29 +722,29 @@ export default function AttendancePage() {
 
   // ─── UI ───────────────────────────────────────────────────────────────────
   return (
-    <div className={`min-h-screen antialiased selection:bg-emerald-100 transition-colors duration-300 ${darkMode ? "bg-zinc-950 text-zinc-100" : "bg-white text-slate-800"}`}>
+    <div className={`mx-auto max-w-[1520px] space-y-6 antialiased selection:bg-[#edf2e4] transition-colors duration-300 ${darkMode ? "text-zinc-100" : "text-slate-900"}`}>
 
       {/* ── Header ── */}
-      <header className={`py-5 md:py-6 px-4 md:px-6 lg:px-12 sticky top-0 z-10 shadow-sm transition-colors duration-300 ${darkMode ? "bg-zinc-900 shadow-zinc-900/40 border-b border-zinc-800" : "bg-white shadow-slate-100/40 border-b border-slate-100"}`}>
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className={`rounded-3xl border p-5 md:p-6 shadow-sm transition-colors duration-300 ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+            <h2 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
               Workspace Management
-            </h1>
+            </h2>
             <p className={`text-xs md:text-sm mt-1 font-medium ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
               Record working milestones, project workloads, and verify past daily submissions.
             </p>
           </div>
-          <div className={`text-xs font-mono px-3 py-2 rounded-xl font-semibold flex items-center gap-2 ${getStatusBadge(status)}`}>
+          <div className={`text-xs font-mono px-3 py-2 rounded-xl font-semibold flex items-center gap-2 self-start sm:self-auto ${getStatusBadge(status)}`}>
             <span className={`h-2 w-2 rounded-full ${getStatusColor(status)} animate-pulse`} />
             {status === "active" ? "Shift Active" : status === "paused" ? "Break Interval" : "Off Duty"}
           </div>
         </div>
-      </header>
+      </div>
 
       {/* ── 8h Shift Complete Banner ── */}
       {showShiftBanner && (
-        <div className="bg-emerald-600 text-white px-4 md:px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
+        <div className="rounded-2xl bg-emerald-600 text-white px-4 md:px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
             <span className="text-xl">✅</span>
             <div>
@@ -764,10 +764,10 @@ export default function AttendancePage() {
         </div>
       )}
 
-      <main className="p-4 md:p-6 lg:p-12 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
 
         {/* ── Left Panel: Active Session ── */}
-        <div className={`lg:col-span-5 p-5 md:p-8 rounded-3xl border flex flex-col justify-between h-fit transition-colors duration-300 ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200/70 shadow-sm"}`}>
+        <div className={`lg:col-span-5 p-5 md:p-8 rounded-3xl border flex flex-col justify-between h-fit transition-colors duration-300 ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80 shadow-sm"}`}>
           <div>
             <div className="flex items-center justify-between mb-5 md:mb-6">
               <h2 className={`text-xs md:text-sm font-bold uppercase tracking-wider ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>
@@ -976,7 +976,7 @@ export default function AttendancePage() {
         </div>
 
         {/* ── Right Panel: Monthly Timesheet ── */}
-        <div className={`lg:col-span-7 p-5 md:p-8 rounded-3xl border shadow-sm max-h-[80vh] overflow-y-auto transition-colors duration-300 ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200/70"}`}>
+        <div className={`lg:col-span-7 p-5 md:p-8 rounded-3xl border shadow-sm max-h-[80vh] overflow-y-auto transition-colors duration-300 ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
 
           {/* ── Header row ── */}
           <div className="flex items-center justify-between mb-5 md:mb-6">
@@ -1158,7 +1158,7 @@ export default function AttendancePage() {
           </p>
         </div>
 
-      </main>
+      </div>
 
       {/* ── Mandatory Break Reason Pop-up Modal ── */}
       {showBreakModal && (
@@ -1169,7 +1169,7 @@ export default function AttendancePage() {
           <form
             onSubmit={handleConfirmStartBreak}
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl space-y-5 ${darkMode ? "bg-zinc-900 border-zinc-800 text-zinc-100" : "bg-white border-slate-200 text-slate-900"}`}
+            className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl space-y-5 ${darkMode ? "bg-[#151916] border-white/[0.08] text-zinc-100" : "bg-white border-slate-200/80 text-slate-900"}`}
           >
             <div className="flex items-start justify-between gap-3">
               <div>

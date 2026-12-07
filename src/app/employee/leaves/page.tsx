@@ -126,11 +126,11 @@ export default function EmployeeLeavesPage() {
   });
 
   return (
-    <main className={`p-4 md:p-8 lg:p-10 min-h-screen transition-colors duration-300 mt-16 xl:mt-0 ${
-      darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+    <div className={`mx-auto max-w-[1520px] transition-colors duration-300 ${
+      darkMode ? "text-zinc-100" : "text-slate-900"
     }`}>
       {/* Page Title Header */}
-      <div className={`border-b pb-5 mb-6 md:mb-8 ${darkMode ? "border-zinc-800" : "border-slate-200"}`}>
+      <div className={`border-b pb-5 mb-6 md:mb-8 ${darkMode ? "border-white/[0.08]" : "border-slate-200/80"}`}>
         <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
           Personal Leaves Dashboard
         </h1>
@@ -141,30 +141,30 @@ export default function EmployeeLeavesPage() {
 
       {/* Analytics Counter Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-10">
-        <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"}`}>
+        <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
           <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-emerald-400" : "text-emerald-600"}`}>Approved Sick</span>
           <div className={`text-xl md:text-2xl font-black mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
             {approvedSick} <span className={`text-xs font-bold ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
           </div>
         </div>
-        <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"}`}>
-          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-blue-400" : "text-blue-600"}`}>Approved Casual</span>
+        <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
+          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-sky-300" : "text-sky-700"}`}>Approved Casual</span>
           <div className={`text-xl md:text-2xl font-black mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
             {approvedCasual} <span className={`text-xs font-bold ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
           </div>
         </div>
-        <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"}`}>
+        <div className={`p-4 md:p-5 rounded-2xl border shadow-sm ${darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"}`}>
           <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-rose-400" : "text-rose-500"}`}>Rejected Total</span>
           <div className={`text-xl md:text-2xl font-black mt-2 ${darkMode ? "text-white" : "text-slate-900"}`}>
             {totalRejected} <span className={`text-xs font-bold ${darkMode ? "text-zinc-500" : "text-slate-400"}`}>Days</span>
           </div>
         </div>
-        <div className={`col-span-2 sm:col-span-2 lg:col-span-1 p-4 md:p-5 rounded-2xl text-white shadow-md border ${
-          darkMode ? "bg-zinc-800 border-zinc-700" : "bg-slate-900 border-transparent"
+        <div className={`col-span-2 sm:col-span-2 lg:col-span-1 p-4 md:p-5 rounded-2xl shadow-md border ${
+          darkMode ? "bg-gradient-to-br from-[#d4e19c] to-[#c2d47e] border-[#d4e19c]/40 text-[#181f10]" : "bg-gradient-to-br from-[#505824] to-[#636e2d] border-transparent text-white"
         }`}>
-          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-zinc-400" : "text-slate-300"}`}>Net Approved Absences</span>
-          <div className="text-xl md:text-2xl font-black text-white mt-2">
-            {grandTotalApproved} <span className={`text-xs ${darkMode ? "text-zinc-400" : "text-slate-300"} font-normal"}`}>Total Days</span>
+          <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-wider ${darkMode ? "text-[#181f10]/70" : "text-[#ffcf0f]"}`}>Net Approved Absences</span>
+          <div className="text-xl md:text-2xl font-black mt-2">
+            {grandTotalApproved} <span className={`text-xs font-normal ${darkMode ? "text-[#181f10]/75" : "text-white/80"}`}>Total Days</span>
           </div>
         </div>
       </div>
@@ -173,7 +173,7 @@ export default function EmployeeLeavesPage() {
         
         {/* Left Side: Form Panel Container */}
         <div className={`border rounded-3xl p-5 md:p-6 shadow-sm lg:col-span-1 ${
-          darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+          darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
         }`}>
           <h2 className={`text-sm md:text-base font-black tracking-tight mb-5 ${darkMode ? "text-white" : "text-slate-900"}`}>File New Request</h2>
           <form onSubmit={handleApplyLeave} className="space-y-4">
@@ -184,8 +184,8 @@ export default function EmployeeLeavesPage() {
                 onChange={(e) => setLeaveType(e.target.value)}
                 className={`w-full h-11 px-3 border rounded-xl text-sm font-bold outline-none transition-colors ${
                   darkMode 
-                    ? "bg-zinc-950 border-zinc-800 text-zinc-200 focus:border-zinc-700" 
-                    : "bg-slate-50 border-slate-200 text-slate-800 focus:border-slate-400"
+                    ? "bg-[#0c0f0d] border-white/[0.08] text-zinc-200 focus:border-[#d4e19c]/50" 
+                    : "bg-[#f6f7f2] border-slate-200 text-slate-800 focus:border-[#505824]"
                 }`}
               >
                 <option value="Sick Leave">Sick Leave</option>
@@ -202,8 +202,8 @@ export default function EmployeeLeavesPage() {
                   onChange={(e) => setStartDate(e.target.value)}
                   className={`w-full h-11 px-3 border rounded-xl text-sm font-medium outline-none transition-colors ${
                     darkMode 
-                      ? "bg-zinc-950 border-zinc-800 text-zinc-200 focus:border-zinc-700" 
-                      : "bg-slate-50 border-slate-200 text-slate-800 focus:border-slate-400"
+                      ? "bg-[#0c0f0d] border-white/[0.08] text-zinc-200 focus:border-[#d4e19c]/50" 
+                      : "bg-[#f6f7f2] border-slate-200 text-slate-800 focus:border-[#505824]"
                   }`}
                 />
               </div>
@@ -215,8 +215,8 @@ export default function EmployeeLeavesPage() {
                   onChange={(e) => setEndDate(e.target.value)}
                   className={`w-full h-11 px-3 border rounded-xl text-sm font-medium outline-none transition-colors ${
                     darkMode 
-                      ? "bg-zinc-950 border-zinc-800 text-zinc-200 focus:border-zinc-700" 
-                      : "bg-slate-50 border-slate-200 text-slate-800 focus:border-slate-400"
+                      ? "bg-[#0c0f0d] border-white/[0.08] text-zinc-200 focus:border-[#d4e19c]/50" 
+                      : "bg-[#f6f7f2] border-slate-200 text-slate-800 focus:border-[#505824]"
                   }`}
                 />
               </div>
@@ -231,8 +231,8 @@ export default function EmployeeLeavesPage() {
                 placeholder="Provide details for your supervisors..."
                 className={`w-full p-3 border rounded-xl text-sm font-medium outline-none transition-colors resize-none ${
                   darkMode 
-                    ? "bg-zinc-950 border-zinc-800 text-zinc-200 focus:border-zinc-700 placeholder:text-zinc-700" 
-                    : "bg-slate-50 border-slate-200 text-slate-800 focus:border-slate-400 placeholder:text-slate-400"
+                    ? "bg-[#0c0f0d] border-white/[0.08] text-zinc-200 focus:border-[#d4e19c]/50 placeholder:text-zinc-600" 
+                    : "bg-[#f6f7f2] border-slate-200 text-slate-800 focus:border-[#505824] placeholder:text-slate-400"
                 }`}
               />
             </div>
@@ -242,8 +242,8 @@ export default function EmployeeLeavesPage() {
               disabled={isSubmitting}
               className={`w-full h-11 font-bold text-sm rounded-xl tracking-wide shadow-sm transition-all active:scale-[0.99] flex items-center justify-center disabled:opacity-50 ${
                 darkMode 
-                  ? "bg-zinc-100 hover:bg-zinc-200 text-zinc-950" 
-                  : "bg-slate-900 hover:bg-slate-800 text-white"
+                  ? "bg-[#d4e19c] hover:bg-[#e1ecaf] text-[#181f10]" 
+                  : "bg-[#505824] hover:bg-[#3f461b] text-white"
               }`}
             >
               {isSubmitting ? "Writing to Database..." : "Submit Application"}
@@ -253,17 +253,17 @@ export default function EmployeeLeavesPage() {
 
         {/* Right Side: Display Logs Container */}
         <div className={`border rounded-3xl p-5 md:p-6 shadow-sm lg:col-span-2 overflow-hidden ${
-          darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+          darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
         }`}>
           
           <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4 mb-5 gap-3 ${
-            darkMode ? "border-zinc-800" : "border-slate-100"
+            darkMode ? "border-white/[0.08]" : "border-slate-100"
           }`}>
             <h2 className={`text-sm md:text-base font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>Historical Tracking Log</h2>
             
             {/* Status Segment Filter Controls */}
             <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl self-start max-w-full ${
-              darkMode ? "bg-zinc-950" : "bg-slate-100"
+              darkMode ? "bg-[#0c0f0d] border border-white/[0.06]" : "bg-[#f6f7f2] border border-slate-200/70"
             }`}>
               {(["All", "Pending", "Approved", "Rejected"] as const).map((status) => (
                 <button
@@ -272,8 +272,8 @@ export default function EmployeeLeavesPage() {
                   onClick={() => setFilterStatus(status)}
                   className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
                     filterStatus === status 
-                      ? (darkMode ? "bg-zinc-800 text-white shadow-sm" : "bg-white text-slate-900 shadow-sm") 
-                      : (darkMode ? "text-zinc-500 hover:text-zinc-300" : "text-slate-500 hover:text-slate-800")
+                      ? (darkMode ? "bg-[#d4e19c] text-[#181f10] shadow-sm" : "bg-[#505824] text-white shadow-sm") 
+                      : (darkMode ? "text-zinc-400 hover:text-zinc-200" : "text-slate-500 hover:text-slate-900")
                   }`}
                 >
                   {status}
@@ -393,6 +393,6 @@ export default function EmployeeLeavesPage() {
         </div>
 
       </div>
-    </main>
+    </div>
   );
 }

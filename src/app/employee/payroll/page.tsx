@@ -140,19 +140,19 @@ export default function EmployeePayrollDashboard() {
   };
 
   return (
-    <div className={`min-h-screen antialiased p-4 md:p-8 lg:p-12 space-y-6 md:space-y-12 mt-16 xl:mt-0 transition-colors duration-300 ${
-      darkMode ? "bg-zinc-950 text-zinc-100" : "bg-white text-slate-800"
+    <div className={`mx-auto max-w-[1520px] antialiased space-y-6 md:space-y-8 transition-colors duration-300 ${
+      darkMode ? "text-zinc-100" : "text-slate-900"
     }`}>
-      <div className="max-w-7xl mx-auto space-y-6 md:space-y-10">
+      <div className="space-y-6 md:space-y-8">
 
         {/* Header */}
         <div className={`p-5 md:p-6 border rounded-3xl shadow-sm transition-colors ${
-          darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+          darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
         }`}>
           <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
             My Payroll & Incentives
           </h1>
-          <p className={`text-xs font-medium mt-1 ${darkMode ? "text-zinc-400" : "text-slate-400"}`}>
+          <p className={`text-xs font-medium mt-1 ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
             View your personal incentive totals, payout horizon, and full transaction history.
           </p>
         </div>
@@ -160,7 +160,7 @@ export default function EmployeePayrollDashboard() {
         {loading ? (
           <div className="p-20 text-center text-slate-400 text-xs font-bold animate-pulse space-y-3">
             <div className={`w-12 h-12 rounded-full border-2 border-t-transparent animate-spin mx-auto ${
-              darkMode ? "border-zinc-700 border-t-zinc-400" : "border-slate-300 border-t-slate-900"
+              darkMode ? "border-[#d4e19c]/30 border-t-[#d4e19c]" : "border-[#505824]/30 border-t-[#505824]"
             }`} />
             <div>Loading your payroll data...</div>
           </div>
@@ -168,10 +168,10 @@ export default function EmployeePayrollDashboard() {
           <>
             {/* SECTION 1: INCENTIVES SUMMARY */}
             <div className={`border rounded-3xl overflow-hidden shadow-sm transition-colors ${
-              darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+              darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
             }`}>
               <div className={`p-4 md:p-5 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition-colors ${
-                darkMode ? "bg-zinc-900/50 border-zinc-800 text-zinc-300" : "bg-slate-900 text-white"
+                darkMode ? "bg-white/[0.03] border-white/[0.08] text-[#d4e19c]" : "bg-gradient-to-r from-[#505824] to-[#636e2d] border-transparent text-white"
               }`}>
                 <div className="text-[11px] md:text-xs font-bold uppercase tracking-wider">
                   My Incentives Summary (Paid Only)
@@ -222,8 +222,8 @@ export default function EmployeePayrollDashboard() {
                       </span>
                       <span className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-md border ${
                         darkMode 
-                          ? "bg-indigo-950/40 text-indigo-400 border-indigo-900/60" 
-                          : "bg-indigo-50 text-indigo-600 border-indigo-100"
+                          ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" 
+                          : "bg-[#edf2e4] text-[#505824] border-[#505824]/20"
                       }`}>
                         🔒 Payout: {formatHorizonText(employee.withdrawal_horizon || "1m")}
                       </span>
@@ -250,12 +250,12 @@ export default function EmployeePayrollDashboard() {
 
             {/* SECTION 2: TRANSACTION HISTORY */}
             <div className={`border rounded-3xl overflow-hidden shadow-sm transition-colors ${
-              darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+              darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
             }`}>
               
               {/* HEADER ROW WITH METRICS */}
               <div className={`p-4 md:p-5 border-b font-bold text-[11px] md:text-xs uppercase tracking-wider flex flex-col md:flex-row md:items-center md:justify-between gap-3 transition-colors ${
-                darkMode ? "bg-zinc-900/50 border-zinc-800 text-zinc-400" : "bg-slate-50/50 text-slate-400"
+                darkMode ? "bg-white/[0.025] border-white/[0.08] text-zinc-400" : "bg-slate-50/80 border-slate-100 text-slate-500"
               }`}>
                 <span>My Transaction History (Past Year)</span>
                 <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono tracking-normal normal-case font-semibold ${

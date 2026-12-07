@@ -101,11 +101,11 @@ export default function EmployeeCalendarPage() {
   };
 
   return (
-    <main className={`p-4 md:p-8 lg:p-10 min-h-screen transition-colors duration-300 mt-16 xl:mt-0 ${
-      darkMode ? "bg-zinc-950 text-zinc-100" : "bg-slate-50 text-slate-800"
+    <div className={`mx-auto max-w-[1520px] transition-colors duration-300 ${
+      darkMode ? "text-zinc-100" : "text-slate-900"
     }`}>
       {/* Page Title Header */}
-      <div className={`border-b pb-5 mb-6 md:mb-8 ${darkMode ? "border-zinc-800" : "border-slate-200"}`}>
+      <div className={`border-b pb-5 mb-6 md:mb-8 ${darkMode ? "border-white/[0.08]" : "border-slate-200/80"}`}>
         <h1 className={`text-xl md:text-2xl font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
           Workspace Calendar
         </h1>
@@ -116,10 +116,10 @@ export default function EmployeeCalendarPage() {
 
       {loading ? (
         <div className={`h-96 flex flex-col items-center justify-center border rounded-3xl shadow-sm ${
-          darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+          darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
         }`}>
           <div className={`w-6 h-6 border-2 border-t-transparent rounded-full animate-spin ${
-            darkMode ? "border-zinc-700 border-t-zinc-400" : "border-slate-300 border-t-slate-800"
+            darkMode ? "border-[#d4e19c]/30 border-t-[#d4e19c]" : "border-[#505824]/30 border-t-[#505824]"
           }`} />
         </div>
       ) : (
@@ -127,10 +127,10 @@ export default function EmployeeCalendarPage() {
           
           {/* Calendar Box Main Section */}
           <div className={`border rounded-3xl p-4 md:p-6 shadow-sm lg:col-span-2 ${
-            darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+            darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
           }`}>
             <div className={`flex items-center justify-between border-b pb-4 mb-4 md:pb-5 md:mb-6 ${
-              darkMode ? "border-zinc-800" : "border-slate-100"
+              darkMode ? "border-white/[0.08]" : "border-slate-100"
             }`}>
               <h2 className={`text-base md:text-lg font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
                 {months[currentMonth]} <span className={darkMode ? "text-zinc-500 font-bold" : "text-slate-400 font-bold"}>{currentYear}</span>
@@ -139,7 +139,7 @@ export default function EmployeeCalendarPage() {
                 <button 
                   onClick={handlePrevMonth} 
                   className={`w-9 h-9 border rounded-xl flex items-center justify-center text-xs active:scale-95 transition-transform ${
-                    darkMode ? "bg-zinc-800 border-zinc-700 hover:bg-zinc-700" : "bg-slate-50 border-slate-200 hover:bg-slate-100"
+                    darkMode ? "bg-white/[0.04] border-white/10 hover:bg-white/[0.09]" : "bg-[#f6f7f2] border-slate-200 hover:bg-[#edf2e4]"
                   }`}
                 >
                   ◀
@@ -147,7 +147,7 @@ export default function EmployeeCalendarPage() {
                 <button 
                   onClick={handleNextMonth} 
                   className={`w-9 h-9 border rounded-xl flex items-center justify-center text-xs active:scale-95 transition-transform ${
-                    darkMode ? "bg-zinc-800 border-zinc-700 hover:bg-zinc-700" : "bg-slate-50 border-slate-200 hover:bg-slate-100"
+                    darkMode ? "bg-white/[0.04] border-white/10 hover:bg-white/[0.09]" : "bg-[#f6f7f2] border-slate-200 hover:bg-[#edf2e4]"
                   }`}
                 >
                   ▶
@@ -190,15 +190,15 @@ export default function EmployeeCalendarPage() {
                     onClick={() => hasHolidays && setSelectedHoliday(dailyHolidays[0])}
                     className={`relative h-14 sm:h-20 p-1 md:p-2 border rounded-xl flex flex-col justify-between transition-all group cursor-pointer ${
                       hasHolidays 
-                        ? (darkMode ? "bg-zinc-800 border-zinc-600" : "bg-slate-50/80 border-slate-300") 
+                        ? (darkMode ? "bg-[#d4e19c]/10 border-[#d4e19c]/30" : "bg-[#edf2e4]/70 border-[#505824]/30") 
                         : today 
-                        ? (darkMode ? "bg-indigo-950/30 border-indigo-500/50" : "bg-indigo-50/50 border-indigo-200") 
-                        : (darkMode ? "bg-zinc-900/40 border-zinc-800/80 hover:border-zinc-700" : "bg-white border-slate-100 hover:border-slate-200")
+                        ? (darkMode ? "bg-[#d4e19c]/15 border-[#d4e19c]/50" : "bg-[#edf2e4] border-[#505824]/40") 
+                        : (darkMode ? "bg-white/[0.02] border-white/[0.06] hover:border-white/[0.14]" : "bg-white border-slate-100 hover:border-[#505824]/25")
                     }`}
                   >
                     <span className={`text-[11px] sm:text-xs font-black self-start ${
                       today 
-                        ? (darkMode ? "text-indigo-400 bg-indigo-950/60 px-1.5 py-0.5 rounded-md" : "text-indigo-600 bg-indigo-100 px-1.5 py-0.5 rounded-md") 
+                        ? (darkMode ? "text-[#181f10] bg-[#d4e19c] px-1.5 py-0.5 rounded-md" : "text-white bg-[#505824] px-1.5 py-0.5 rounded-md") 
                         : hasHolidays 
                         ? (darkMode ? "text-white" : "text-slate-900") 
                         : (darkMode ? "text-zinc-500" : "text-slate-400")
@@ -248,34 +248,34 @@ export default function EmployeeCalendarPage() {
             {/* Dynamic Card Item Selection View Details */}
             {selectedHoliday ? (
               <div className={`rounded-3xl p-5 md:p-6 shadow-md border ${
-                darkMode ? "bg-zinc-900 border-zinc-800 text-zinc-100" : "bg-slate-900 text-white"
+                darkMode ? "bg-[#151916] border-[#d4e19c]/25 text-zinc-100" : "bg-gradient-to-br from-[#505824] to-[#636e2d] border-transparent text-white"
               }`}>
                 <div className="flex justify-between items-center mb-4">
                   <span className={`px-2 py-0.5 text-[9px] font-black uppercase border rounded ${
-                    darkMode ? "bg-zinc-800 text-[#ffcf0f] border-zinc-700" : "bg-white/10 text-[#ffcf0f] border-white/10"
+                    darkMode ? "bg-[#d4e19c]/15 text-[#d4e19c] border-[#d4e19c]/25" : "bg-white/10 text-[#ffcf0f] border-white/15"
                   }`}>
                     {selectedHoliday.category} Break
                   </span>
                   <button 
                     onClick={() => setSelectedHoliday(null)} 
-                    className={`text-xs font-bold ${darkMode ? "text-zinc-500 hover:text-zinc-300" : "text-slate-400 hover:text-slate-200"}`}
+                    className={`text-xs font-bold ${darkMode ? "text-zinc-400 hover:text-zinc-200" : "text-white/75 hover:text-white"}`}
                   >
                     ✕ Dismiss
                   </button>
                 </div>
                 <h3 className="text-sm md:text-base font-black mb-1">🎉 {selectedHoliday.title}</h3>
-                <p className={`text-xs font-bold mb-4 ${darkMode ? "text-zinc-400" : "text-slate-300"}`}>
+                <p className={`text-xs font-bold mb-4 ${darkMode ? "text-zinc-400" : "text-white/80"}`}>
                   🗓️ {selectedHoliday.holiday_date}
                 </p>
-                <div className={`border-t pt-4 ${darkMode ? "border-zinc-800" : "border-white/10"}`}>
-                  <p className={`text-xs leading-relaxed ${darkMode ? "text-zinc-300" : "text-slate-200"}`}>
+                <div className={`border-t pt-4 ${darkMode ? "border-white/[0.08]" : "border-white/15"}`}>
+                  <p className={`text-xs leading-relaxed ${darkMode ? "text-zinc-300" : "text-white/90"}`}>
                     {selectedHoliday.description || "No specific dynamic event guidelines reported."}
                   </p>
                 </div>
               </div>
             ) : (
               <div className={`border border-dashed rounded-3xl p-6 text-center text-xs font-medium h-24 md:h-32 flex items-center justify-center transition-colors ${
-                darkMode ? "bg-zinc-900/30 border-zinc-800 text-zinc-500" : "bg-white border-slate-200 text-slate-400"
+                darkMode ? "bg-[#151916]/60 border-white/[0.1] text-zinc-500" : "bg-white border-slate-200 text-slate-400"
               }`}>
                 💡 Tap a holiday cell or timeline event element to see additional summary notes.
               </div>
@@ -283,10 +283,10 @@ export default function EmployeeCalendarPage() {
 
             {/* Sidebar Master Agenda Feed Pipeline */}
             <div className={`border rounded-3xl p-5 md:p-6 shadow-sm ${
-              darkMode ? "bg-zinc-900 border-zinc-800" : "bg-white border-slate-200"
+              darkMode ? "bg-[#151916] border-white/[0.08]" : "bg-white border-slate-200/80"
             }`}>
               <h3 className={`text-xs md:text-sm font-black border-b pb-3 mb-4 ${
-                darkMode ? "text-white border-zinc-800" : "text-slate-900 border-slate-100"
+                darkMode ? "text-white border-white/[0.08]" : "text-slate-900 border-slate-100"
               }`}>
                 Upcoming Master Holidays
               </h3>
@@ -297,8 +297,8 @@ export default function EmployeeCalendarPage() {
                     onClick={() => setSelectedHoliday(h)} 
                     className={`p-3 border rounded-xl transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       darkMode 
-                        ? "bg-zinc-950 border-zinc-800/80 hover:bg-zinc-800 hover:border-zinc-700" 
-                        : "bg-slate-50 border-slate-200 hover:bg-indigo-50 hover:border-indigo-100"
+                        ? "bg-[#0c0f0d] border-white/[0.06] hover:bg-white/[0.04] hover:border-[#d4e19c]/30" 
+                        : "bg-[#f6f7f2]/70 border-slate-200/70 hover:bg-[#edf2e4]/70 hover:border-[#505824]/30"
                     }`}
                   >
                     <div className="truncate min-w-0 flex-1">
@@ -320,6 +320,6 @@ export default function EmployeeCalendarPage() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

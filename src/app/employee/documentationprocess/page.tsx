@@ -179,9 +179,9 @@ export default function DocumentationProcess() {
 
   if (authLoading || !employeeData) {
     return (
-      <div className={`min-h-screen flex flex-col items-center justify-center transition-colors ${darkMode ? 'bg-[#000000]' : 'bg-[#f7f8f3]'}`}>
-        <div className="w-8 h-8 rounded-full border-2 border-[#505824]/30 border-t-[#505824] animate-spin" />
-        <p className={`mt-3 text-sm ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center transition-colors">
+        <div className={`w-8 h-8 rounded-full border-2 animate-spin ${darkMode ? 'border-[#d4e19c]/30 border-t-[#d4e19c]' : 'border-[#505824]/30 border-t-[#505824]'}`} />
+        <p className={`mt-3 text-sm ${darkMode ? 'text-zinc-500' : 'text-slate-400'}`}>
           {authLoading ? 'Authenticating…' : 'Loading profile…'}
         </p>
       </div>
@@ -190,8 +190,8 @@ export default function DocumentationProcess() {
 
   if (!authUser) {
     return (
-      <div className={`min-h-screen flex items-center justify-center ${darkMode ? 'bg-[#000000]' : 'bg-[#f7f8f3]'}`}>
-        <p className="text-gray-500 text-sm">Please log in to continue.</p>
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <p className="text-slate-500 text-sm">Please log in to continue.</p>
       </div>
     );
   }
@@ -202,30 +202,28 @@ export default function DocumentationProcess() {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'bg-[#000000]' : 'bg-[#f7f8f3]'}`}>
-
-
+    <div className="mx-auto max-w-[1520px] transition-colors duration-300">
       {/* ── Page Content ── */}
-      <main className="px-4 sm:px-6 py-6 md:py-10">
+      <div>
         <div className="max-w-7xl mx-auto">
 
           {/* Updated Profile Card */}
-          <div className={`flex items-center gap-4 rounded-xl px-5 py-4 mb-7 mt-10 md:mt-0 border-l-4 border-l-[#505824] shadow-sm transition-colors duration-300
-  ${darkMode ? 'bg-[#0a0a0a] border border-[#222222]' : 'bg-white border border-[#e5e7d8]'}`}>
+          <div className={`flex items-center gap-4 rounded-2xl px-5 py-4 mb-7 border-l-4 shadow-sm transition-colors duration-300
+  ${darkMode ? 'bg-[#151916] border border-white/[0.08] border-l-[#d4e19c]' : 'bg-white border border-slate-200/80 border-l-[#505824]'}`}>
 
-            <div className="w-11 h-11 rounded-full bg-[#505824] text-white flex items-center justify-center text-lg font-bold shrink-0">
+            <div className={`w-11 h-11 rounded-xl flex items-center justify-center text-lg font-bold shrink-0 ${darkMode ? 'bg-gradient-to-br from-[#d4e19c] to-[#9fb65f] text-[#181f10]' : 'bg-gradient-to-br from-[#505824] to-[#727e35] text-white'}`}>
               {employeeData.name?.charAt(0).toUpperCase()}
             </div>
 
             <div className="flex-1 min-w-0">
-              <p className={`text-[10px] uppercase tracking-widest font-semibold ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>Employee</p>
-              <p className={`text-base font-bold truncate ${darkMode ? 'text-white' : 'text-gray-900'}`}>{employeeData.name}</p>
+              <p className={`text-[10px] uppercase tracking-widest font-semibold ${darkMode ? 'text-zinc-500' : 'text-slate-400'}`}>Employee</p>
+              <p className={`text-base font-bold truncate ${darkMode ? 'text-white' : 'text-slate-900'}`}>{employeeData.name}</p>
             </div>
 
-            <div className={`rounded-lg px-3 py-1.5 text-center shrink-0 border
-    ${darkMode ? 'bg-[#141414] border-[#505824]/30' : 'bg-[#f4f5ee] border-[#505824]/20'}`}>
-              <p className={`text-[10px] uppercase tracking-widest font-semibold ${darkMode ? 'text-[#888888]' : 'text-[#555555]'}`}>ID</p>
-              <p className="text-sm font-bold text-[#505824] font-mono">{employeeData.employee_id}</p>
+            <div className={`rounded-xl px-3 py-1.5 text-center shrink-0 border
+    ${darkMode ? 'bg-[#d4e19c]/10 border-[#d4e19c]/25' : 'bg-[#edf2e4] border-[#505824]/20'}`}>
+              <p className={`text-[10px] uppercase tracking-widest font-semibold ${darkMode ? 'text-zinc-400' : 'text-slate-500'}`}>ID</p>
+              <p className={`text-sm font-bold font-mono ${darkMode ? 'text-[#d4e19c]' : 'text-[#505824]'}`}>{employeeData.employee_id}</p>
             </div>
           </div>
           {/* Page Heading */}
@@ -267,7 +265,7 @@ export default function DocumentationProcess() {
                   <button
                     onClick={handleSubmitDocuments}
                     disabled={uploading}
-                    className="w-full sm:w-auto bg-[#505824] hover:bg-[#3a4019] disabled:bg-[#8a9448] text-white text-sm font-semibold px-7 py-2.5 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className={`w-full sm:w-auto text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${darkMode ? 'bg-[#d4e19c] hover:bg-[#e1ecaf] text-[#181f10]' : 'bg-[#505824] hover:bg-[#3f461b] text-white'}`}
                   >
                     {uploading ? 'Uploading…' : 'Submit All Documents'}
                   </button>
@@ -297,7 +295,7 @@ export default function DocumentationProcess() {
                   <button
                     onClick={handleSubmitBank}
                     disabled={bankSaving}
-                    className="w-full sm:w-auto bg-[#505824] hover:bg-[#3a4019] disabled:bg-[#8a9448] text-white text-sm font-semibold px-7 py-2.5 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className={`w-full sm:w-auto text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${darkMode ? 'bg-[#d4e19c] hover:bg-[#e1ecaf] text-[#181f10]' : 'bg-[#505824] hover:bg-[#3f461b] text-white'}`}
                   >
                     {bankSaving ? 'Saving…' : 'Save Bank Details'}
                   </button>
@@ -308,14 +306,14 @@ export default function DocumentationProcess() {
 
           {/* Empty state */}
           {!showDocs && !showBank && (
-            <div className={`border border-dashed rounded-xl p-10 text-center text-sm transition-colors
-              ${darkMode ? 'border-[#222222] text-gray-500 bg-[#0a0a0a]' : 'border-gray-200 text-gray-400 bg-white'}`}>
+            <div className={`border border-dashed rounded-2xl p-10 text-center text-sm transition-colors
+              ${darkMode ? 'border-white/[0.1] text-zinc-500 bg-[#151916]' : 'border-slate-200 text-slate-400 bg-white'}`}>
               No actions required. Check back after receiving your onboarding email.
             </div>
           )}
 
         </div>
-      </main>
+      </div>
     </div>
   );
 }
@@ -334,27 +332,27 @@ interface SectionCardProps {
 
 function SectionCard({ step, title, subtitle, submitted, submittedNote, darkMode, children }: SectionCardProps) {
   return (
-    <div className={`rounded-xl p-5 sm:p-6 mb-5 border shadow-sm transition-colors duration-300
-      ${darkMode ? 'bg-[#0a0a0a] border-[#222222]' : 'bg-white border-[#e5e7d8]'}
+    <div className={`rounded-2xl p-5 sm:p-6 mb-5 border shadow-sm transition-colors duration-300
+      ${darkMode ? 'bg-[#151916] border-white/[0.08]' : 'bg-white border-slate-200/80'}
       ${submitted ? 'opacity-90' : ''}`}>
       <div className="flex items-start gap-3">
-        <span className={`text-xs font-extrabold tracking-wider px-2.5 py-1 rounded-md shrink-0 mt-0.5
-          ${darkMode ? 'bg-[#141414] text-[#888888]' : 'bg-[#f4f5ee] text-[#555555]'}`}>
+        <span className={`text-xs font-extrabold tracking-wider px-2.5 py-1 rounded-lg shrink-0 mt-0.5
+          ${darkMode ? 'bg-[#d4e19c]/15 text-[#d4e19c]' : 'bg-[#edf2e4] text-[#505824]'}`}>
           {step}
         </span>
         <div className="flex-1">
-          <h2 className={`text-sm sm:text-base font-bold ${darkMode ? 'text-white' : 'text-gray-900'}`}>{title}</h2>
-          <p className={`text-xs mt-0.5 ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>{subtitle}</p>
+          <h2 className={`text-sm sm:text-base font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>{title}</h2>
+          <p className={`text-xs mt-0.5 ${darkMode ? 'text-zinc-400' : 'text-slate-500'}`}>{subtitle}</p>
         </div>
         {submitted && (
-          <span className="shrink-0 bg-green-900/30 text-green-400 border border-green-800/40 text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
+          <span className={`shrink-0 border text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap ${darkMode ? 'bg-emerald-400/15 text-emerald-300 border-emerald-400/25' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}`}>
             ✓ Submitted
           </span>
         )}
       </div>
       {submitted ? (
-        <div className={`mt-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm border border-dashed
-          ${darkMode ? 'bg-[#000000] border-[#222222] text-gray-500' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
+        <div className={`mt-4 flex items-center gap-2 rounded-xl px-4 py-3 text-sm border border-dashed
+          ${darkMode ? 'bg-[#0c0f0d] border-white/[0.08] text-zinc-400' : 'bg-[#f6f7f2] border-slate-200 text-slate-500'}`}>
           <span>🔒</span>
           <span>{submittedNote}</span>
         </div>
@@ -381,34 +379,34 @@ function FileUploadSlot({ label, required, locked, file, darkMode, onSelect }: F
 
   return (
     <label className={[
-      'flex items-center gap-3 rounded-lg border px-3 py-3 transition-all',
+      'flex items-center gap-3 rounded-xl border px-3 py-3 transition-all',
       locked
-        ? `cursor-not-allowed ${darkMode ? 'bg-[#000000] border-[#222222]' : 'bg-gray-50 border-gray-200'}`
+        ? `cursor-not-allowed ${darkMode ? 'bg-[#0c0f0d] border-white/[0.06]' : 'bg-slate-50 border-slate-200'}`
         : hasFile
-          ? `cursor-pointer ${darkMode ? 'bg-[#141414] border-[#505824]/60' : 'bg-[#f4f5ee] border-[#505824]/50'}`
+          ? `cursor-pointer ${darkMode ? 'bg-[#d4e19c]/10 border-[#d4e19c]/40' : 'bg-[#edf2e4]/70 border-[#505824]/40'}`
           : `cursor-pointer border-dashed ${darkMode
-            ? 'bg-[#000000] border-[#222222] hover:border-[#505824]/50 hover:bg-[#0a0a0a]'
-            : 'bg-white border-gray-300 hover:border-[#505824]/60 hover:bg-[#fafaf6]'}`,
+            ? 'bg-[#0c0f0d] border-white/[0.1] hover:border-[#d4e19c]/40 hover:bg-white/[0.02]'
+            : 'bg-white border-slate-300 hover:border-[#505824]/50 hover:bg-[#f6f7f2]'}`,
     ].join(' ')}>
       <div className="shrink-0 text-lg">
-        {hasFile ? '📄' : <span className={darkMode ? 'text-gray-600' : 'text-gray-300'}>⬆</span>}
+        {hasFile ? '📄' : <span className={darkMode ? 'text-zinc-600' : 'text-slate-300'}>⬆</span>}
       </div>
       <div className="flex-1 min-w-0">
-        <p className={`text-xs font-semibold ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
-          {label}{required && <span className="text-red-500 ml-0.5">*</span>}
+        <p className={`text-xs font-semibold ${darkMode ? 'text-zinc-200' : 'text-slate-700'}`}>
+          {label}{required && <span className="text-rose-500 ml-0.5">*</span>}
         </p>
         {hasFile ? (
           <>
-            <p className="text-[11px] text-[#505824] font-medium truncate mt-0.5" title={file.name}>{file.name}</p>
-            <p className={`text-[10px] mt-0.5 ${darkMode ? 'text-gray-600' : 'text-gray-400'}`}>{(file.size / 1024).toFixed(1)} KB</p>
+            <p className={`text-[11px] font-medium truncate mt-0.5 ${darkMode ? 'text-[#d4e19c]' : 'text-[#505824]'}`} title={file.name}>{file.name}</p>
+            <p className={`text-[10px] mt-0.5 ${darkMode ? 'text-zinc-500' : 'text-slate-400'}`}>{(file.size / 1024).toFixed(1)} KB</p>
           </>
         ) : (
-          <p className={`text-[11px] mt-0.5 ${darkMode ? 'text-gray-600' : 'text-gray-400'}`}>
+          <p className={`text-[11px] mt-0.5 ${darkMode ? 'text-zinc-500' : 'text-slate-400'}`}>
             {locked ? 'Not uploaded' : 'Click to upload PDF'}
           </p>
         )}
       </div>
-      {hasFile && <div className="shrink-0 w-2 h-2 rounded-full bg-[#505824]" />}
+      {hasFile && <div className={`shrink-0 w-2 h-2 rounded-full ${darkMode ? 'bg-[#d4e19c]' : 'bg-[#505824]'}`} />}
       <input type="file" accept="application/pdf" className="hidden" disabled={locked}
         onChange={(e) => e.target.files?.[0] && onSelect(e.target.files[0])} />
     </label>
@@ -432,8 +430,8 @@ interface BankInputProps {
 function BankInput({ label, placeholder, required, locked, value, darkMode, type = 'text', className = '', onChange }: BankInputProps) {
   return (
     <div>
-      <label className={`block text-xs font-semibold mb-1 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-        {label}{required && <span className="text-red-500 ml-0.5">*</span>}
+      <label className={`block text-xs font-semibold mb-1 ${darkMode ? 'text-zinc-400' : 'text-slate-600'}`}>
+        {label}{required && <span className="text-rose-500 ml-0.5">*</span>}
       </label>
       <input
         type={type}
@@ -442,12 +440,12 @@ function BankInput({ label, placeholder, required, locked, value, darkMode, type
         disabled={locked}
         onChange={(e) => onChange(e.target.value)}
         className={[
-          'w-full border rounded-lg px-3 py-2.5 text-sm outline-none transition-colors',
+          'w-full border rounded-xl px-3 py-2.5 text-sm outline-none transition-colors',
           locked
-            ? `cursor-not-allowed ${darkMode ? 'bg-[#000000] border-[#222222] text-gray-600' : 'bg-gray-100 border-gray-200 text-gray-400'}`
+            ? `cursor-not-allowed ${darkMode ? 'bg-[#0c0f0d] border-white/[0.06] text-zinc-600' : 'bg-slate-100 border-slate-200 text-slate-400'}`
             : darkMode
-              ? 'bg-[#000000] border-[#222222] text-white placeholder-gray-600 focus:border-[#505824] focus:ring-1 focus:ring-[#505824]/30'
-              : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400 focus:border-[#505824] focus:ring-1 focus:ring-[#505824]/20',
+              ? 'bg-[#0c0f0d] border-white/[0.08] text-white placeholder-zinc-600 focus:border-[#d4e19c]/60 focus:ring-1 focus:ring-[#d4e19c]/25'
+              : 'bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#505824] focus:ring-1 focus:ring-[#505824]/20',
           className,
         ].join(' ')}
       />

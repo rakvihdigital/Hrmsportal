@@ -1916,226 +1916,540 @@ export default function ProjectsPage() {
 
                 {/* VIEW / INSPECT MODAL */}
                 {isViewModalOpen && selectedProject && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-slate-950/40 p-2 backdrop-blur-xs sm:p-4">
+                    <div
+                        className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-slate-950/50 p-3 backdrop-blur-xs sm:p-6"
+                        onClick={() => setIsViewModalOpen(false)}
+                    >
                         <div
-                            className={`flex max-h-[calc(100dvh-1rem)] min-h-0 w-full max-w-2xl flex-col rounded-2xl border p-3 shadow-xl transition-all duration-300 sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl sm:p-5 ${darkMode ? "bg-zinc-900 border-zinc-800 text-white" : "bg-white border-slate-200 text-slate-800"
-                                }`}
+                            onClick={(e) => e.stopPropagation()}
+                            className={`flex max-h-[calc(100dvh-1.5rem)] min-h-0 w-full max-w-4xl flex-col overflow-hidden rounded-2xl border shadow-2xl transition-all duration-300 sm:max-h-[calc(100dvh-3rem)] sm:rounded-3xl ${
+                                darkMode
+                                    ? "bg-[#151916] border-white/[0.08] text-zinc-100"
+                                    : "bg-white border-slate-200/90 text-slate-800"
+                            }`}
                         >
-                            <h3 className={`mb-3 shrink-0 text-[10px] font-black uppercase tracking-wider sm:mb-4 ${labelBase}`}>
-                                Project Inspection
-                            </h3>
-
+                            {/* MODAL HEADER */}
                             <div
-                                className={`min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl border p-3 pr-2 space-y-3 sm:rounded-2xl sm:p-4 ${darkMode ? "bg-zinc-950/50 border-zinc-800" : "bg-slate-50 border-slate-150"
-                                    }`}
+                                className={`flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4 sm:px-6 ${
+                                    darkMode
+                                        ? "border-white/[0.08] bg-white/[0.02]"
+                                        : "border-slate-200/80 bg-[#f6f7f2]/70"
+                                }`}
                             >
-                                <div>
-                                    <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                        Project Name
-                                    </span>
-                                    <div className={`text-sm font-black ${darkMode ? "text-white" : "text-slate-900"}`}>
+                                <div className="min-w-0 flex-1 space-y-1.5">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span
+                                            className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
+                                                darkMode ? "text-[#d4e19c]" : "text-[#505824]"
+                                            }`}
+                                        >
+                                            Project Inspection
+                                        </span>
+                                        {selectedProject.project_types?.length ? (
+                                            <div className="flex flex-wrap items-center gap-1">
+                                                {selectedProject.project_types.map((t) => typeBadge(t))}
+                                            </div>
+                                        ) : null}
+                                    </div>
+                                    <h3
+                                        className={`truncate text-base font-black tracking-tight sm:text-lg ${
+                                            darkMode ? "text-white" : "text-slate-900"
+                                        }`}
+                                    >
                                         {selectedProject.name}
-                                    </div>
+                                    </h3>
+                                    {selectedProject.short_description && (
+                                        <p className={`text-xs leading-relaxed ${darkMode ? "text-zinc-400" : "text-slate-500"}`}>
+                                            {selectedProject.short_description}
+                                        </p>
+                                    )}
                                 </div>
 
-                                <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
-                                    <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                        Description
-                                    </span>
-                                    <div className="text-xs font-semibold">
-                                        {selectedProject.short_description || "—"}
-                                    </div>
-                                </div>
-
-                                <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
-                                    <span className={`text-[9px] uppercase font-bold block mb-1 ${labelBase}`}>
-                                        Type
-                                    </span>
-                                    <div className="flex flex-wrap gap-1">
-                                        {selectedProject.project_types?.length
-                                            ? selectedProject.project_types.map((t) => typeBadge(t))
-                                            : <span className="text-xs">—</span>}
-                                    </div>
-                                </div>
-
-                                {selectedProject.site_link && (
-                                    <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
+                                <div className="flex shrink-0 items-center gap-2">
+                                    {selectedProject.site_link && (
                                         <a
                                             href={selectedProject.site_link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className={`w-full h-9 rounded-lg text-[11px] font-bold border flex items-center justify-center gap-1.5 ${darkMode ? "bg-zinc-950 border-zinc-800 text-zinc-300" : "bg-slate-50 border-slate-200 text-slate-700"
-                                                }`}
+                                            className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                                                darkMode
+                                                    ? "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.09]"
+                                                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                                            }`}
                                         >
-                                            <ExternalLink className="w-3 h-3" /> Open Site
+                                            <ExternalLink className="h-3.5 w-3.5" />
+                                            <span className="hidden sm:inline">Open Site</span>
                                         </a>
-                                    </div>
-                                )}
+                                    )}
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsViewModalOpen(false)}
+                                        aria-label="Close inspection modal"
+                                        className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+                                            darkMode
+                                                ? "border-white/10 bg-white/[0.03] text-zinc-400 hover:bg-white/[0.08] hover:text-white"
+                                                : "border-slate-200 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                                        }`}
+                                    >
+                                        <X className="h-4 w-4" />
+                                    </button>
+                                </div>
+                            </div>
 
-                                {/* ADMIN LINK + CREDENTIALS - expand to reveal */}
-                                {selectedProject.admin_link && (
-                                    <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
-                                        <span className={`text-[9px] uppercase font-bold block mb-1.5 ${labelBase}`}>
-                                            Admin Access
-                                        </span>
-                                        <div
-                                            className={`rounded-xl border overflow-hidden ${darkMode ? "border-zinc-800" : "border-slate-200"
-                                                }`}
-                                        >
-                                            <button
-                                                type="button"
-                                                onClick={() => setAdminCredsOpen(!adminCredsOpen)}
-                                                className={`w-full flex items-center justify-between px-3 h-10 text-left cursor-pointer ${darkMode ? "bg-zinc-950 hover:bg-zinc-900" : "bg-white hover:bg-slate-50"
-                                                    }`}
-                                            >
-                                                <span className="text-xs font-bold truncate pr-2 flex items-center gap-1.5">
-                                                    <ExternalLink className="w-3 h-3" /> Admin Panel
-                                                </span>
-                                                {adminCredsOpen ? (
-                                                    <ChevronUp className={`w-3.5 h-3.5 shrink-0 ${labelBase}`} />
-                                                ) : (
-                                                    <ChevronDown className={`w-3.5 h-3.5 shrink-0 ${labelBase}`} />
-                                                )}
-                                            </button>
-                                            {adminCredsOpen && (
+                            {/* MODAL BODY */}
+                            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-5 sm:p-6">
+                                {/* QUICK LINKS & ADMIN ACCESS */}
+                                {(selectedProject.site_link || selectedProject.admin_link) && (
+                                    <section className="space-y-2.5">
+                                        <h4 className={`text-[10px] font-bold uppercase tracking-[0.16em] ${labelBase}`}>
+                                            Access &amp; Links
+                                        </h4>
+                                        <div className="grid grid-cols-1 gap-3">
+                                            {selectedProject.site_link && (
                                                 <div
-                                                    className={`p-3 space-y-2 border-t ${darkMode ? "border-zinc-800 bg-zinc-950/60" : "border-slate-100 bg-slate-50/70"
-                                                        }`}
+                                                    className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 ${
+                                                        darkMode
+                                                            ? "border-white/[0.08] bg-[#0c0f0d]/70"
+                                                            : "border-slate-200/80 bg-[#f6f7f2]/60"
+                                                    }`}
                                                 >
-                                                    <div>
-                                                        <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                            URL
+                                                    <div className="min-w-0 flex-1">
+                                                        <span className={`block text-[9px] font-bold uppercase tracking-wider ${labelBase}`}>
+                                                            Live Site URL
                                                         </span>
                                                         <a
-                                                            href={selectedProject.admin_link}
+                                                            href={selectedProject.site_link}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="text-xs font-mono font-bold text-indigo-500 hover:underline break-all"
+                                                            className={`mt-0.5 block truncate font-mono text-xs font-semibold hover:underline ${
+                                                                darkMode ? "text-[#d4e19c]" : "text-[#505824]"
+                                                            }`}
                                                         >
-                                                            {selectedProject.admin_link}
+                                                            {selectedProject.site_link}
                                                         </a>
                                                     </div>
-                                                    {(selectedProject.admin_username || selectedProject.admin_password) && (
-                                                        <div className="grid grid-cols-2 gap-2">
-                                                            {selectedProject.admin_username && (
-                                                                <div>
-                                                                    <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                                        Username
-                                                                    </span>
-                                                                    <div className="flex items-center gap-1.5">
-                                                                        <span className="text-xs font-mono font-bold truncate">
-                                                                            {selectedProject.admin_username}
-                                                                        </span>
-                                                                        <button
-                                                                            type="button"
-                                                                            onClick={() =>
-                                                                                copyGeneric(selectedProject.admin_username || "", "admin-username-view")
-                                                                            }
-                                                                            className={`shrink-0 p-1 rounded-md cursor-pointer ${darkMode ? "text-zinc-500 hover:text-white" : "text-slate-400 hover:text-slate-700"
-                                                                                }`}
-                                                                            title="Copy username"
-                                                                        >
-                                                                            {copiedId === "admin-username-view" ? (
-                                                                                <Check className="w-3 h-3 text-emerald-500" />
-                                                                            ) : (
-                                                                                <Copy className="w-3 h-3" />
-                                                                            )}
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-                                                            )}
-                                                            {selectedProject.admin_password && (
-                                                                <div>
-                                                                    <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                                        Password
-                                                                    </span>
-                                                                    <div className="flex items-center gap-1.5">
-                                                                        <span className="text-xs font-mono font-bold text-emerald-500 truncate">
-                                                                            {selectedProject.admin_password}
-                                                                        </span>
-                                                                        <button
-                                                                            type="button"
-                                                                            onClick={() =>
-                                                                                copyGeneric(selectedProject.admin_password || "", "admin-password-view")
-                                                                            }
-                                                                            className={`shrink-0 p-1 rounded-md cursor-pointer ${darkMode ? "text-zinc-500 hover:text-white" : "text-slate-400 hover:text-slate-700"
-                                                                                }`}
-                                                                            title="Copy password"
-                                                                        >
-                                                                            {copiedId === "admin-password-view" ? (
-                                                                                <Check className="w-3 h-3 text-emerald-500" />
-                                                                            ) : (
-                                                                                <Copy className="w-3 h-3" />
-                                                                            )}
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    )}
                                                     <button
                                                         type="button"
-                                                        onClick={() => handleCopyAdminCreds(selectedProject, "admin-creds")}
-                                                        className={`w-full h-8 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${copiedId === "admin-creds"
-                                                                ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400"
-                                                                : darkMode
-                                                                    ? "bg-zinc-900 hover:bg-zinc-800 text-zinc-300"
-                                                                    : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
-                                                            }`}
+                                                        onClick={() => copyGeneric(selectedProject.site_link, "site-link-view")}
+                                                        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                                                            darkMode
+                                                                ? "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]"
+                                                                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                                        }`}
                                                     >
-                                                        {copiedId === "admin-creds" ? (
-                                                            <>
-                                                                <Check className="w-3 h-3" /> Copied
-                                                            </>
+                                                        {copiedId === "site-link-view" ? (
+                                                            <><Check className="h-3 w-3 text-emerald-500" /> Copied</>
                                                         ) : (
-                                                            <>
-                                                                <Copy className="w-3 h-3" /> Copy Admin Login
-                                                            </>
+                                                            <><Copy className="h-3 w-3" /> Copy</>
                                                         )}
                                                     </button>
                                                 </div>
                                             )}
+
+                                            {selectedProject.admin_link && (
+                                                <div
+                                                    className={`overflow-hidden rounded-2xl border ${
+                                                        darkMode
+                                                            ? "border-white/[0.08] bg-[#0c0f0d]/70"
+                                                            : "border-slate-200/80 bg-[#f6f7f2]/60"
+                                                    }`}
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setAdminCredsOpen(!adminCredsOpen)}
+                                                        className={`flex h-11 w-full items-center justify-between px-4 text-left transition-colors cursor-pointer ${
+                                                            darkMode ? "hover:bg-white/[0.03]" : "hover:bg-white/70"
+                                                        }`}
+                                                    >
+                                                        <span className="flex min-w-0 items-center gap-2 text-xs font-bold">
+                                                            <ExternalLink className={`h-3.5 w-3.5 shrink-0 ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`} />
+                                                            <span className="truncate">Admin Panel Credentials</span>
+                                                        </span>
+                                                        <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${labelBase}`}>
+                                                            {adminCredsOpen ? "Hide" : "Reveal"}
+                                                            {adminCredsOpen ? (
+                                                                <ChevronUp className="h-3.5 w-3.5" />
+                                                            ) : (
+                                                                <ChevronDown className="h-3.5 w-3.5" />
+                                                            )}
+                                                        </span>
+                                                    </button>
+                                                    {adminCredsOpen && (
+                                                        <div
+                                                            className={`space-y-3 border-t p-4 ${
+                                                                darkMode ? "border-white/[0.08]" : "border-slate-200/80 bg-white"
+                                                            }`}
+                                                        >
+                                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                                <div className="min-w-0 flex-1">
+                                                                    <span className={`block text-[9px] font-bold uppercase tracking-wider ${labelBase}`}>
+                                                                        Admin URL
+                                                                    </span>
+                                                                    <a
+                                                                        href={selectedProject.admin_link}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        className={`mt-0.5 block break-all font-mono text-xs font-semibold hover:underline ${
+                                                                            darkMode ? "text-[#d4e19c]" : "text-[#505824]"
+                                                                        }`}
+                                                                    >
+                                                                        {selectedProject.admin_link}
+                                                                    </a>
+                                                                </div>
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleCopyAdminCreds(selectedProject, "admin-creds")}
+                                                                    className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-bold transition-colors cursor-pointer ${
+                                                                        copiedId === "admin-creds"
+                                                                            ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                                            : darkMode
+                                                                                ? "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.09]"
+                                                                                : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                                                                    }`}
+                                                                >
+                                                                    {copiedId === "admin-creds" ? (
+                                                                        <><Check className="h-3 w-3" /> Copied</>
+                                                                    ) : (
+                                                                        <><Copy className="h-3 w-3" /> Copy Admin Login</>
+                                                                    )}
+                                                                </button>
+                                                            </div>
+                                                            {(selectedProject.admin_username || selectedProject.admin_password) && (
+                                                                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                                                    {selectedProject.admin_username && (
+                                                                        <div
+                                                                            className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                                                                                darkMode
+                                                                                    ? "border-white/[0.06] bg-white/[0.02]"
+                                                                                    : "border-slate-200/70 bg-slate-50/70"
+                                                                            }`}
+                                                                        >
+                                                                            <div className="min-w-0 flex-1">
+                                                                                <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                                    Username
+                                                                                </span>
+                                                                                <span className="mt-0.5 block truncate font-mono text-xs font-bold">
+                                                                                    {selectedProject.admin_username}
+                                                                                </span>
+                                                                            </div>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() =>
+                                                                                    copyGeneric(selectedProject.admin_username || "", "admin-username-view")
+                                                                                }
+                                                                                className={`shrink-0 rounded-lg p-1.5 transition-colors cursor-pointer ${
+                                                                                    darkMode ? "text-zinc-400 hover:bg-white/[0.08] hover:text-white" : "text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+                                                                                }`}
+                                                                                title="Copy username"
+                                                                            >
+                                                                                {copiedId === "admin-username-view" ? (
+                                                                                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                ) : (
+                                                                                    <Copy className="h-3.5 w-3.5" />
+                                                                                )}
+                                                                            </button>
+                                                                        </div>
+                                                                    )}
+                                                                    {selectedProject.admin_password && (
+                                                                        <div
+                                                                            className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                                                                                darkMode
+                                                                                    ? "border-white/[0.06] bg-white/[0.02]"
+                                                                                    : "border-slate-200/70 bg-slate-50/70"
+                                                                            }`}
+                                                                        >
+                                                                            <div className="min-w-0 flex-1">
+                                                                                <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                                    Password
+                                                                                </span>
+                                                                                <span className="mt-0.5 block truncate font-mono text-xs font-bold text-emerald-500">
+                                                                                    {selectedProject.admin_password}
+                                                                                </span>
+                                                                            </div>
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() =>
+                                                                                    copyGeneric(selectedProject.admin_password || "", "admin-password-view")
+                                                                                }
+                                                                                className={`shrink-0 rounded-lg p-1.5 transition-colors cursor-pointer ${
+                                                                                    darkMode ? "text-zinc-400 hover:bg-white/[0.08] hover:text-white" : "text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+                                                                                }`}
+                                                                                title="Copy password"
+                                                                            >
+                                                                                {copiedId === "admin-password-view" ? (
+                                                                                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                ) : (
+                                                                                    <Copy className="h-3.5 w-3.5" />
+                                                                                )}
+                                                                            </button>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
                                         </div>
-                                    </div>
+                                    </section>
                                 )}
 
+                                {/* PLATFORM ACCOUNTS (2-COLUMN ALIGNED GRID) */}
+                                {(() => {
+                                    const activePlatforms = PLATFORM_CREDENTIALS.filter(({ key }) => {
+                                        const credentials = selectedProject.platform_credentials?.[key];
+                                        return (
+                                            credentials?.accountId ||
+                                            credentials?.password ||
+                                            (key !== "google" && credentials?.link) ||
+                                            credentials?.loginMethod ||
+                                            credentials?.accountType
+                                        );
+                                    });
+                                    if (!activePlatforms.length) return null;
+
+                                    return (
+                                        <section className="space-y-2.5">
+                                            <h4 className={`text-[10px] font-bold uppercase tracking-[0.16em] ${labelBase}`}>
+                                                Platform Accounts ({activePlatforms.length})
+                                            </h4>
+                                            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                                                {activePlatforms.map(({ key, label }) => {
+                                                    const credentials = selectedProject.platform_credentials?.[key];
+                                                    if (!credentials) return null;
+                                                    const isStore = key === "playstore" || key === "ios";
+                                                    const isRakvihHosted =
+                                                        (isStore && credentials.accountType === "rakvih") ||
+                                                        ((key === "hostinger" || key === "razorpay") &&
+                                                            credentials.loginMethod === "rakvih");
+                                                    const usesSharedGoogle =
+                                                        (key === "hostinger" || key === "razorpay") &&
+                                                        credentials.loginMethod === "google";
+                                                    const showLink = key !== "google" && (!isStore || Boolean(credentials.accountType));
+
+                                                    return (
+                                                        <div
+                                                            key={key}
+                                                            className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 ${
+                                                                darkMode
+                                                                    ? "border-white/[0.08] bg-[#0c0f0d]/70"
+                                                                    : "border-slate-200/80 bg-[#f6f7f2]/60"
+                                                            }`}
+                                                        >
+                                                            <div className="space-y-2.5">
+                                                                <div className="flex items-start justify-between gap-2">
+                                                                    <div className="min-w-0">
+                                                                        <h5 className={`text-xs font-black tracking-tight ${darkMode ? "text-white" : "text-slate-900"}`}>
+                                                                            {label}
+                                                                        </h5>
+                                                                        {(key === "hostinger" || key === "razorpay") && (
+                                                                            <span
+                                                                                className={`mt-1 inline-flex rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                                                                                    darkMode
+                                                                                        ? "bg-[#d4e19c]/10 text-[#d4e19c]"
+                                                                                        : "bg-[#edf2e4] text-[#505824]"
+                                                                                }`}
+                                                                            >
+                                                                                Sign-in:{" "}
+                                                                                {credentials.loginMethod === "google"
+                                                                                    ? "Google sign-in"
+                                                                                    : credentials.loginMethod === "rakvih"
+                                                                                      ? "Rakvih account"
+                                                                                      : credentials.loginMethod === "not_specified"
+                                                                                        ? "Not specified"
+                                                                                        : "Not preferred"}
+                                                                            </span>
+                                                                        )}
+                                                                        {isStore && credentials.accountType && (
+                                                                            <span
+                                                                                className={`mt-1 inline-flex rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                                                                                    darkMode
+                                                                                        ? "bg-[#d4e19c]/10 text-[#d4e19c]"
+                                                                                        : "bg-[#edf2e4] text-[#505824]"
+                                                                                }`}
+                                                                            >
+                                                                                Account:{" "}
+                                                                                {credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}
+                                                                            </span>
+                                                                        )}
+                                                                    </div>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() =>
+                                                                            handleCopyPlatformCredentials(
+                                                                                selectedProject,
+                                                                                key,
+                                                                                label,
+                                                                                `${key}-credentials-view`
+                                                                            )
+                                                                        }
+                                                                        className={`inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-[10px] font-bold transition-colors cursor-pointer ${
+                                                                            copiedId === `${key}-credentials-view`
+                                                                                ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                                                : darkMode
+                                                                                    ? "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]"
+                                                                                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                                                        }`}
+                                                                    >
+                                                                        {copiedId === `${key}-credentials-view` ? (
+                                                                            <><Check className="h-3 w-3" /> Copied</>
+                                                                        ) : (
+                                                                            <><Copy className="h-3 w-3" /> Copy</>
+                                                                        )}
+                                                                    </button>
+                                                                </div>
+
+                                                                {showLink && credentials.link && (
+                                                                    <div
+                                                                        className={`rounded-xl border px-3 py-2 ${
+                                                                            darkMode
+                                                                                ? "border-white/[0.06] bg-white/[0.02]"
+                                                                                : "border-slate-200/70 bg-white"
+                                                                        }`}
+                                                                    >
+                                                                        <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                            Link
+                                                                        </span>
+                                                                        <a
+                                                                            href={credentials.link}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            className={`mt-0.5 block break-all font-mono text-[11px] font-semibold hover:underline ${
+                                                                                darkMode ? "text-[#d4e19c]" : "text-[#505824]"
+                                                                            }`}
+                                                                        >
+                                                                            {credentials.link}
+                                                                        </a>
+                                                                    </div>
+                                                                )}
+
+                                                                {!usesSharedGoogle && !isRakvihHosted && (credentials.accountId || credentials.password) && (
+                                                                    <div className="space-y-2">
+                                                                        {credentials.accountId && (
+                                                                            <div
+                                                                                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                                                                                    darkMode
+                                                                                        ? "border-white/[0.06] bg-white/[0.02]"
+                                                                                        : "border-slate-200/70 bg-white"
+                                                                                }`}
+                                                                            >
+                                                                                <div className="min-w-0 flex-1">
+                                                                                    <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                                        ID / Email
+                                                                                    </span>
+                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold">
+                                                                                        {credentials.accountId}
+                                                                                    </span>
+                                                                                </div>
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => copyGeneric(credentials.accountId, `${key}-account-id-view`)}
+                                                                                    title="Copy ID / Email"
+                                                                                    className={`shrink-0 rounded-lg p-1.5 transition-colors cursor-pointer ${
+                                                                                        darkMode ? "text-zinc-400 hover:bg-white/[0.08] hover:text-white" : "text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                                                                                    }`}
+                                                                                >
+                                                                                    {copiedId === `${key}-account-id-view` ? (
+                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                    ) : (
+                                                                                        <Copy className="h-3.5 w-3.5" />
+                                                                                    )}
+                                                                                </button>
+                                                                            </div>
+                                                                        )}
+                                                                        {credentials.password && (
+                                                                            <div
+                                                                                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                                                                                    darkMode
+                                                                                        ? "border-white/[0.06] bg-white/[0.02]"
+                                                                                        : "border-slate-200/70 bg-white"
+                                                                                }`}
+                                                                            >
+                                                                                <div className="min-w-0 flex-1">
+                                                                                    <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                                        Password
+                                                                                    </span>
+                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold text-emerald-500">
+                                                                                        {credentials.password}
+                                                                                    </span>
+                                                                                </div>
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => copyGeneric(credentials.password, `${key}-password-view`)}
+                                                                                    title="Copy password"
+                                                                                    className={`shrink-0 rounded-lg p-1.5 transition-colors cursor-pointer ${
+                                                                                        darkMode ? "text-zinc-400 hover:bg-white/[0.08] hover:text-white" : "text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                                                                                    }`}
+                                                                                >
+                                                                                    {copiedId === `${key}-password-view` ? (
+                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                    ) : (
+                                                                                        <Copy className="h-3.5 w-3.5" />
+                                                                                    )}
+                                                                                </button>
+                                                                            </div>
+                                                                        )}
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </section>
+                                    );
+                                })()}
+
+                                {/* PROJECT DOCUMENTS */}
                                 {!!selectedProject.platform_credentials?.documents?.length && (
-                                    <div className={`space-y-2 border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
-                                        <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
-                                            Project Documents
-                                        </span>
-                                        {selectedProject.platform_credentials.documents.map((document) => (
-                                            <div
-                                                key={document.id}
-                                                className={`rounded-lg border p-2 ${darkMode ? "border-zinc-800 bg-zinc-950/60" : "border-slate-100 bg-slate-50/70"}`}
-                                            >
+                                    <section className="space-y-2.5">
+                                        <h4 className={`text-[10px] font-bold uppercase tracking-[0.16em] ${labelBase}`}>
+                                            Project Documents ({selectedProject.platform_credentials.documents.length})
+                                        </h4>
+                                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                            {selectedProject.platform_credentials.documents.map((document) => (
                                                 <a
+                                                    key={document.id}
                                                     href={document.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-xs font-bold text-indigo-500 hover:underline"
+                                                    className={`group flex items-start justify-between gap-3 rounded-2xl border p-3.5 transition-colors ${
+                                                        darkMode
+                                                            ? "border-white/[0.08] bg-[#0c0f0d]/70 hover:border-[#d4e19c]/40"
+                                                            : "border-slate-200/80 bg-[#f6f7f2]/60 hover:border-[#505824]/40 hover:bg-white"
+                                                    }`}
                                                 >
-                                                    {document.title || document.fileName}
+                                                    <div className="min-w-0 flex-1">
+                                                        <p
+                                                            className={`truncate text-xs font-bold group-hover:underline ${
+                                                                darkMode ? "text-[#d4e19c]" : "text-[#505824]"
+                                                            }`}
+                                                        >
+                                                            {document.title || document.fileName}
+                                                        </p>
+                                                        {document.description && (
+                                                            <p className={`mt-1 line-clamp-2 text-[11px] ${darkMode ? "text-zinc-400" : "text-slate-600"}`}>
+                                                                {document.description}
+                                                            </p>
+                                                        )}
+                                                        <p className={`mt-1 truncate font-mono text-[10px] ${labelBase}`}>
+                                                            {document.fileName}
+                                                        </p>
+                                                    </div>
+                                                    <ExternalLink className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${labelBase}`} />
                                                 </a>
-                                                {document.description && (
-                                                    <p className={`mt-1 text-[10px] ${labelBase}`}>
-                                                        {document.description}
-                                                    </p>
-                                                )}
-                                                <p className={`mt-1 truncate text-[9px] ${labelBase}`}>
-                                                    {document.fileName}
-                                                </p>
-                                            </div>
-                                        ))}
-                                    </div>
+                                            ))}
+                                        </div>
+                                    </section>
                                 )}
 
+                                {/* ENVIRONMENT VARIABLES */}
                                 {selectedProject.platform_credentials?.env_variables && (
-                                    <div className={`border-t pt-2 space-y-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
+                                    <section className="space-y-2.5">
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className={`text-[9px] uppercase font-bold ${labelBase}`}>
+                                            <h4 className={`text-[10px] font-bold uppercase tracking-[0.16em] ${labelBase}`}>
                                                 Environment Variables
-                                            </span>
+                                            </h4>
                                             <button
                                                 type="button"
                                                 onClick={() =>
@@ -2144,247 +2458,200 @@ export default function ProjectsPage() {
                                                         "env-variables-view"
                                                     )
                                                 }
-                                                className={`h-7 px-2 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer ${darkMode
-                                                        ? "bg-zinc-900 hover:bg-zinc-800 text-zinc-300"
-                                                        : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
-                                                    }`}
+                                                className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[10px] font-bold transition-colors cursor-pointer ${
+                                                    copiedId === "env-variables-view"
+                                                        ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                        : darkMode
+                                                            ? "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]"
+                                                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                                                }`}
                                             >
                                                 {copiedId === "env-variables-view" ? (
-                                                    <><Check className="w-3 h-3" /> Copied</>
+                                                    <><Check className="h-3 w-3" /> Copied</>
                                                 ) : (
-                                                    <><Copy className="w-3 h-3" /> Copy</>
+                                                    <><Copy className="h-3 w-3" /> Copy Env</>
                                                 )}
                                             </button>
                                         </div>
-                                        <pre className={`whitespace-pre-wrap break-all rounded-lg p-3 text-xs font-mono ${darkMode ? "bg-zinc-950 text-zinc-300" : "bg-slate-50 text-slate-700"}`}>
+                                        <pre
+                                            className={`max-h-56 overflow-auto whitespace-pre-wrap break-all rounded-2xl border p-4 font-mono text-xs leading-relaxed ${
+                                                darkMode
+                                                    ? "border-white/[0.08] bg-[#0c0f0d] text-zinc-300"
+                                                    : "border-slate-200/80 bg-[#f6f7f2] text-slate-700"
+                                            }`}
+                                        >
                                             {selectedProject.platform_credentials.env_variables}
                                         </pre>
-                                    </div>
+                                    </section>
                                 )}
 
-                                {PLATFORM_CREDENTIALS.filter(({ key }) => {
-                                    const credentials = selectedProject.platform_credentials?.[key];
-                                    return (
-                                        credentials?.accountId ||
-                                        credentials?.password ||
-                                        (key !== "google" && credentials?.link) ||
-                                        credentials?.loginMethod ||
-                                        credentials?.accountType
-                                    );
-                                }).map(({ key, label }) => {
-                                    const credentials = selectedProject.platform_credentials?.[key];
-                                    if (!credentials) return null;
-                                    const isStore = key === "playstore" || key === "ios";
-                                    const isRakvihHosted =
-                                        (isStore && credentials.accountType === "rakvih") ||
-                                        ((key === "hostinger" || key === "razorpay") &&
-                                            credentials.loginMethod === "rakvih");
-                                    const usesSharedGoogle =
-                                        (key === "hostinger" || key === "razorpay") &&
-                                        credentials.loginMethod === "google";
-                                    const showLink = key !== "google" && (!isStore || Boolean(credentials.accountType));
-
-                                    return (
-                                        <div
-                                            key={key}
-                                            className={`border-t pt-2 space-y-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}
-                                        >
-                                            <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                {label}
-                                            </span>
-                                            {(key === "hostinger" || key === "razorpay") && (
-                                                <div className={`text-[10px] ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
-                                                    <span className={`font-bold ${labelBase}`}>Sign-in method: </span>
-                                                    {credentials.loginMethod === "google"
-                                                        ? "Google sign-in"
-                                                        : credentials.loginMethod === "rakvih"
-                                                          ? "Rakvih account"
-                                                          : credentials.loginMethod === "not_specified"
-                                                            ? "Not specified"
-                                                          : "Not preferred"}
-                                                </div>
-                                            )}
-                                            {isStore && credentials.accountType && (
-                                                <div className={`text-[10px] ${darkMode ? "text-zinc-300" : "text-slate-600"}`}>
-                                                    <span className={`font-bold ${labelBase}`}>Account type: </span>
-                                                    {credentials.accountType === "rakvih" ? "Rakvih account" : "Own account"}
-                                                </div>
-                                            )}
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                                {showLink && credentials.link && (
-                                                    <div className="min-w-0">
-                                                        <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                            Link
-                                                        </span>
-                                                        <a
-                                                            href={credentials.link}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="text-xs font-mono font-bold text-indigo-500 hover:underline break-all"
-                                                        >
-                                                            {credentials.link}
-                                                        </a>
-                                                    </div>
-                                                )}
-                                                {!usesSharedGoogle && !isRakvihHosted && credentials.accountId && (
-                                                    <div className="min-w-0">
-                                                        <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                            ID / Email
-                                                        </span>
-                                                        <div className="relative flex items-center">
-                                                            <span className="text-xs font-mono font-bold truncate pr-8">
-                                                                {credentials.accountId}
-                                                            </span>
-                                                            <CopyMiniButton
-                                                                text={credentials.accountId}
-                                                                keyId={`${key}-account-id-view`}
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                )}
-                                                {!usesSharedGoogle && !isRakvihHosted && credentials.password && (
-                                                    <div className="min-w-0">
-                                                        <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                            Password
-                                                        </span>
-                                                        <div className="relative flex items-center">
-                                                            <span className="text-xs font-mono font-bold text-emerald-500 truncate pr-8">
-                                                                {credentials.password}
-                                                            </span>
-                                                            <CopyMiniButton
-                                                                text={credentials.password}
-                                                                keyId={`${key}-password-view`}
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                )}
-                                            </div>
-                                            <button
-                                                type="button"
-                                                onClick={() =>
-                                                    handleCopyPlatformCredentials(
-                                                        selectedProject,
-                                                        key,
-                                                        label,
-                                                        `${key}-credentials-view`
-                                                    )
-                                                }
-                                                className={`h-8 px-3 rounded-lg text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-all ${copiedId === `${key}-credentials-view`
-                                                        ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400"
-                                                        : darkMode
-                                                            ? "bg-zinc-900 hover:bg-zinc-800 text-zinc-300"
-                                                            : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
-                                                    }`}
-                                            >
-                                                {copiedId === `${key}-credentials-view` ? (
-                                                    <>
-                                                        <Check className="w-3 h-3" /> Copied
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <Copy className="w-3 h-3" /> Copy {label} Details
-                                                    </>
-                                                )}
-                                            </button>
-                                        </div>
-                                    );
-                                })}
-
-                                {/* ADDITIONAL LINKS - click to expand credentials */}
-                                <div className={`border-t pt-2 ${darkMode ? "border-zinc-800" : "border-slate-100"}`}>
-                                    <span className={`text-[9px] uppercase font-bold block mb-1.5 ${labelBase}`}>
-                                        Additional Links
-                                    </span>
+                                {/* ADDITIONAL LINKS */}
+                                <section className="space-y-2.5">
+                                    <h4 className={`text-[10px] font-bold uppercase tracking-[0.16em] ${labelBase}`}>
+                                        Additional Links ({selectedProject.links?.length || 0})
+                                    </h4>
                                     {!selectedProject.links || selectedProject.links.length === 0 ? (
-                                        <p className="text-xs">No additional links.</p>
+                                        <div
+                                            className={`rounded-2xl border border-dashed px-4 py-4 text-center text-xs ${
+                                                darkMode
+                                                    ? "border-white/[0.08] text-zinc-500"
+                                                    : "border-slate-200 text-slate-400"
+                                            }`}
+                                        >
+                                            No additional links added for this project.
+                                        </div>
                                     ) : (
                                         <div className="space-y-2">
                                             {selectedProject.links.map((link) => {
                                                 const isOpen = expandedLinkId === link.id;
-                                                const hasCreds = link.username || link.password;
+                                                const hasCreds = Boolean(link.username || link.password);
                                                 return (
                                                     <div
                                                         key={link.id}
-                                                        className={`rounded-xl border overflow-hidden ${darkMode ? "border-zinc-800" : "border-slate-200"
-                                                            }`}
+                                                        className={`overflow-hidden rounded-2xl border ${
+                                                            darkMode
+                                                                ? "border-white/[0.08] bg-[#0c0f0d]/70"
+                                                                : "border-slate-200/80 bg-[#f6f7f2]/60"
+                                                        }`}
                                                     >
                                                         <button
                                                             type="button"
                                                             onClick={() => setExpandedLinkId(isOpen ? null : link.id)}
-                                                            className={`w-full flex items-center justify-between px-3 h-10 text-left cursor-pointer ${darkMode ? "bg-zinc-950 hover:bg-zinc-900" : "bg-white hover:bg-slate-50"
-                                                                }`}
+                                                            className={`flex h-11 w-full items-center justify-between gap-3 px-4 text-left transition-colors cursor-pointer ${
+                                                                darkMode ? "hover:bg-white/[0.03]" : "hover:bg-white/70"
+                                                            }`}
                                                         >
-                                                            <span className="text-xs font-bold truncate pr-2">
-                                                                {link.title || "Untitled Link"}
-                                                            </span>
+                                                            <div className="flex min-w-0 items-center gap-2">
+                                                                <Link2 className={`h-3.5 w-3.5 shrink-0 ${darkMode ? "text-[#d4e19c]" : "text-[#505824]"}`} />
+                                                                <span className="truncate text-xs font-bold">
+                                                                    {link.title || "Untitled Link"}
+                                                                </span>
+                                                                {hasCreds && (
+                                                                    <span
+                                                                        className={`shrink-0 rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase ${
+                                                                            darkMode
+                                                                                ? "bg-white/[0.06] text-zinc-400"
+                                                                                : "bg-slate-200/70 text-slate-600"
+                                                                        }`}
+                                                                    >
+                                                                        Credentials
+                                                                    </span>
+                                                                )}
+                                                            </div>
                                                             {isOpen ? (
-                                                                <ChevronUp className={`w-3.5 h-3.5 shrink-0 ${labelBase}`} />
+                                                                <ChevronUp className={`h-3.5 w-3.5 shrink-0 ${labelBase}`} />
                                                             ) : (
-                                                                <ChevronDown className={`w-3.5 h-3.5 shrink-0 ${labelBase}`} />
+                                                                <ChevronDown className={`h-3.5 w-3.5 shrink-0 ${labelBase}`} />
                                                             )}
                                                         </button>
                                                         {isOpen && (
                                                             <div
-                                                                className={`p-3 space-y-2 border-t ${darkMode ? "border-zinc-800 bg-zinc-950/60" : "border-slate-100 bg-slate-50/70"
-                                                                    }`}
+                                                                className={`space-y-3 border-t p-4 ${
+                                                                    darkMode ? "border-white/[0.08]" : "border-slate-200/80 bg-white"
+                                                                }`}
                                                             >
-                                                                <div>
-                                                                    <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                                        URL
-                                                                    </span>
-                                                                    <a
-                                                                        href={link.url}
-                                                                        target="_blank"
-                                                                        rel="noopener noreferrer"
-                                                                        className="text-xs font-mono font-bold text-indigo-500 hover:underline break-all"
+                                                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                                                    <div className="min-w-0 flex-1">
+                                                                        <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                            URL
+                                                                        </span>
+                                                                        <a
+                                                                            href={link.url}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            className={`mt-0.5 block break-all font-mono text-xs font-semibold hover:underline ${
+                                                                                darkMode ? "text-[#d4e19c]" : "text-[#505824]"
+                                                                            }`}
+                                                                        >
+                                                                            {link.url}
+                                                                        </a>
+                                                                    </div>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => handleCopyLink(link, link.id)}
+                                                                        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-bold transition-colors cursor-pointer ${
+                                                                            copiedId === link.id
+                                                                                ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
+                                                                                : darkMode
+                                                                                    ? "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.09]"
+                                                                                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                                                                        }`}
                                                                     >
-                                                                        {link.url}
-                                                                    </a>
+                                                                        {copiedId === link.id ? (
+                                                                            <><Check className="h-3 w-3" /> Copied</>
+                                                                        ) : (
+                                                                            <><Copy className="h-3 w-3" /> Copy{hasCreds ? " All" : ""}</>
+                                                                        )}
+                                                                    </button>
                                                                 </div>
                                                                 {hasCreds && (
-                                                                    <div className="grid grid-cols-2 gap-2">
+                                                                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                                                                         {link.username && (
-                                                                            <div>
-                                                                                <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                                                    Username
-                                                                                </span>
-                                                                                <span className="text-xs font-mono font-bold">
-                                                                                    {link.username}
-                                                                                </span>
+                                                                            <div
+                                                                                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                                                                                    darkMode
+                                                                                        ? "border-white/[0.06] bg-white/[0.02]"
+                                                                                        : "border-slate-200/70 bg-slate-50/70"
+                                                                                }`}
+                                                                            >
+                                                                                <div className="min-w-0 flex-1">
+                                                                                    <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                                        Username
+                                                                                    </span>
+                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold">
+                                                                                        {link.username}
+                                                                                    </span>
+                                                                                </div>
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => copyGeneric(link.username || "", `link-user-${link.id}`)}
+                                                                                    title="Copy username"
+                                                                                    className={`shrink-0 rounded-lg p-1.5 transition-colors cursor-pointer ${
+                                                                                        darkMode ? "text-zinc-400 hover:bg-white/[0.08] hover:text-white" : "text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+                                                                                    }`}
+                                                                                >
+                                                                                    {copiedId === `link-user-${link.id}` ? (
+                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                    ) : (
+                                                                                        <Copy className="h-3.5 w-3.5" />
+                                                                                    )}
+                                                                                </button>
                                                                             </div>
                                                                         )}
                                                                         {link.password && (
-                                                                            <div>
-                                                                                <span className={`text-[9px] uppercase font-bold block ${labelBase}`}>
-                                                                                    Password
-                                                                                </span>
-                                                                                <span className="text-xs font-mono font-bold text-emerald-500">
-                                                                                    {link.password}
-                                                                                </span>
+                                                                            <div
+                                                                                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                                                                                    darkMode
+                                                                                        ? "border-white/[0.06] bg-white/[0.02]"
+                                                                                        : "border-slate-200/70 bg-slate-50/70"
+                                                                                }`}
+                                                                            >
+                                                                                <div className="min-w-0 flex-1">
+                                                                                    <span className={`block text-[9px] font-bold uppercase ${labelBase}`}>
+                                                                                        Password
+                                                                                    </span>
+                                                                                    <span className="mt-0.5 block truncate font-mono text-xs font-bold text-emerald-500">
+                                                                                        {link.password}
+                                                                                    </span>
+                                                                                </div>
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => copyGeneric(link.password || "", `link-pass-${link.id}`)}
+                                                                                    title="Copy password"
+                                                                                    className={`shrink-0 rounded-lg p-1.5 transition-colors cursor-pointer ${
+                                                                                        darkMode ? "text-zinc-400 hover:bg-white/[0.08] hover:text-white" : "text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+                                                                                    }`}
+                                                                                >
+                                                                                    {copiedId === `link-pass-${link.id}` ? (
+                                                                                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                                                                                    ) : (
+                                                                                        <Copy className="h-3.5 w-3.5" />
+                                                                                    )}
+                                                                                </button>
                                                                             </div>
                                                                         )}
                                                                     </div>
                                                                 )}
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => handleCopyLink(link, link.id)}
-                                                                    className={`w-full h-8 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${copiedId === link.id
-                                                                            ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400"
-                                                                            : darkMode
-                                                                                ? "bg-zinc-900 hover:bg-zinc-800 text-zinc-300"
-                                                                                : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
-                                                                        }`}
-                                                                >
-                                                                    {copiedId === link.id ? (
-                                                                        <>
-                                                                            <Check className="w-3 h-3" /> Copied
-                                                                        </>
-                                                                    ) : (
-                                                                        <>
-                                                                            <Copy className="w-3 h-3" /> Copy Link{hasCreds ? " & Credentials" : ""}
-                                                                        </>
-                                                                    )}
-                                                                </button>
                                                             </div>
                                                         )}
                                                     </div>
@@ -2392,37 +2659,48 @@ export default function ProjectsPage() {
                                             })}
                                         </div>
                                     )}
-                                </div>
+                                </section>
                             </div>
 
-                            <div className="mt-3 flex shrink-0 flex-col-reverse gap-2 border-t pt-3 sm:mt-4 sm:flex-row sm:gap-3 sm:pt-4">
-                                <button
-                                    type="button"
-                                    onClick={() => handleCopyProjectPackage(selectedProject, "project-package")}
-                                    className={`h-10 flex-1 text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2 sm:h-11 ${copiedId === "project-package"
-                                            ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                                            : darkMode
-                                                ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
-                                                : "bg-[#505824] text-white hover:bg-[#3e441c]"
-                                        }`}
-                                >
-                                    {copiedId === "project-package" ? (
-                                        <>
-                                            <Check className="w-4 h-4" /> Package Copied
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Copy className="w-4 h-4" /> Copy Full Package
-                                        </>
-                                    )}
-                                </button>
+                            {/* MODAL FOOTER */}
+                            <div
+                                className={`flex shrink-0 flex-col-reverse gap-2.5 border-t px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6 ${
+                                    darkMode
+                                        ? "border-white/[0.08] bg-white/[0.02]"
+                                        : "border-slate-200/80 bg-[#f6f7f2]/70"
+                                }`}
+                            >
                                 <button
                                     type="button"
                                     onClick={() => setIsViewModalOpen(false)}
-                                    className={`h-10 px-4 text-xs font-bold rounded-xl transition-all cursor-pointer sm:h-11 ${darkMode ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                                        }`}
+                                    className={`h-10 rounded-xl border px-5 text-xs font-bold transition-colors cursor-pointer ${
+                                        darkMode
+                                            ? "border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]"
+                                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                                    }`}
                                 >
                                     Close
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => handleCopyProjectPackage(selectedProject, "project-package")}
+                                    className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-xs font-bold shadow-xs transition-colors cursor-pointer ${
+                                        copiedId === "project-package"
+                                            ? "border border-emerald-500/30 bg-emerald-500/20 text-emerald-500"
+                                            : darkMode
+                                                ? "bg-[#d4e19c] text-[#181f10] hover:bg-[#e1ecaf]"
+                                                : "bg-[#505824] text-white hover:bg-[#3f461b]"
+                                    }`}
+                                >
+                                    {copiedId === "project-package" ? (
+                                        <>
+                                            <Check className="h-4 w-4" /> Package Copied
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Copy className="h-4 w-4" /> Copy Full Package
+                                        </>
+                                    )}
                                 </button>
                             </div>
                         </div>
